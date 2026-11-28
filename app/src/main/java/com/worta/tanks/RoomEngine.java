@@ -158,6 +158,15 @@ final class RoomEngine {
                 require(!room.format.equals("teams")||room.players.values().stream().filter(p->p.team==botTeam).count()<3,"الفريق مكتمل");
                 Player bot=new Player(botIdx,now,"كمبيوتر "+botIdx);bot.bot=true;bot.aiLevel=level;bot.team=botTeam;bot.ready=bot.approved=true;room.players.put(token(),bot);
                 break;
+            case "configure":
+                require(index==0 && !room.started,"المضيف يعدل المقاعد قبل المعركة");
+                int editIdx=Json.number(data,"target"),editTeam=Json.number(data,"team");
+                Player edited=room.players.values().stream().filter(p->p.index==editIdx).findFirst().orElse(null);
+                require(edited!=null && edited.approved && editTeam>=0 && editTeam<=2,"مقعد غير صالح");
+                require(!room.format.equals("teams")||room.players.values().stream().filter(p->p!=edited&&p.team==editTeam).count()<3,"الفريق مكتمل");
+                if(edited.bot){String difficulty=Json.text(data,"aiLevel");require(Arrays.asList("normal","medium","hard").contains(difficulty),"مستوى غير صالح");edited.aiLevel=difficulty;}
+                if(edited.team!=editTeam){edited.team=editTeam;edited.ready=edited.bot||edited.index==0||edited.ownerIdx!=edited.index;}
+                break;
             case "team":
                 require(!room.started && player.approved && room.format.equals("teams"),"اختر الفريق بعد قبول المضيف وقبل المعركة");
                 int team=Json.number(data,"team");require(team>=-1 && team<=2,"فريق غير صالح");

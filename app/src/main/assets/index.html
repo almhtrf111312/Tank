@@ -586,7 +586,7 @@
     #roomCode{width:8em}#availableRooms button{display:block;width:100%;margin:6px 0}#admissionActions button{margin:4px}#teamChoice{display:block;margin:10px 0}#playerName,#roomName{width:100%;padding:8px;color:white;background:#172c34;border:1px solid #567780;border-radius:7px}#roster>div{padding:5px 0;border-bottom:1px solid #48616a44}
     #health,#seatCount{margin-bottom:10px}
     #multiHealth{display:flex;gap:6px;justify-content:center;direction:ltr;background:#101b21a8;border-radius:7px;padding:6px;font:bold 11px system-ui}
-  
+
 #multiHealth{display:grid;grid-template-columns:repeat(var(--players,4),minmax(0,1fr));gap:8px;width:min(56vw,650px);padding:6px;direction:rtl}#multiHealth[hidden]{display:none}#multiHealth>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:center;font-size:12px}#multiHealth b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#multiHealth progress{grid-row:2;grid-column:1/-1;width:100%;height:7px}#savedPlayerName{max-width:130px;background:#172c34;color:white;border:1px solid #567780;border-radius:6px;padding:6px}
 @media(orientation:landscape) and (max-height:520px){#setupModal .modal-card{width:min(980px,98vw);grid-template-columns: .65fr 1.7fr;max-height:96dvh}.setup-content{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px}.setup-content .setup-section{margin:0}.controls-hint{display:none}.setup-content .primary-cta{grid-column:1;grid-row:1}.setup-content .opt-btn{padding:6px;font-size:11px}.setup-content .opt-emoji{display:none}#p2pModal .modal-card{max-width:900px!important;width:96vw;padding:12px}#roomEntry{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#roomEntry[hidden]{display:none}#roomEntry>button{margin:0;padding:9px}#availableRooms{grid-column:1;grid-row:3/8;max-height:40vh;overflow:auto}#roomEntry>label,#roomEntry>details{grid-column:2}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:1;grid-row:2}.lan-label{margin:0!important}#multiHealth{font-size:11px}}
 #homeRooms{position:relative;z-index:2;width:100%;padding:8px;background:#101b2188;border-radius:10px}#homeRoomList{max-height:23vh;overflow:auto;font-size:12px}#homeRoomList button{display:block;width:100%;margin-top:5px}#setupModal .game-logo{flex-wrap:wrap}#homeRooms strong{font-size:13px}.exit-card{text-align:center;max-width:420px!important;border:1px solid #75b9c566;background:linear-gradient(145deg,#203843,#101e29);box-shadow:0 20px 80px #0009}.exit-symbol{font-size:40px;color:#7dd3fc}.exit-actions{display:flex;gap:12px;align-items:center}.exit-actions button{flex:1;margin:0;min-height:48px}.exit-card p{color:#bdd1da;line-height:1.7}
@@ -599,7 +599,20 @@
 .hud-bottom .corner-cluster:first-child{bottom:var(--move-height,0vh);inset-inline-start:var(--move-offset,0vw)}.hud-bottom .corner-cluster:last-child{bottom:var(--fire-height,0vh);inset-inline-end:var(--fire-offset,0vw)}
 body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:none;position:fixed;inset:0;z-index:10000;background:#081820;color:#c7ecee;align-items:center;justify-content:center;font-size:22px;text-align:center}
 @media(orientation:portrait){#rotateNotice{display:flex}}#controlSettings .modal-card{max-width:450px}#controlSettings .drawer-header{position:sticky;top:0;z-index:5;background:#14252d;padding:8px 0;gap:12px}#closeControls{flex-shrink:0;min-height:44px;padding:0 14px}#controlSettings input[type=range]{width:55%;vertical-align:middle}#weaponDrawer{max-height:78vh;overflow:auto}
-</style></head>
+</style><style>
+[hidden]{display:none!important}
+:root{--ui-surface:rgba(10,22,32,.92);--ui-border:rgba(159,193,211,.22);--ui-accent:#76d4d1;--ui-text:#eaf3f6}
+button,select,input{font:inherit}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}button:active{filter:brightness(1.12)}
+#menuDropdown{width:245px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:14px;padding:6px}#menuDropdown .menu-item{min-height:46px;border-radius:9px;padding:9px 12px;gap:16px;font-size:13px}#menuDropdown .menu-item>span+span{font-size:11px;color:#adc6d0}
+#setupModal .modal-card,#p2pModal .modal-card{border:1px solid var(--ui-border);border-radius:18px;background:linear-gradient(130deg,#10232e,#111b29)}#setupModal .setup-content{gap:12px;padding:16px}#setupModal .game-logo{background:#0a1825b0;border-inline-end:1px solid var(--ui-border)}#setupModal .opt-btn{border-radius:10px;font-size:12px;min-height:44px}#setupModal .opt-btn.active{border-color:var(--ui-accent);background:#76d4d11a}#setupModal .setup-label{letter-spacing:0;font-size:12px;color:#c9dfe6}#setupModal .primary-cta,#p2pModal .primary-cta{background:#80d5c7;color:#09252b;border:0;border-radius:11px;font-size:14px;font-weight:800;min-height:44px}
+#p2pModal .drawer-header{min-height:44px;border-bottom:1px solid var(--ui-border)}#p2pModal #lobby{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto 1fr auto;gap:10px 14px;flex:1;overflow:hidden}#p2pModal #lobby[hidden]{display:none}#roomNumber{grid-column:1;grid-row:1;font-size:16px;font-family:inherit;letter-spacing:0;text-align:start}#manualHostInfo{grid-column:2;grid-row:1;align-self:center;margin:0}#roster{grid-column:1;grid-row:2/5;min-height:0;overflow:auto;padding:3px}#teamChoice{grid-column:2;grid-row:2;margin:0!important}#admissionActions{grid-column:2;grid-row:3;overflow:auto;max-height:100px}#roomStart,#roomReady{grid-column:2;grid-row:4;margin:0;align-self:end}#roster .seat-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin-bottom:6px;border:1px solid var(--ui-border);border-radius:12px;background:#ffffff05;font-size:12px;line-height:1.4}#roster .seat-field{display:flex;flex-direction:column;gap:3px;min-width:95px;margin:0;color:#d4e6ec;font-size:10px}#roster .seat-field[hidden],#roster input[hidden]{display:none}#roster select,#roster input{min-height:44px;padding:6px 8px;border:1px solid #65829266;background:#152b36;color:var(--ui-text);border-radius:9px;max-width:170px;font-size:12px}#roster .seat-add,#roster .seat-remove{min-height:44px;padding:7px 12px;border-radius:9px;font-size:12px;cursor:pointer}#roster .seat-add{background:#76d4d124;color:#b5f4e5;border:1px solid #76d4d16b;margin-inline-start:auto}#roster .seat-remove{background:#f77d8220;color:#ffc4c7;border:1px solid #f77d823b;margin-inline-start:auto}
+#controlSettings .modal-card,#performanceSettings .modal-card{width:min(700px,94vw);max-width:700px;background:var(--ui-surface);border:1px solid var(--ui-border);padding:14px;max-height:92dvh;overflow:auto}#controlSettings .modal-card{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}#controlSettings .drawer-header{grid-column:1/-1}#controlSettings label{margin:4px 0;font-size:12px}#controlSettings input[type=range]{width:100%;display:block}#performanceSettings label{display:block;font-size:14px;margin:18px 0}#performanceSettings select{min-height:44px;min-width:180px}.settings-note{color:#bed1dc;font-size:13px;line-height:1.7}#resetControls{grid-column:1/-1;min-height:44px}
+#multiHealth{gap:clamp(10px,2vw,28px);padding-top:8px}#multiHealth .health-chip{padding:3px 6px;background:#08172238;border-radius:13px;font-size:clamp(10px,.8vw,12px);gap:2px 4px;text-shadow:0 1px 3px #000}#multiHealth .health-meter{height:3px}#multiHealth .health-chip.active-player{box-shadow:0 0 5px var(--neon),inset 0 0 4px #ffffff0c}#multiHealth .health-team:before{font-size:8px;top:-10px}
+#moveDropdown{background:#0a1b2842;border:1px solid #8db2c04d;border-radius:15px;padding:9px}#moveDropdown .pad-grid{grid-template-columns:repeat(2,52px);gap:6px}.ctrl-btn{width:52px;height:52px;min-height:44px;font-size:20px;border-radius:11px;background:#17313a50;border:1px solid #9dbfc557}#btnWeapons{min-height:44px;padding:8px 12px;background:#10253670;border:1px solid #9dbfc54d;border-radius:12px}#btnFire{min-height:52px;height:60px;background:linear-gradient(135deg,#e7bd8988,#cf956888);font-size:20px;border-radius:13px}#btnMenuDropdown{min-height:44px;height:44px;padding:0 12px;background:#0a1b2859;border-color:#8db2c04d;font-size:14px}#windPill,.wind-pill,#turnStatus,#btnMap{background-color:#0a1b2859}
+@media(orientation:landscape) and (max-height:390px){#setupModal .setup-content{gap:6px;padding:10px}#setupModal .opt-btn{font-size:11px;padding:4px;min-height:40px}#setupModal .game-logo h1{font-size:16px}#p2pModal .modal-card{padding:10px}#roster .seat-row{padding:5px 7px;gap:6px}#p2pModal #lobby{grid-template-columns:minmax(0,1fr) 175px;gap:6px 10px}#multiHealth .health-chip{padding:2px 5px}.settings-note{font-size:12px}}
+@media(max-width:600px){#controlSettings .modal-card{grid-template-columns:1fr}#p2pModal #lobby{grid-template-columns:minmax(0,1fr) 150px}#roster .seat-field{min-width:85px}#roster select{max-width:125px}}
+</style>
+<style>#p2pModal .lobby-actions{grid-column:2;grid-row:2/5;display:flex;flex-direction:column;gap:12px;min-height:0;padding:12px;background:#ffffff05;border:1px solid var(--ui-border);border-radius:12px}#p2pModal .lobby-actions [hidden]{display:none!important}#p2pModal #roomStart,#p2pModal #roomReady{margin-top:auto;width:100%;flex-shrink:0}#teamChoice select{display:block;width:100%;min-height:44px}#p2pModal #admissionActions{max-height:none;flex:1;min-height:0}#p2pModal #admissionActions:empty{display:none}@media(max-width:800px){#p2pModal #lobby{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:7px}#p2pModal #roomNumber{grid-column:1;grid-row:1}#p2pModal #manualHostInfo{display:none}#p2pModal #roster{grid-column:1;grid-row:2}#p2pModal .lobby-actions{grid-column:1;grid-row:3;display:flex;flex-direction:row;align-items:center;padding:6px;gap:8px}#p2pModal #teamChoice{display:flex;align-items:center;gap:5px;font-size:11px;flex:1}#teamChoice select{width:auto;min-width:115px}#p2pModal #roomStart,#p2pModal #roomReady{width:155px;margin:0}#p2pModal #admissionActions{max-height:64px}#p2pModal .lobby-actions #teamChoice[hidden]{display:none!important}}</style><style>@media(orientation:landscape){#setupModal .setup-content{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"mode theme theme" "name duration health" "opponent rules rules" "start start start";gap:8px;padding:12px}#modeSection{grid-area:mode}#themeSection{grid-area:theme}#themeOptions{grid-template-columns:repeat(5,minmax(0,1fr))}#modeOptions{grid-template-columns:repeat(3,minmax(0,1fr))}.setup-name{grid-area:name}.setup-duration{grid-area:duration}.setup-health{grid-area:health}#aiOptions,#sameCount{grid-area:opponent}#setupModal .compact-options{grid-area:rules;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#setupModal .compact-options label{font-size:11px;margin:0;line-height:1.2}#setupModal .setup-name,#setupModal .setup-duration,#setupModal .setup-health,#aiOptions,#sameCount{display:flex;flex-direction:column;gap:4px}#setupModal select,#setupModal input:not([type=checkbox]){width:100%;min-height:40px;max-width:100%;padding:5px;font-size:12px}#setupModal #btnStartGame{grid-area:start;min-height:44px}#setupModal .setup-label{margin-bottom:4px}#setupModal .opt-btn{min-height:44px}.setup-content .compact-options input[type=checkbox]{vertical-align:middle}#setupModal .controls-hint{display:none}}@media(max-width:800px){#p2pModal #manualHostInfo{display:block;grid-column:1;grid-row:1;justify-self:end;max-width:55%;font-size:9px!important;line-height:1.2;text-align:left}#p2pModal #roomNumber{max-width:42%;font-size:14px}}</style><style>.modal-backdrop{z-index:100}#controlSettings,#performanceSettings{z-index:110}#exitModal{z-index:120}#controlSettings label{display:flex;flex-direction:column;gap:4px;color:#d4e6ec}#controlSettings .toggle-setting{flex-direction:row;align-items:center;min-height:44px;gap:8px}#controlSettings input[type=checkbox]{accent-color:var(--ui-accent);width:18px;height:18px}#settingsPlayerName{width:100%;min-height:40px;padding:7px 10px;background:#152b36;color:var(--ui-text);border:1px solid var(--ui-border);border-radius:9px}#controlSettings input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:transparent;margin:0;cursor:pointer}#controlSettings input[type=range]::-webkit-slider-runnable-track{height:4px;background:#4b6471;border-radius:99px}#controlSettings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ui-accent);border:2px solid #c0f5ec;box-shadow:0 1px 4px #0008}#controlSettings input[type=range]::-moz-range-track{height:4px;background:#4b6471;border-radius:99px}#controlSettings input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #c0f5ec;border-radius:50%;background:var(--ui-accent)}@media(orientation:landscape){#setupModal>.modal-card{grid-template-columns:minmax(150px,.55fr) minmax(0,2.2fr)}}</style></head>
 <body>
   <div id="app">
     <canvas id="gameCanvas"></canvas>
@@ -648,12 +661,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
     <!-- SYSTEM MENU DROPDOWN -->
     <div class="dropdown-panel" id="menuDropdown">
-      <button class="menu-item" id="btnFullscreen"><span>⛶ ملء الشاشة</span><span id="fsStatus">تشغيل</span></button>
-      <button class="menu-item" id="btnOpenP2P"><span>غرف اللعب</span><span>الشبكة</span></button>
-      <button class="menu-item" id="btnCenter"><span>🎯 تركيز على الدبابة</span><span>وسط</span></button>
       <button class="menu-item" id="btnMute"><span>🔊 الصوت</span><span id="muteStatus">مفعّل</span></button>
-      <button class="menu-item" id="btnControls">🎮 التحكم والأداء</button>
-      <button class="menu-item" id="btnOpenSetup"><span>⚙️ إعدادات الجولة</span><span>التحكم والأداء</span></button>
+      <button class="menu-item" id="btnControls"><span>التحكم</span><span>الأزرار والاهتزاز</span></button><button class="menu-item" id="btnPerformance"><span>الأداء</span><span>الجودة والمؤثرات</span></button>
     </div>
 
     <!-- ANIME ATTACK CALLOUT BANNER -->
@@ -711,7 +720,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         </div>
         <div class="setup-content">
           <button class="icon-x" id="btnResume" aria-label="العودة للمعركة" hidden>✕</button>
-          <div class="setup-section">
+          <div class="setup-section" id="modeSection">
             <span class="setup-label">نمط المعركة</span>
             <div class="option-grid" id="modeOptions">
               <button class="opt-btn active" data-mode="pvai"><span class="opt-emoji">◇</span><span>ضد الكمبيوتر</span></button>
@@ -720,7 +729,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             </div>
           </div>
 
-          <div class="setup-section">
+          <div class="setup-section" id="themeSection">
             <span class="setup-label">ساحة القتال</span>
             <div class="option-grid" id="themeOptions">
               <button class="opt-btn active" data-theme="aurora"><span class="opt-emoji">▴</span><span>قمم الشفق</span></button>
@@ -729,7 +738,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             </div>
           </div>
 
-          <label>اسم اللاعب <input id="savedPlayerName" maxlength="32" placeholder="اسمك المحفوظ"></label><label>مدة المباراة <select id="matchDuration"><option value="600000">١٠ دقائق</option><option value="0">بدون وقت</option></select></label><label>دم الدبابة <select id="health"><option value="100" selected>١٠٠٪</option><option value="200">٢٠٠٪</option><option value="300">٣٠٠٪</option></select></label>
+          <label class="setup-name">اسم اللاعب <input id="savedPlayerName" maxlength="32" placeholder="اسمك المحفوظ"></label><label class="setup-duration">مدة المباراة <select id="matchDuration"><option value="600000">١٠ دقائق</option><option value="0">بدون وقت</option></select></label><label class="setup-health">دم الدبابة <select id="health"><option value="100" selected>١٠٠٪</option><option value="200">٢٠٠٪</option><option value="300">٣٠٠٪</option></select></label>
           <label id="sameCount" hidden>عدد اللاعبين <select id="seatCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
           <label id="aiOptions">مستوى الخصم
             <select id="aiLevel">
@@ -739,8 +748,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             </select>
           </label>
           <div class="setup-section compact-options">
-            <label>المنافسة <select id="battleFormat"><option value="free">كل لاعب لنفسه</option><option value="teams">فرق: اختر فريقك</option></select></label>
-            <label>الجولات <select id="seriesLength"><option value="1">جولة واحدة</option><option value="3">بطولة من 3 جولات</option></select></label>
+            <label>المنافسة <select id="battleFormat"><option value="free">فردي</option><option value="teams">فرق</option></select></label>
+            <label>الجولات <select id="seriesLength"><option value="1">جولة واحدة</option><option value="3">٣ جولات</option></select></label>
             <label><input id="trajectoryOption" type="checkbox" checked> معاينة مسار القذيفة</label>
           </div>
           <button class="primary-cta" id="btnStartGame">ابدأ المعركة</button>
@@ -776,28 +785,29 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         </section>
         <section id="lobby" hidden>
           <strong id="roomNumber"></strong><p id="manualHostInfo" dir="ltr" style="font-size:11px;word-break:break-all"></p><div id="roster"></div>
-          <label id="teamChoice">فريقك <select id="myTeam"><option value="-1">اختر الفريق</option><option value="0">الفريق الأول</option><option value="1">الفريق الثاني</option><option value="2">الفريق الثالث</option></select></label>
+          <div class="lobby-actions"><label id="teamChoice">فريقك <select id="myTeam"><option value="-1">اختر الفريق</option><option value="0">الفريق الأول</option><option value="1">الفريق الثاني</option><option value="2">الفريق الثالث</option></select></label>
           <div id="admissionActions"></div>
           <button id="roomReady" class="primary-cta">أنا جاهز</button>
-          <button id="roomStart" class="primary-cta">ابدأ المعركة</button>
+          <button id="roomStart" class="primary-cta">ابدأ المعركة</button></div>
         </section>
         <p class="controls-hint">يظل المضيف داخل اللعبة أثناء المعركة. شبكات الضيوف التي تعزل الأجهزة قد تمنع ظهور الغرف.</p>
       </div>
     </div>
 
     <div class="modal-backdrop hidden" id="controlSettings"><div class="modal-card">
-      <div class="drawer-header"><strong>التحكم والأداء</strong><button id="closeControls" class="pill-btn" aria-label="إغلاق الإعدادات والعودة للعب">✕ العودة للعب</button></div>
+      <div class="drawer-header"><strong>التحكم</strong><button id="closeControls" class="pill-btn" aria-label="إغلاق الإعدادات والعودة للعب">✕ العودة للعب</button></div>
       <label>اسم اللاعب <input id="settingsPlayerName" maxlength="32"></label><label>حجم الأزرار <input id="controlSize" type="range" min="80" max="130" value="100"></label>
       <label>شفافية الأزرار <input id="controlOpacity" type="range" min="30" max="100" value="72"></label>
       <label>ارتفاع لوحة الحركة <input id="moveHeight" type="range" min="0" max="35" value="0"></label>
       <label>ارتفاع لوحة السلاح <input id="fireHeight" type="range" min="0" max="35" value="0"></label>
       <label>إزاحة الحركة أفقياً <input id="moveOffset" type="range" min="0" max="20" value="0"></label>
       <label>إزاحة الإطلاق أفقياً <input id="fireOffset" type="range" min="0" max="20" value="0"></label>
-      <label><input id="swapControls" type="checkbox"> تبديل جهتي الحركة والإطلاق</label>
-      <label><input id="vibrationOption" type="checkbox" checked> اهتزاز خفيف</label>
-      <label>الجودة <select id="qualityOption"><option value="auto">تلقائية</option><option value="low">اقتصادية</option><option value="high">عالية</option></select></label>
+      <label class="toggle-setting"><input id="swapControls" type="checkbox"> تبديل جهتي الحركة والإطلاق</label>
+      <label class="toggle-setting"><input id="vibrationOption" type="checkbox" checked> اهتزاز خفيف</label>
+
       <button id="resetControls" class="secondary-btn">استعادة ترتيب الأزرار</button>
     </div></div>
+    <div class="modal-backdrop hidden" id="performanceSettings"><div class="modal-card settings-card"><div class="drawer-header"><strong>الأداء</strong><button class="pill-btn" id="closePerformance">العودة للعب ✕</button></div><label>الجودة <select id="qualityOption"><option value="auto">تلقائية</option><option value="low">اقتصادية</option><option value="high">عالية</option></select></label><p class="settings-note">تلقائية توازن الجودة والسلاسة. اقتصادية تقلل المؤثرات ودقة الرسم، ولا تغيّر ضرر الأسلحة أو الشبكة.</p></div></div>
     <div id="rotateNotice">↻ أدر الجهاز للوضع العرضي للعب</div>
     <!-- GAME OVER MODAL -->
     <div class="modal-backdrop hidden" id="gameOverModal">
@@ -870,7 +880,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         { id: 'blackhole', name: 'الثقب الأسود', icon: '🌀', ammo: 1, dmg: 35, radius: 86, type: 'blackhole', color: '#8b5cf6', callout: '🌀 تفجير الثقب الأسود!', desc: 'يجذب دبابة الخصم والغبار ثم ينهار بانفجار هائل!' },
         { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 35, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
         { id: 'volcano', name: 'ثوران البركان', icon: '🌋', ammo: 2, dmg: 14, radius: 36, type: 'volcano', color: '#ea580c', callout: '🌋 ثوران البركان الملتهب!', desc: 'أربع كرات حمم؛ ضرر الهجمة محدود ومتوازن.' },
-        { id: 'shield', name: 'درع طاقة وإصلاح', icon: '🛡️', ammo: 2, dmg: 0, radius: 0, type: 'shield', color: '#22c55e', callout: '🛡️ تفعيل الدرع النانوي (+35)!', desc: 'يصلح +35 صحة ويفعّل درعاً يقلل الضرر 40%!' },
+        {id:'shield',name:'درع طاقة',icon:'🛡️',ammo:1,dmg:0,radius:0,type:'shield',color:'#22c55e',desc:'استخدام واحد. يقلل الضرر 40% حتى بداية دورك الثاني بعد التفعيل، ولا يزيد الدم.'},
+        {id:'heal',name:'زيادة الدم',icon:'✚',ammo:1,dmg:0,radius:0,type:'heal',color:'#4ade80',desc:'استخدام واحد. يعيد 35 نقطة حتى الحد الأقصى، دون إضافة درع.'},
         { id: 'triple', name: 'رشقة ثلاثية', icon: '✦', ammo: 3, dmg: 12, radius: 32, type: 'shell', color: '#ffd491', desc: 'ثلاث قذائف خفيفة بزوايا متقاربة.' },
         { id: 'sticky', name: 'قذيفة لاصقة', icon: '◉', ammo: 2, dmg: 35, radius: 49, type: 'sticky', color: '#f9a8d4', desc: 'تلتصق عند الاصطدام ثم تنفجر بعد لحظة.' },
         { id: 'pulse', name: 'نبضة دافعة', icon: '◎', ammo: 3, dmg: 30, radius: 160, type: 'pulse', color: '#99f6e4', desc: 'تدفع الدبابات القريبة وتترك الأرض سليمة.' }
@@ -1013,7 +1024,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=3;
+      const PROTOCOL=4;
       const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
@@ -1040,6 +1051,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function closeP2PConnection(){const old=session;session=null;if(old)leavingRoom=Promise.allSettled([leavingRoom,old.out,old.poseOut]).then(()=>api('leave',old.auth,{attempts:1})).catch(()=>{});Object.assign(net,{active:false,connected:false,matchStarted:false,role:null,spectating:false});remoteControl=null;lanResult=null;el('lobby').hidden=true;el('roomEntry').hidden=false;updateNetBadge();}
       window.__tankBack=()=>{
         if(!el('exitModal').classList.contains('hidden')){el('exitModal').classList.add('hidden');return;}
+        if(!el('performanceSettings').classList.contains('hidden')){el('performanceSettings').classList.add('hidden');return;}
         if(!el('controlSettings').classList.contains('hidden')){el('controlSettings').classList.add('hidden');return;}
         const inMatch=state.running||!!session;
         el('exitTitle').textContent=inMatch?'العودة للواجهة الرئيسية؟':'إغلاق اللعبة؟';
@@ -1051,7 +1063,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       };
       el('exitCancel').onclick=()=>el('exitModal').classList.add('hidden');
       document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();window.__tankBack();}});
-      function resetToMenu(){el('btnResume').hidden=true;cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';if(window.TankPreferences)setTimeout(refreshRooms,100);}
+      function resetToMenu(){el('controlSettings').classList.add('hidden');el('performanceSettings').classList.add('hidden');el('btnResume').hidden=true;cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';if(window.TankPreferences)setTimeout(refreshRooms,100);}
       function failRoom(s,error){if(session!==s)return;closeP2PConnection();cancelInput();state.running=false;el('gameOverModal').classList.add('hidden');el('p2pModal').classList.remove('hidden');statusRoom(error.message);}
       function handleRoomFailure(s,error){
         if(session!==s)return false;
@@ -1122,7 +1134,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if(msg.type==='FIRE'&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.turnFired){const t=state.tanks[msg.idx];Object.assign(t,{x:msg.x,y:msg.y,aimAngle:msg.aimAngle,selectedWeapon:msg.weaponId,targetIdx:msg.targetIdx??-1,teleportX:msg.teleportX,teleportY:msg.teleportY});setSeed(msg.shotSeed);state.awaitingShot=false;fireWeapon(msg.power,msg.targetX,true);}return;
         }
         if(msg.type==='HEALTH_EVENT'){
-          if(msg.turnSeq<state.turnSeq)return;const t=state.tanks[msg.idx];if(!t)return;const alive=t.hp>0;if((msg.revision??Infinity)>=(state.lastRevision||0)){t.hp=msg.hp;t.shield=msg.shield;state.lastRevision=msg.revision??state.lastRevision;}t.hurtTimer=24;if(alive&&t.hp<=0)remoteDeath(t);state.floatingTexts.push({x:msg.x,y:msg.y-38,text:msg.label,color:msg.delta<0?'#4ade80':'#fb7185',life:68});updateSpectator();updateHUD();return;
+          if(msg.turnSeq<state.turnSeq)return;const t=state.tanks[msg.idx];if(!t)return;const alive=t.hp>0;if((msg.revision??Infinity)>=(state.lastRevision||0)){t.hp=msg.hp;t.shield=msg.shield;state.lastRevision=msg.revision??state.lastRevision;}t.hurtTimer=24;if(alive&&t.hp<=0)remoteDeath(t);state.floatingTexts.push({x:msg.x,y:msg.y-38,text:msg.label,color:msg.delta<=0?'#4ade80':'#fb7185',life:68});updateSpectator();updateHUD();return;
         }
         if(msg.type==='FIRE'){if(msg.turnSeq<state.turnSeq)return;state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;t.recoil=10;sfx.playCannon();spawnMuzzleFlash(msg.x,msg.y-10,msg.aimAngle,getWeapon(msg.weaponId).color);return;}
         if(msg.type==='HOST_STATE'){if(msg.turnSeq<state.turnSeq)return;restoreTerrainDelta(msg);applyWorld(msg);return;}
@@ -1148,7 +1160,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if(room.idx===0)api('local',{}).then(info=>el('manualHostInfo').textContent='للاتصال اليدوي: '+info.addresses.join(' / ')).catch(()=>{});
         }catch(error){statusRoom(error.message);}finally{el('createRoom').disabled=el('joinRoom').disabled=false;}
       }
-      async function roomCommand(action,extra={}){if(!session)return;try{await api(action,{...session.auth,theme:setupTheme,...extra});if(session)session.lobbySignature=null;}catch(error){statusRoom(error.message);showToast(error.message);if(action==='team'){const own=session?.players?.find(p=>p.idx===session.idx);if(own)el('myTeam').value=String(own.team);}}}
+      async function roomCommand(action,extra={}){if(!session)return;try{await api(action,{...session.auth,theme:setupTheme,...extra});if(session)session.lobbySignature=null;}catch(error){statusRoom(error.message);showToast(error.message);if(action==='configure'&&session)session.lobbySignature=null;if(action==='team'){const own=session?.players?.find(p=>p.idx===session.idx);if(own)el('myTeam').value=String(own.team);}}}
       function checkpointLanShot(){lanCuts=[];}
       function finishLanTurn(){
         if(net.role==='guest')return;
@@ -1517,7 +1529,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
         if(id==='teleport')showToast('اختر مكاناً فارغاً على الخريطة للانتقال الآمن');
         if (id === 'meteor') showToast('☄️ انقر نقرة سريعة على الخريطة لإنزال النيزك!');
-        else if (id === 'shield') showToast('🛡️ اضغط 🔥 إطلاق لتفعيل الدرع والإصلاح!');
+        else if (id === 'shield'||id==='heal') showToast('اضغط إطلاق لتفعيل '+getWeapon(id).name);
       }
 
       function fireWeapon(powerRatio, targetX = null, fromNet = false) {
@@ -1551,13 +1563,13 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const muzzleY = tank.y - 10 + Math.sin(tank.aimAngle) * 30;
 
         // 1. SHIELD & NANO REPAIR
-        if (w.type === 'shield') {
+        if (w.type === 'shield'||w.type==='heal') {
           sfx.playShield();
           const previousHP=tank.hp;
-          if(config.mode!=='p2p' || net.role==='host')tank.hp = Math.min(tank.maxHp, tank.hp + 35);
-          tank.shield = 2;
-          if(config.mode==='p2p' && net.role==='host')sendNet({type:'HEALTH_EVENT',turnSeq:state.turnSeq,idx:tank.idx,hp:tank.hp,shield:tank.shield,delta:previousHP-tank.hp,x:tank.x,y:tank.y,label:'+'+Math.round(tank.hp-previousHP)+' 🛡️'}); // Lasts through opponent's next turn
-          if(config.mode!=='p2p' || net.role==='host')state.floatingTexts.push({ x: tank.x, y: tank.y - 40, text: '+'+Math.round(tank.hp-previousHP)+' 🛡️ درع!', color: '#4ade80', life: 70 });
+          if(w.type==='heal')tank.hp=Math.min(tank.maxHp,tank.hp+35);else tank.shield=2;
+          const utilityLabel=w.type==='heal'?'+'+Math.round(tank.hp-previousHP)+' إصلاح':'🛡️ درع لدورتين';
+          if(config.mode==='p2p' && net.role==='host')sendNet({type:'HEALTH_EVENT',turnSeq:state.turnSeq,idx:tank.idx,hp:tank.hp,shield:tank.shield,delta:previousHP-tank.hp,x:tank.x,y:tank.y,label:utilityLabel}); // Lasts through opponent's next turn
+          if(config.mode!=='p2p' || net.role==='host')state.floatingTexts.push({ x: tank.x, y: tank.y - 40, text: utilityLabel, color: '#4ade80', life: 70 });
           for (let i = 0; i < 32; i++) {
             const a = (i / 32) * Math.PI * 2;
             state.particles.push({ type: 'spark', x: tank.x + Math.cos(a) * 26, y: tank.y - 6 + Math.sin(a) * 26, vx: Math.cos(a) * 2.5, vy: Math.sin(a) * 2.5 - 1, r: 4, life: 36, maxLife: 36, color: '#4ade80' });
@@ -1914,7 +1926,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if(level==='normal'){plan.targetAngle+=(Math.random()-.5)*.13;plan.power=Math.max(.18,Math.min(1,plan.power+(Math.random()-.5)*.12));}
         let weapon='shell',best=-Infinity;
         {
-          for(const id of WEAPONS.filter(w=>!['shield','teleport'].includes(w.id)).map(w=>w.id)){
+          for(const id of WEAPONS.filter(w=>!['shield','heal','teleport'].includes(w.id)).map(w=>w.id)){
             if(!(ai.ammo[id]>0))continue;
             const w=getWeapon(id),point=traceShot(ai,w,plan.targetAngle,plan.power,target);
             const miss=Math.hypot(target.x-point.x,target.y-6-point.y);
@@ -1923,13 +1935,13 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             if(score>best){best=score;weapon=id;}
           }
           if(!ai.usedWeapons?.includes('kame')&&ai.ammo.kame>0 && Math.abs(target.y-ai.y)<170 && ai.hp>ai.maxHp*.25){weapon='kame';plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);}
-          if(ai.hp<ai.maxHp*.42 && ai.ammo.shield>0)weapon='shield';
+          if(ai.hp<ai.maxHp*.42&&ai.ammo.shield>0)weapon='shield';if(ai.hp<ai.maxHp*.65&&ai.ammo.heal>0)weapon='heal';
           if(ai.aiMemory && weapon==='shell' && Math.abs(ai.aiMemory.targetX-target.x)<45 && Math.abs(ai.aiMemory.originX-ai.x)<20 && Math.abs(ai.aiMemory.wind-state.wind)<.2){
             plan.power=Math.max(.15,Math.min(1,plan.power+ai.aiMemory.error*Math.sign(target.x-ai.x)*.00008));
           }
         }
         if(ai.ammo.teleport>0&&ai.hp<ai.maxHp*.35&&!(ai.ammo.shield>0)){const tx=Math.max(70,Math.min(WORLD_W-70,ai.x+(ai.x<target.x?-220:220)));ai.teleportX=tx;ai.teleportY=Math.max(45,findSurfaceY(tx)-180);weapon='teleport';}
-        if(weapon==='kame')plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);else if(!['shield','teleport','meteor','itano'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,hard,getWeapon(weapon)));if(level==='normal'){plan.targetAngle+=(Math.random()-.5)*.13;plan.power=Math.max(.18,Math.min(1,plan.power+(Math.random()-.5)*.12));}}
+        if(weapon==='kame')plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);else if(!['shield','heal','teleport','meteor','itano'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,hard,getWeapon(weapon)));if(level==='normal'){plan.targetAngle+=(Math.random()-.5)*.13;plan.power=Math.max(.18,Math.min(1,plan.power+(Math.random()-.5)*.12));}}
         ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?48:65};updateWeaponHUD();
       }
 
@@ -2367,8 +2379,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
       }
 
-      function focusCameraOn(wx, wy) { state.camera.targetX = wx; state.camera.targetY = wy; }
-      function getMinZoom() { return Math.max(canvas.clientWidth / WORLD_W, canvas.clientHeight / WORLD_H); }
+      function focusCameraOn(wx, wy) { state.camera.targetX = wx; state.camera.targetY = wy+Math.min(60,canvas.clientHeight/(state.camera.zoom||1)*.1); }
+      function getMinZoom() { return Math.max(.16,Math.min(canvas.clientWidth / WORLD_W, canvas.clientHeight / WORLD_H)*.48); }
       function battleZoom() { return Math.min(1.65, Math.max(.91, canvas.clientWidth / 1020)); }
       function fitCameraDefault() {
         const z = state.running ? battleZoom() : Math.max(.46, getMinZoom());
@@ -2384,14 +2396,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         focusCameraOn(overview ? WORLD_W / 2 : t.x, overview ? WORLD_H / 2 : t.y);
         document.getElementById('btnMap').setAttribute('aria-pressed',String(overview));
       }
-      function clampCamera() {
-        const vw = canvas.clientWidth, vh = canvas.clientHeight;state.camera.zoom=Math.max(getMinZoom(),state.camera.zoom);state.camera.targetZoom=Math.max(getMinZoom(),state.camera.targetZoom);const z=state.camera.zoom;
-        const hw = vw / (2 * z), hh = vh / (2 * z);
-        if (hw >= WORLD_W / 2) { state.camera.x = WORLD_W / 2; state.camera.targetX = WORLD_W / 2; }
-        else { state.camera.x = Math.max(hw, Math.min(WORLD_W - hw, state.camera.x)); state.camera.targetX = Math.max(hw, Math.min(WORLD_W - hw, state.camera.targetX)); }
-        if (hh >= WORLD_H / 2) { state.camera.y = WORLD_H / 2; state.camera.targetY = WORLD_H / 2; }
-        else { state.camera.y = Math.max(hh, Math.min(WORLD_H - hh, state.camera.y)); state.camera.targetY = Math.max(hh, Math.min(WORLD_H - hh, state.camera.targetY)); }
-      }
+      function clampCamera(){const c=state.camera;c.zoom=Math.max(getMinZoom(),c.zoom);c.targetZoom=Math.max(getMinZoom(),Math.min(2.1,c.targetZoom));for(const key of ['x','targetX'])c[key]=Math.max(-WORLD_W*.35,Math.min(WORLD_W*1.35,c[key]));for(const key of ['y','targetY'])c[key]=Math.max(-450,Math.min(WORLD_H+450,c[key]));}
 
       // ============================================================
       // 9. HIGH-CRAFT ANIME RENDERING
@@ -3070,23 +3075,14 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
       document.getElementById('btnWeapons').addEventListener('click', () => { sfx.init();if(isLocalTurn())toggleDropdown('weaponDrawer'); });
       document.getElementById('btnCloseDrawer').addEventListener('click', () => document.getElementById('weaponDrawer').classList.remove('open'));
 
-      document.getElementById('btnFullscreen').addEventListener('click', () => {
-        closeAllDropdowns();
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-        else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-      });
-      document.addEventListener('fullscreenchange', () => { document.getElementById('fsStatus').textContent = document.fullscreenElement ? 'إغلاق' : 'تشغيل'; setTimeout(resizeCanvas, 120); });
-      document.getElementById('btnCenter').addEventListener('click', () => { closeAllDropdowns(); toggleOverview(false); });
       document.getElementById('btnMute').addEventListener('click', () => { sfx.muted = !sfx.muted; document.getElementById('muteStatus').textContent = sfx.muted ? 'مكتوم' : 'مفعّل'; });
       document.getElementById('btnResume').addEventListener('click',() => document.getElementById('setupModal').classList.add('hidden'));
-      document.getElementById('btnOpenSetup').addEventListener('click', () => { openControls(); });
       function openConnectionPanel() {
         closeAllDropdowns(); cancelInput();
         el('p2pModal').classList.remove('hidden');
         el('roomEntry').hidden = !!session;
         if (!session) {statusRoom('اتصلوا بنفس الواي فاي، ثم اختر غرفة من القائمة أو أنشئ غرفة باسمك.');refreshRooms();}
       }
-      el('btnOpenP2P').onclick = openConnectionPanel;
       el('btnCloseP2P').onclick = () => {
         if (session && !net.matchStarted) closeP2PConnection();
         el('p2pModal').classList.add('hidden');
@@ -3113,17 +3109,20 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
           const player=data.players.find(p=>p.idx===i),row=document.createElement('div');
           row.textContent=player?player.name+(teams?(player.team<0?' • لم يختر فريقاً':' • الفريق '+(['الأول','الثاني','الثالث'][player.team])):'')+' — '+(!player.approved?'طلب انضمام':player.connected===false?'إعادة الاتصال…':player.ready?'جاهز':'انضم، بانتظار الجاهزية'):'مكان شاغر';
           el('roster').appendChild(row);
+          row.className='seat-row';
+          function choice(label,options,value){const field=document.createElement('label'),caption=document.createElement('span'),select=document.createElement('select');field.className='seat-field';caption.textContent=label;select.setAttribute('aria-label',label+' للمقعد '+(i+1));for(const [v,text]of options){const option=document.createElement('option');option.value=v;option.textContent=text;select.appendChild(option);}select.value=String(value);field.appendChild(caption);field.appendChild(select);row.appendChild(field);return {field,select};}
+          const teamOptions=[[0,'الفريق 1'],[1,'الفريق 2'],[2,'الفريق 3']],levels=[['normal','عادي'],['medium','متوسط'],['hard','صعب']];
           if(s.idx===0 && !player && !data.started){
-            const team=document.createElement('select'),level=document.createElement('select'),add=document.createElement('button');
-            for(const [value,label] of [[0,'الفريق الأول'],[1,'الفريق الثاني'],[2,'الفريق الثالث']]){const o=document.createElement('option');o.value=value;o.textContent=label;team.appendChild(o);}
-            team.value=String(i%2);team.hidden=!teams;
-            for(const [value,label] of [['normal','عادي'],['medium','متوسط'],['hard','صعب']]){const o=document.createElement('option');o.value=value;o.textContent=label;level.appendChild(o);}
-            level.value='medium';add.textContent='إضافة كمبيوتر';add.className='secondary-btn';add.onclick=()=>roomCommand('bot',{target:i,team:+team.value,aiLevel:level.value});
-            row.appendChild(team);row.appendChild(level);row.appendChild(add);const device=document.createElement('select'),human=document.createElement('button'),name=document.createElement('input');name.placeholder='اسم اللاعب على الجهاز';name.maxLength=32;
-            for(const owner of data.players.filter(p=>p.approved&&!p.bot&&(p.ownerIdx??p.idx)===p.idx)){const o=document.createElement('option');o.value=owner.idx;o.textContent='جهاز '+owner.name;device.appendChild(o);}
-            human.className='secondary-btn';human.textContent='إضافة لاعب على هذا الجهاز';human.onclick=()=>roomCommand('seat',{target:i,ownerIdx:+device.value,team:+team.value,playerName:name.value});row.appendChild(device);row.appendChild(name);row.appendChild(human);const assignment=document.createElement('details'),summary=document.createElement('summary');summary.textContent='إضافة كمبيوتر أو لاعب على جهاز';assignment.appendChild(summary);for(const child of Array.from(row.children))assignment.appendChild(child);row.appendChild(assignment);
+            const kind=choice('المقعد',[['bot','كمبيوتر'],['human','لاعب على جهاز']], 'bot'),team=choice('الفريق',teamOptions,i%2),level=choice('المستوى',levels,'medium');team.field.hidden=!teams;
+            const devices=data.players.filter(p=>p.approved&&!p.bot&&(p.ownerIdx??p.idx)===p.idx).map(p=>[p.idx,'جهاز '+p.name]),device=choice('الجهاز',devices,0),name=document.createElement('input');name.placeholder='اسم اللاعب';name.maxLength=32;name.setAttribute('aria-label','اسم اللاعب للمقعد '+(i+1));row.appendChild(name);
+            const add=document.createElement('button');add.className='seat-add';add.textContent='＋ كمبيوتر';add.onclick=()=>kind.select.value==='bot'?roomCommand('bot',{target:i,team:+team.select.value,aiLevel:level.select.value}):roomCommand('seat',{target:i,ownerIdx:+device.select.value,team:+team.select.value,playerName:name.value});
+            const changeKind=()=>{const bot=kind.select.value==='bot';level.field.hidden=!bot;device.field.hidden=bot;name.hidden=bot;add.textContent=bot?'＋ كمبيوتر':'＋ لاعب';};kind.select.onchange=changeKind;changeKind();row.appendChild(add);
+          }else if(s.idx===0 && player?.approved && !data.started){
+            const team=choice('الفريق',teamOptions,player.team),level=choice('المستوى',levels,player.aiLevel||'medium');team.field.hidden=!teams;level.field.hidden=!player.bot;
+            const edit=()=>roomCommand('configure',{target:i,team:+team.select.value,aiLevel:level.select.value});team.select.onchange=edit;level.select.onchange=edit;
+            if(i!==0){const remove=document.createElement('button');remove.className='seat-remove';remove.textContent='إزالة';remove.onclick=()=>roomCommand('decision',{target:i,accept:false});row.appendChild(remove);}
           }
-          if(s.idx===0 && player && i!==0 && !data.started){
+          if(s.idx===0 && player && !player.approved && i!==0 && !data.started){
             const actions=document.createElement('div');
             const title=document.createElement('span');title.textContent=player.name+' ';actions.appendChild(title);
             for(const [accept,label] of player.approved?[[false,'إزالة']]:[[true,'قبول'],[false,'رفض']]){
@@ -3240,7 +3239,8 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
         document.body.classList.toggle('swap-controls',prefs.swap);
         try{if(window.TankPreferences)TankPreferences.saveControls(JSON.stringify(prefs));else localStorage.setItem('tank-controls-landscape',JSON.stringify(prefs));}catch{}
       }
-      function openControls(){closeAllDropdowns();cancelInput();el('controlSettings').classList.remove('hidden');}
+      function openControls(){closeAllDropdowns();cancelInput();el('performanceSettings').classList.add('hidden');el('controlSettings').classList.remove('hidden');}
+      el('btnPerformance').onclick=()=>{closeAllDropdowns();cancelInput();el('controlSettings').classList.add('hidden');el('performanceSettings').classList.remove('hidden');};el('closePerformance').onclick=()=>el('performanceSettings').classList.add('hidden');
       el('btnControls').onclick=openControls;el('closeControls').onclick=()=>el('controlSettings').classList.add('hidden');
       for(const [id,key,check] of [['controlSize','size'],['controlOpacity','opacity'],['moveHeight','move'],['fireHeight','fire'],['moveOffset','moveOffset'],['fireOffset','fireOffset'],['swapControls','swap',true],['vibrationOption','vibration',true],['qualityOption','quality']]){
         const input=el(id);if(check)input.checked=prefs[key];else input.value=prefs[key];

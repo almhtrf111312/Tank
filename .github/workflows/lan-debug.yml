@@ -1,7 +1,7 @@
 name: LAN recovery debug APK
 on:
   push:
-    branches: ['fix/player-hud-meteors', 'feat/balance-bots-home-rooms', 'feat/six-player-targeting', 'fix/team-hud-friendly-fire']
+    branches: ['fix/player-hud-meteors', 'feat/balance-bots-home-rooms', 'feat/six-player-targeting', 'fix/team-hud-friendly-fire', 'refactor/compact-lobby-camera']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,8 @@ jobs:
           set -euo pipefail
           npm ci --prefix tests --ignore-scripts
           python3 tests/run-game.py | tee game-test-results.txt
+          TANK_GAME_TEST=utility-settings.cjs python3 tests/run-game.py
+          TANK_GAME_TEST=utility-network.cjs python3 tests/run-game.py
           TANK_GAME_TEST=team-protection.cjs python3 tests/run-game.py
           TANK_GAME_TEST=fall-turn-cue.cjs python3 tests/run-game.py
           TANK_GAME_TEST=bot-smoke.cjs python3 tests/run-game.py
@@ -46,6 +48,16 @@ jobs:
           TANK_GAME_TEST=shared-seats.cjs python3 tests/run-game.py
           TANK_GAME_TEST=navigation-terrain.cjs python3 tests/run-game.py
           TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py | tee recovery-test-results.txt
+      - name: Browser layout and lobby controls
+        run: |
+          node tests/node_modules/playwright/cli.js install --with-deps chromium
+          TANK_GAME_TEST=visual-layout.cjs python3 tests/run-game.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tank-ui-preview
+          path: visual-results/*
+          if-no-files-found: warn
       - name: Install SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Restore signing identity for upgrade-compatible debug build
@@ -68,7 +80,7 @@ jobs:
           APK=app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" > signature.txt
           grep -q 'certificate SHA-256 digest: 5fe6429665cafb6a9594cfd6d77d84c672ee2bc44ae9c5d2b3f5fd3ad65c075c' signature.txt
-          cp "$APK" "deliverables/tank-lan-debug-1.3.0.$GITHUB_RUN_NUMBER.apk"
+          cp "$APK" "deliverables/tank-lan-debug-1.4.0.$GITHUB_RUN_NUMBER.apk"
           cp *test-results.txt signature.txt deliverables/
       - uses: actions/upload-artifact@v4
         with:

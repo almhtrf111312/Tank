@@ -34,6 +34,8 @@ jobs:
         run: |
           npm ci --prefix tests --ignore-scripts
           python3 tests/run-game.py
+          TANK_GAME_TEST=utility-settings.cjs python3 tests/run-game.py
+          TANK_GAME_TEST=utility-network.cjs python3 tests/run-game.py
           TANK_GAME_TEST=team-protection.cjs python3 tests/run-game.py
           TANK_GAME_TEST=fall-turn-cue.cjs python3 tests/run-game.py
           TANK_GAME_TEST=bot-smoke.cjs python3 tests/run-game.py
@@ -41,6 +43,10 @@ jobs:
           TANK_GAME_TEST=six-features.cjs python3 tests/run-game.py
           TANK_GAME_TEST=shared-seats.cjs python3 tests/run-game.py
           TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py
+      - name: Browser layout and lobby controls
+        run: |
+          node tests/node_modules/playwright/cli.js install --with-deps chromium
+          TANK_GAME_TEST=visual-layout.cjs python3 tests/run-game.py
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Restore signing identity
