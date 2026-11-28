@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const elements = JSON.parse(readFileSync(__dirname+'/dom.json','utf8'));
 let src = readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8').split('<script>')[1].split('</script>')[0];
 src = src.replace('      window.onload = () => {', `      window.testing = {
-  moveTank,terrain:()=>solidMask, WORLD_W, isSolid, crumbleTankSupport, net, state, config, render, resizeCanvas, enterRoom,roomCommand,pollNow:()=>poll(session),sent:()=>Promise.all([session.out,session.poseOut,session.checkpointReady]),session:()=>session, stepPhysics, fireWeapon,
+  updateHUD,updateWeaponHUD,clampCamera,moveTank,terrain:()=>solidMask, WORLD_W, isSolid, crumbleTankSupport, net, state, config, render, resizeCanvas, enterRoom,roomCommand,pollNow:()=>poll(session),sent:()=>Promise.all([session.out,session.poseOut,session.checkpointReady]),session:()=>session, stepPhysics, fireWeapon,
   selectWeapon, aimAtWorld, toggleOverview, finishLanTurn, applyTankDamage, carveTerrain, startNewGame, getWeapon, shotSpeed, traceBeam, fireBeam, onProjectileImpact, chooseComputerShot, traceShot,
   collapseTerrain,prefs,applyControls,battleFinished,upgradeStep,endGame,survivors,prepareAITurn,refreshRooms,receiveLanAction,sendNet,recoverSession,publishHostState,handleRoomFailure,netMetrics,worldState,encodeTerrain,timeoutWinner,expireMatch,observeFrame,renderScale,economicQuality,effectCount,
   mask: () => {
@@ -129,7 +129,7 @@ async function test(){
  assert.equal(api.state.projectiles.length,3);assert.equal(api.getWeapon('itano').name,'وابل صواريخ');
  const target=api.state.tanks[1],initialHP=target.hp;
  for(let i=0;i<3;i++)api.applyTankDamage(target,10);
- api.applyTankDamage(target,10);assert.equal(initialHP-target.hp,30,'entire barrage capped at 30');assert.ok(target.hp>0);
+ api.applyTankDamage(target,10);assert.equal(initialHP-target.hp,36,'entire barrage capped at 36');assert.ok(target.hp>0);
  for(const [weapon,cap] of [['volcano',40],['mirv',40],['plasma',35],['meteor',35]]){
    api.startNewGame(913,0);api.selectWeapon(weapon);api.fireWeapon(.5);const t=api.state.tanks[1],hp=t.hp;for(let i=0;i<12;i++)api.applyTankDamage(t,20);assert.equal(hp-t.hp,cap,weapon+' total cap');
  }

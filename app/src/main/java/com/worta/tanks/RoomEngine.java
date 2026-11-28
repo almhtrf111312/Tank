@@ -75,7 +75,7 @@ final class RoomEngine {
         if (action.equals("create")) {
             require(room == null, "أغلق الغرفة الحالية أولًا");
             int count = Json.number(data, "count"), hp = Json.number(data, "hp");
-            require(count >= 2 && count <= 4 && Arrays.asList(100, 200, 300).contains(hp), "خيارات غرفة غير صالحة");
+            require(count >= 2 && count <= 6 && Arrays.asList(100, 200, 300).contains(hp), "خيارات غرفة غير صالحة");
             String requestedFormat = Json.text(data,"format");
             require(requestedFormat.isEmpty() || requestedFormat.equals("free") || requestedFormat.equals("teams"), "نمط غير صالح");
 
@@ -143,16 +143,16 @@ final class RoomEngine {
             case "bot":
                 require(index==0 && !room.started,"المضيف يضيف الكمبيوتر قبل المعركة");
                 int botIdx=Json.number(data,"target"),botTeam=Json.number(data,"team");
-                require(botIdx>0 && botIdx<room.count && botTeam>=0 && botTeam<=1,"مقعد أو فريق غير صالح");
+                require(botIdx>0 && botIdx<room.count && botTeam>=0 && botTeam<=2,"مقعد أو فريق غير صالح");
                 String level=Json.text(data,"aiLevel");require(Arrays.asList("normal","medium","hard").contains(level),"مستوى غير صالح");
                 require(room.players.values().stream().noneMatch(p->p.index==botIdx),"المقعد مشغول");
-                require(!room.format.equals("teams")||room.players.values().stream().filter(p->p.team==botTeam).count()<2,"الفريق مكتمل");
+                require(!room.format.equals("teams")||room.players.values().stream().filter(p->p.team==botTeam).count()<3,"الفريق مكتمل");
                 Player bot=new Player(botIdx,now,"كمبيوتر "+botIdx);bot.bot=true;bot.aiLevel=level;bot.team=botTeam;bot.ready=bot.approved=true;room.players.put(token(),bot);
                 break;
             case "team":
                 require(!room.started && player.approved && room.format.equals("teams"),"اختر الفريق بعد قبول المضيف وقبل المعركة");
-                int team=Json.number(data,"team");require(team>=-1 && team<=1,"فريق غير صالح");
-                require(team==-1 || room.players.values().stream().filter(p->p!=player && p.team==team).count()<2,"الفريق مكتمل؛ الحد لاعبان");
+                int team=Json.number(data,"team");require(team>=-1 && team<=2,"فريق غير صالح");
+                require(team==-1 || room.players.values().stream().filter(p->p!=player && p.team==team).count()<3,"الفريق مكتمل؛ الحد ثلاثة لاعبين");
                 if(player.team!=team){player.team=team;player.ready=index==0 && team>=0;}
                 break;
             case "heartbeat": break;
@@ -164,9 +164,9 @@ final class RoomEngine {
             case "start":
                 require(index == 0 && (!room.started || room.done) && room.players.size() == room.count
                         && room.players.values().stream().allMatch(p -> p.ready && p.approved && (!room.format.equals("teams") || p.team>=0)), "بانتظار اكتمال اللاعبين والجاهزية");
-                require(!room.format.equals("teams") || (room.players.values().stream().anyMatch(p->p.team==0) && room.players.values().stream().anyMatch(p->p.team==1)),"يجب وجود لاعب في كل فريق");
+                require(!room.format.equals("teams") || (room.players.values().stream().map(p->p.team).distinct().count()>=2),"يجب وجود لاعب في كل فريق");
                 String theme = Json.text(data, "theme");
-                require(Arrays.asList("aurora", "canyon", "cyber").contains(theme), "ساحة غير صالحة");
+                require(Arrays.asList("aurora", "canyon", "cyber", "sky", "caves").contains(theme), "ساحة غير صالحة");
                 room.seriesRound = room.seriesRound >= room.seriesLength ? 1 : room.seriesRound + 1;
                 room.started = true;room.deadline=room.durationMs==0?Long.MAX_VALUE:now+room.durationMs;
                 room.fired = room.done = false;
@@ -202,6 +202,9 @@ final class RoomEngine {
 
     private void packet(int index, Map<String, Object> msg) {
         String requestedType=Json.text(msg,"type");
+        if(msg.containsKey("targetIdx")){int target=Json.number(msg,"targetIdx");require(target>=-1 && target<room.count,"هدف غير صالح");}
+        if(Json.text(msg,"weaponId").equals("teleport") && (requestedType.equals("FIRE")||requestedType.equals("FIRE_REQUEST"))){for(String axis:new String[]{"teleportX","teleportY"}){Object value=msg.get(axis);require(value instanceof Number && Double.isFinite(((Number)value).doubleValue()) && ((Number)value).doubleValue()>=0 && ((Number)value).doubleValue()<=(axis.equals("teleportX")?1600:900),"اختر موضع انتقال صالحاً");}}
+
         int revision=msg.containsKey("revision")?Json.number(msg,"revision"):room.revision+1;
         if(index==0 && requestedType.equals("HOST_STATE") && (revision<room.revision || room.fired&&Json.text(msg,"phase").equals("aim")))return;
         if(index==0 && requestedType.equals("HOST_STATE") && (room.done || room.sequence!=Json.number(msg,"turnSeq")))return;

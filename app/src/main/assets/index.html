@@ -591,7 +591,7 @@
 @media(orientation:landscape) and (max-height:520px){#setupModal .modal-card{width:min(980px,98vw);grid-template-columns: .65fr 1.7fr;max-height:96dvh}.setup-content{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px}.setup-content .setup-section{margin:0}.controls-hint{display:none}.setup-content .primary-cta{grid-column:1;grid-row:1}.setup-content .opt-btn{padding:6px;font-size:11px}.setup-content .opt-emoji{display:none}#p2pModal .modal-card{max-width:900px!important;width:96vw;padding:12px}#roomEntry{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#roomEntry[hidden]{display:none}#roomEntry>button{margin:0;padding:9px}#availableRooms{grid-column:1;grid-row:3/8;max-height:40vh;overflow:auto}#roomEntry>label,#roomEntry>details{grid-column:2}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:1;grid-row:2}.lan-label{margin:0!important}#multiHealth{font-size:11px}}
 #homeRooms{position:relative;z-index:2;width:100%;padding:8px;background:#101b2188;border-radius:10px}#homeRoomList{max-height:23vh;overflow:auto;font-size:12px}#homeRoomList button{display:block;width:100%;margin-top:5px}#setupModal .game-logo{flex-wrap:wrap}#homeRooms strong{font-size:13px}.exit-card{text-align:center;max-width:420px!important;border:1px solid #75b9c566;background:linear-gradient(145deg,#203843,#101e29);box-shadow:0 20px 80px #0009}.exit-symbol{font-size:40px;color:#7dd3fc}.exit-actions{display:flex;gap:12px;align-items:center}.exit-actions button{flex:1;margin:0;min-height:48px}.exit-card p{color:#bdd1da;line-height:1.7}
 @media(orientation:landscape){#setupModal,#p2pModal{padding:8px}#setupModal>.modal-card,#p2pModal>.modal-card{height:calc(100dvh - 16px);max-height:none;overflow:hidden}#setupModal>.modal-card{width:min(1200px,98vw);display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr)}#setupModal .game-logo{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px}#setupModal .game-logo h1{font-size:18px}#setupModal #heroCanvas{display:none}#setupModal .setup-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:8px;padding:10px;min-width:0}#setupModal .setup-section{margin:0}#setupModal .option-grid{gap:4px}#setupModal .opt-btn{min-height:34px;padding:5px;font-size:11px}#setupModal .opt-emoji,#setupModal .controls-hint{display:none}#setupModal label{font-size:12px;margin:0}#setupModal input,#setupModal select{max-width:100%;min-width:0}#setupModal .compact-options{display:grid;gap:4px;grid-column:2/4}#setupModal .primary-cta{grid-column:1;grid-row:auto;padding:8px;min-height:40px}#p2pModal>.modal-card{width:min(1100px,98vw);max-width:none!important;display:flex;flex-direction:column}#p2pModal #roomEntry{min-height:0;flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px 12px;align-items:center}#p2pModal #roomEntry[hidden]{display:none}#roomEntry>label{grid-column:2}#availableRooms{grid-column:1;grid-row:2/5;max-height:none;height:100%;overflow:auto}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:3;grid-row:1}#roomEntry>details{grid-column:3;max-height:100%;overflow:auto}#roomEntry>details:first-of-type{grid-row:2}#roomEntry>details:last-of-type{grid-row:3/5}#roomEntry button{margin:0;padding:7px;min-height:36px}#roomEntry input{padding:5px}#p2pModal .p2p-status{margin:4px;font-size:12px}#p2pModal .drawer-header{margin:0!important}#p2pModal #lobby{min-height:0;overflow:auto}#homeRoomList{max-height:35vh}}
-</style>
+#multiHealth{width:calc(100vw - 300px);max-width:1000px;background:transparent;gap:5px}#multiHealth>span{border:1px solid #6d899455;border-radius:999px;padding:5px 9px;background:#10212bd9;min-width:0;transition:box-shadow .2s,border-color .2s}#multiHealth>span.active-player{border-color:var(--neon);box-shadow:0 0 9px var(--neon),inset 0 0 9px color-mix(in srgb,var(--neon) 20%,transparent)}#multiHealth progress{border-radius:99px;height:5px}#btnWeapons[hidden]{display:none!important}@media(max-width:740px){#multiHealth{width:calc(100vw - 210px)}#multiHealth>span{padding:4px;font-size:10px}}</style>
 <style>
 .compact-options{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.compact-options label,#controlSettings label{display:block;font-size:13px;margin:9px 0;color:#d6e9ed}select{background:#172c34;color:white;border:1px solid #567780;border-radius:7px;padding:6px}
 .hud-bottom .corner-cluster{opacity:var(--control-opacity,.72);transform:scale(var(--control-scale,1));transform-origin:bottom center;position:relative}
@@ -724,12 +724,12 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             <div class="option-grid" id="themeOptions">
               <button class="opt-btn active" data-theme="aurora"><span class="opt-emoji">▴</span><span>قمم الشفق</span></button>
               <button class="opt-btn" data-theme="canyon"><span class="opt-emoji">◒</span><span>وادي الغروب</span></button>
-              <button class="opt-btn" data-theme="cyber"><span class="opt-emoji">▥</span><span>ساحة النيون</span></button>
+              <button class="opt-btn" data-theme="sky"><span>عقبات السماء</span></button><button class="opt-btn" data-theme="caves"><span>جحور الصخر</span></button><button class="opt-btn" data-theme="cyber"><span class="opt-emoji">▥</span><span>ساحة النيون</span></button>
             </div>
           </div>
 
           <label>اسم اللاعب <input id="savedPlayerName" maxlength="32" placeholder="اسمك المحفوظ"></label><label>مدة المباراة <select id="matchDuration"><option value="600000">١٠ دقائق</option><option value="0">بدون وقت</option></select></label><label>دم الدبابة <select id="health"><option value="100" selected>١٠٠٪</option><option value="200">٢٠٠٪</option><option value="300">٣٠٠٪</option></select></label>
-          <label id="sameCount" hidden>عدد اللاعبين <select id="seatCount"><option>2</option><option>3</option><option>4</option></select></label>
+          <label id="sameCount" hidden>عدد اللاعبين <select id="seatCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
           <label id="aiOptions">مستوى الخصم
             <select id="aiLevel">
               <option value="normal">عادي</option>
@@ -763,7 +763,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         <section id="roomEntry" hidden>
           <label class="lan-label">اسمك <input id="playerName" maxlength="32" placeholder="اسم اللاعب"></label>
           <label class="lan-label">اسم الغرفة <input id="roomName" maxlength="32" placeholder="مثلاً: غرفة الأصدقاء"></label>
-          <label>عدد اللاعبين <select id="slots"><option>2</option><option>3</option><option>4</option></select></label>
+          <label>عدد اللاعبين <select id="slots"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
           <button class="primary-cta" id="createRoom">إنشاء غرفة</button>
           <button class="secondary-btn" id="refreshRooms">تحديث الغرف على الشبكة</button>
           <div id="availableRooms" aria-live="polite"></div>
@@ -775,7 +775,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         </section>
         <section id="lobby" hidden>
           <strong id="roomNumber"></strong><p id="manualHostInfo" dir="ltr" style="font-size:11px;word-break:break-all"></p><div id="roster"></div>
-          <label id="teamChoice">فريقك <select id="myTeam"><option value="-1">اختر الفريق</option><option value="0">الفريق الأول</option><option value="1">الفريق الثاني</option></select></label>
+          <label id="teamChoice">فريقك <select id="myTeam"><option value="-1">اختر الفريق</option><option value="0">الفريق الأول</option><option value="1">الفريق الثاني</option><option value="2">الفريق الثالث</option></select></label>
           <div id="admissionActions"></div>
           <button id="roomReady" class="primary-cta">أنا جاهز</button>
           <button id="roomStart" class="primary-cta">ابدأ المعركة</button>
@@ -856,20 +856,22 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
       };
 
+      THEMES.sky={...THEMES.aurora,name:'عقبات السماء'};THEMES.caves={...THEMES.canyon,name:'جحور الصخر'};
       const WEAPONS = [
-        { id:'mine',name:'لغم أرضي',icon:'◈',ammo:3,dmg:32,radius:48,type:'mine',color:'#a3e635',desc:'يبقى عند نقطة الاصطدام ويُفعّل عند اقتراب دبابة في دور لاحق.' },
-        { id: 'shell', name: 'قذيفة قياسية', icon: '💥', ammo: Infinity, dmg: 32, radius: 52, type: 'shell', color: '#fbbf24', desc: 'قذيفة مدفعية متوازنة بانفجار ناري' },
+        { id:'mine',name:'لغم أرضي',icon:'◈',ammo:3,dmg:35,radius:48,type:'mine',color:'#a3e635',desc:'يبقى عند نقطة الاصطدام ويُفعّل عند اقتراب دبابة في دور لاحق.' },
+        {id:'teleport',name:'انتقال آمن',icon:'◇',ammo:3,dmg:0,radius:0,type:'teleport',color:'#c4b5fd',desc:'انقر على مكان فارغ؛ ثلاثة انتقالات مع حماية حتى أول هبوط.'},
+        { id: 'shell', name: 'قذيفة قياسية', icon: '💥', ammo: Infinity, dmg: 35, radius: 52, type: 'shell', color: '#fbbf24', desc: 'قذيفة مدفعية متوازنة بانفجار ناري' },
         { id: 'mirv', name: 'قذيفة انشطارية', icon: '🎆', ammo: 4, dmg: 12, radius: 42, type: 'mirv', color: '#f43f5e', desc: 'تنشطر في القمة إلى 4 رؤوس ملونة!' },
         { id: 'drill', name: 'خارقة الأرض', icon: '🔩', ammo: 3, dmg: 32, radius: 64, type: 'drill', color: '#f97316', desc: 'تخترق الجبال وتحفر نفقاً ثم تنفجر بالداخل!' },
         { id: 'kame', name: 'نبضة ليزر', icon: '⚡', ammo: 1, dmg: 32, range: 1400, hitRadius: 25, cutRadius: 17, width: 28, type: 'beam', color: '#38bdf8', desc: 'شعاع بعيد المدى يخترق التضاريس.' },
         { id: 'meteor', name: 'ضربة النيزك', icon: '☄️', ammo: 1, dmg: 35, radius: 92, type: 'meteor', color: '#ef4444', callout: '☄️ استدعاء النيزك السماوي!', desc: 'انقر على الخريطة لفتح بوابة وإنزال نيزك عملاق!' },
-        { id: 'itano', name: 'وابل صواريخ', icon: '🚀', ammo: 1, dmg: 10, radius: 34, type: 'itano', color: '#a855f7', callout: '🚀 وابل صواريخ!', desc: '3 صواريخ موجهة؛ مجموع الضرر المباشر لا يتجاوز 30 لكل دبابة.' },
+        { id: 'itano', name: 'وابل صواريخ', icon: '🚀', ammo: 1, dmg: 12, radius: 34, type: 'itano', color: '#a855f7', callout: '🚀 وابل صواريخ!', desc: '3 صواريخ موجهة؛ مجموع الضرر المباشر لا يتجاوز 36 لكل دبابة.' },
         { id: 'blackhole', name: 'الثقب الأسود', icon: '🌀', ammo: 1, dmg: 35, radius: 86, type: 'blackhole', color: '#8b5cf6', callout: '🌀 تفجير الثقب الأسود!', desc: 'يجذب دبابة الخصم والغبار ثم ينهار بانفجار هائل!' },
-        { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 30, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
+        { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 35, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
         { id: 'volcano', name: 'ثوران البركان', icon: '🌋', ammo: 2, dmg: 14, radius: 36, type: 'volcano', color: '#ea580c', callout: '🌋 ثوران البركان الملتهب!', desc: 'أربع كرات حمم؛ ضرر الهجمة محدود ومتوازن.' },
         { id: 'shield', name: 'درع طاقة وإصلاح', icon: '🛡️', ammo: 2, dmg: 0, radius: 0, type: 'shield', color: '#22c55e', callout: '🛡️ تفعيل الدرع النانوي (+35)!', desc: 'يصلح +35 صحة ويفعّل درعاً يقلل الضرر 40%!' },
-        { id: 'triple', name: 'رشقة ثلاثية', icon: '✦', ammo: 3, dmg: 10, radius: 32, type: 'shell', color: '#ffd491', desc: 'ثلاث قذائف خفيفة بزوايا متقاربة.' },
-        { id: 'sticky', name: 'قذيفة لاصقة', icon: '◉', ammo: 2, dmg: 32, radius: 49, type: 'sticky', color: '#f9a8d4', desc: 'تلتصق عند الاصطدام ثم تنفجر بعد لحظة.' },
+        { id: 'triple', name: 'رشقة ثلاثية', icon: '✦', ammo: 3, dmg: 12, radius: 32, type: 'shell', color: '#ffd491', desc: 'ثلاث قذائف خفيفة بزوايا متقاربة.' },
+        { id: 'sticky', name: 'قذيفة لاصقة', icon: '◉', ammo: 2, dmg: 35, radius: 49, type: 'sticky', color: '#f9a8d4', desc: 'تلتصق عند الاصطدام ثم تنفجر بعد لحظة.' },
         { id: 'pulse', name: 'نبضة دافعة', icon: '◎', ammo: 3, dmg: 30, radius: 160, type: 'pulse', color: '#99f6e4', desc: 'تدفع الدبابات القريبة وتترك الأرض سليمة.' }
       ];
 
@@ -1009,8 +1011,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=2;
-      const SHOT_CAPS={shell:32,itano:30,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:30,sticky:32,pulse:30,mine:32};
+      const PROTOCOL=3;
+      const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
       let guestCuts=0,guestRects=0,lastWorldKey='',tournament=null,matchSeed=0;
@@ -1077,7 +1079,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
       function encodeTerrain(){let bit=0,count=0;const runs=[];for(const pixel of solidMask){if(pixel!==bit){runs.push(count);count=0;bit=pixel;}count++;}runs.push(count);return runs;}
       function loadTerrain(runs){let offset=0,bit=0;for(const n of runs){if(!Number.isInteger(n)||n<0||offset+n>solidMask.length)throw Error('لقطة أرض غير صالحة');solidMask.fill(bit,offset,offset+n);offset+=n;bit^=1;}if(offset!==solidMask.length)throw Error('لقطة أرض غير مكتملة');const pixels=tCtx.getImageData(0,0,WORLD_W,WORLD_H);for(let i=0;i<solidMask.length;i++)if(!solidMask[i])pixels.data[i*4+3]=0;tCtx.putImageData(pixels,0,0);}
-      function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon};if(ammo)pose.ammo={...t.ammo};return pose;}
+      function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon,targetIdx:t.targetIdx??-1,teleportSafe:!!t.teleportSafe};if(ammo)pose.ammo={...t.ammo};return pose;}
       function decodeAmmo(ammo){return Object.fromEntries(Object.entries(ammo||{}).map(([k,v])=>[k,v===null?Infinity:v]));}
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
       let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
@@ -1092,7 +1094,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if(Number.isFinite(msg.revision))state.lastRevision=msg.revision;
         const oldPhase=state.phase;state.turnSeq=msg.turnSeq;state.activeIdx=msg.activeIdx;state.wind=msg.wind;state.round=msg.round;state.phase=msg.phase;state.turnFired=msg.phase==='firing'||msg.phase==='settle';state.awaitingShot=false;
         msg.tanks.forEach((pose,i)=>{const tank=state.tanks[i];if(!tank)return;const wasAlive=tank.hp>0;const {x,y,ammo,...rest}=pose;
-          if(!full&&!final&&i===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;}
+          if(!full&&!final&&i===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
         for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
@@ -1113,9 +1115,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function receiveLanAction(msg){
         if(!net.matchStarted||msg.matchId!==net.lastMatchId)return;
         if(net.role==='host'){
-          if(msg.type==='CONTROL'&&msg.idx===state.activeIdx&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.awaitingShot&&!state.turnFired){remoteControl={...msg,seen:performance.now()};const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;if(t.ammo[msg.weaponId]>0)t.selectedWeapon=msg.weaponId;}
-          if(msg.type==='FIRE_REQUEST'&&msg.idx===state.activeIdx&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.awaitingShot&&!state.turnFired){const t=state.tanks[state.activeIdx];remoteControl=null;state.awaitingShot=true;if(t.ammo[msg.weaponId]>0)t.selectedWeapon=msg.weaponId;t.aimAngle=msg.aimAngle;sendNet({type:'FIRE',shotSeed:Math.floor(Math.random()*1e9),turnSeq:state.turnSeq,idx:t.idx,weaponId:t.selectedWeapon,power:msg.power,targetX:msg.targetX,...tankPose(t)});}
-          if(msg.type==='FIRE'&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.turnFired){const t=state.tanks[msg.idx];Object.assign(t,{x:msg.x,y:msg.y,aimAngle:msg.aimAngle,selectedWeapon:msg.weaponId});setSeed(msg.shotSeed);state.awaitingShot=false;fireWeapon(msg.power,msg.targetX,true);}return;
+          if(msg.type==='CONTROL'&&msg.idx===state.activeIdx&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.awaitingShot&&!state.turnFired){remoteControl={...msg,seen:performance.now()};const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.targetIdx=msg.targetIdx??-1;if(t.ammo[msg.weaponId]>0)t.selectedWeapon=msg.weaponId;}
+          if(msg.type==='FIRE_REQUEST'&&msg.idx===state.activeIdx&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.awaitingShot&&!state.turnFired){const t=state.tanks[state.activeIdx];remoteControl=null;state.awaitingShot=true;if(t.ammo[msg.weaponId]>0)t.selectedWeapon=msg.weaponId;t.aimAngle=msg.aimAngle;t.targetIdx=msg.targetIdx??-1;t.teleportX=msg.teleportX;t.teleportY=msg.teleportY;sendNet({type:'FIRE',shotSeed:Math.floor(Math.random()*1e9),turnSeq:state.turnSeq,idx:t.idx,weaponId:t.selectedWeapon,power:msg.power,targetX:msg.targetX,teleportX:t.teleportX,teleportY:t.teleportY,...tankPose(t)});}
+          if(msg.type==='FIRE'&&msg.turnSeq===state.turnSeq&&state.phase==='aim'&&!state.turnFired){const t=state.tanks[msg.idx];Object.assign(t,{x:msg.x,y:msg.y,aimAngle:msg.aimAngle,selectedWeapon:msg.weaponId,targetIdx:msg.targetIdx??-1,teleportX:msg.teleportX,teleportY:msg.teleportY});setSeed(msg.shotSeed);state.awaitingShot=false;fireWeapon(msg.power,msg.targetX,true);}return;
         }
         if(msg.type==='HEALTH_EVENT'){
           if(msg.turnSeq<state.turnSeq)return;const t=state.tanks[msg.idx];if(!t)return;const alive=t.hp>0;if((msg.revision??Infinity)>=(state.lastRevision||0)){t.hp=msg.hp;t.shield=msg.shield;state.lastRevision=msg.revision??state.lastRevision;}t.hurtTimer=24;if(alive&&t.hp<=0)remoteDeath(t);state.floatingTexts.push({x:msg.x,y:msg.y-38,text:msg.label,color:msg.delta<0?'#4ade80':'#fb7185',life:68});updateSpectator();updateHUD();return;
@@ -1152,7 +1154,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if(done){state.turnSeq=sequence+1;endGame(winner);}else beginTurn(nextIdx);
         sendNet({type:'LAN_RESULT',turnSeq:sequence,nextIdx,done,winnerIdx:done?(winner?.idx??-1):undefined,wind:state.wind,round:state.round,...terrainDelta(),mines:state.mines,tournament,tanks:state.tanks.map(t=>tankPose(t))});lanCuts=[];
       }
-      function syncLanTank(tank){if(net.role!=='guest'||!session)return;const key=JSON.stringify([tank.aimAngle,tank.selectedWeapon,state.keys]),pressed=Object.values(state.keys).some(Boolean);if(key===session.lastControlKey&&!pressed)return;if(sendNet({type:'CONTROL',idx:tank.idx,turnSeq:state.turnSeq,aimAngle:tank.aimAngle,weaponId:tank.selectedWeapon,keys:{...state.keys}}))session.lastControlKey=key;}
+      function syncLanTank(tank){if(net.role!=='guest'||!session)return;const key=JSON.stringify([tank.aimAngle,tank.selectedWeapon,tank.targetIdx,state.keys]),pressed=Object.values(state.keys).some(Boolean);if(key===session.lastControlKey&&!pressed)return;if(sendNet({type:'CONTROL',idx:tank.idx,turnSeq:state.turnSeq,aimAngle:tank.aimAngle,weaponId:tank.selectedWeapon,targetIdx:tank.targetIdx??-1,keys:{...state.keys}}))session.lastControlKey=key;}
       function isLocalTurn(){const t=state.tanks[state.activeIdx];if(!t||t.isAI||t.hp<=0)return false;if(config.mode==='p2p')return net.connected&&!state.awaitingShot&&state.activeIdx===net.localTankIdx;return true;}
       function publishHostState(){const s=session;if(!s||net.role!=='host'||!state.running||state.gameOver||!s.checkpointReady)return;const now=performance.now();if(now-lastHostState<100)return;const world=worldState(false),key=JSON.stringify(world)+':'+terrainHistory.length+':'+terrainRects.length;if(key===lastWorldKey&&now-lastHostState<600)return;if(sendNet({type:'HOST_STATE',...world,...terrainDelta()})){lastHostState=now;lastWorldKey=key;}}
       function guestVisualStep(){
@@ -1256,6 +1258,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         tCtx.strokeStyle = theme.topGlow; tCtx.lineWidth = 3.5; tCtx.beginPath();
         for (let x = 0; x < WORLD_W; x++) { if (x === 0) tCtx.moveTo(x, heights[x] + 1); else tCtx.lineTo(x, heights[x] + 1); }
         tCtx.stroke();
+        if(themeKey==='sky')for(let n=0;n<3;n++){const x=260+n*460+Math.floor(seededRand()*100),top=120+Math.floor(seededRand()*100),base=Math.floor(heights[x]);tCtx.fillStyle=theme.rockColor;tCtx.fillRect(x,top,30,base-top+20);tCtx.fillRect(x-65,top,160,30);for(let y=top;y<base+20;y++)solidMask.fill(1,y*WORLD_W+x,y*WORLD_W+x+30);for(let y=top;y<top+30;y++)solidMask.fill(1,y*WORLD_W+x-65,y*WORLD_W+x+95);}
+        if(themeKey==='caves')for(let n=0;n<4;n++){const x=180+n*360+Math.floor(seededRand()*80),y=Math.max(heights[x]+50,630),rx=65+Math.floor(seededRand()*25),ry=45;tCtx.save();tCtx.globalCompositeOperation='destination-out';tCtx.beginPath();tCtx.ellipse(x,y,rx,ry,0,0,Math.PI*2);tCtx.fill();tCtx.restore();for(let yy=Math.floor(y-ry);yy<=y+ry;yy++)for(let xx=x-rx;xx<=x+rx;xx++)if(((xx-x)/rx)**2+((yy-y)/ry)**2<=1)solidMask[yy*WORLD_W+xx]=0;}
       }
 
       function isSolid(x, y) {
@@ -1400,7 +1404,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const hp = Math.round(health * HEALTH_SCALE);
         const palette = [
           ['الحمراء','#f43f5e','#fda4af','#881337'], ['الزرقاء','#38bdf8','#bae6fd','#0c4a6e'],
-          ['الخضراء','#22c55e','#bbf7d0','#14532d'], ['الذهبية','#f6b847','#fff1ae','#854d0e']
+          ['الخضراء','#22c55e','#bbf7d0','#14532d'], ['الذهبية','#f6b847','#fff1ae','#854d0e'],['البنفسجية','#a78bfa','#ddd6fe','#5b21b6'],['البرتقالية','#fb923c','#fed7aa','#9a3412']
         ];
         const spawnSlots=Array.from({length:count},(_,i)=>x1+i*(x2-x1)/(count-1));
         for(let i=count-1;i>0;i--){const j=Math.floor(seededRand()*(i+1));[spawnSlots[i],spawnSlots[j]]=[spawnSlots[j],spawnSlots[i]];}
@@ -1509,6 +1513,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if (config.mode === 'p2p' && net.connected) {
           syncLanTank(tank);
         }
+        if(id==='teleport')showToast('اختر مكاناً فارغاً على الخريطة للانتقال الآمن');
         if (id === 'meteor') showToast('☄️ انقر نقرة سريعة على الخريطة لإنزال النيزك!');
         else if (id === 'shield') showToast('🛡️ اضغط 🔥 إطلاق لتفعيل الدرع والإصلاح!');
       }
@@ -1521,8 +1526,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const w = getWeapon(tank.selectedWeapon);
         if ((tank.ammo[w.id] || 0) <= 0) return;
 
+        if(w.type==='teleport'&&!fromNet){const tx=Math.max(30,Math.min(WORLD_W-30,tank.teleportX??targetX??state.pointer.worldX)),ty=Math.max(30,Math.min(WORLD_H-40,tank.teleportY??state.pointer.worldY));if([[0,0],[-18,-10],[18,-10],[-18,10],[18,10]].some(([x,y])=>isSolid(tx+x,ty+y))){showToast('اختر مكاناً فارغاً للانتقال');return;}}
         if (!fromNet && config.mode === 'p2p' && net.connected) {
-          const firePkt = { type: net.role==='guest'?'FIRE_REQUEST':'FIRE', shotSeed:Math.floor(Math.random()*1e9), turnSeq: state.turnSeq, idx: state.activeIdx, weaponId: w.id, power: powerRatio, targetX, x: tank.x, y: tank.y, aimAngle: tank.aimAngle, fuel: tank.fuel, vx:tank.vx, vy:tank.vy, slope:tank.slope, hp:tank.hp };
+          const firePkt = { type: net.role==='guest'?'FIRE_REQUEST':'FIRE', shotSeed:Math.floor(Math.random()*1e9), turnSeq: state.turnSeq, idx: state.activeIdx, weaponId: w.id, power: powerRatio, targetX,targetIdx:tank.targetIdx??-1,teleportX:tank.teleportX,teleportY:tank.teleportY, x: tank.x, y: tank.y, aimAngle: tank.aimAngle, fuel: tank.fuel, vx:tank.vx, vy:tank.vy, slope:tank.slope, hp:tank.hp };
           state.awaitingShot=true;
           cancelInput();
           updateTurnStatus();
@@ -1530,6 +1536,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           return;
         }
 
+        if(w.type==='teleport'){const tx=Math.max(30,Math.min(WORLD_W-30,tank.teleportX??targetX??state.pointer.worldX)),ty=Math.max(30,Math.min(WORLD_H-40,tank.teleportY??state.pointer.worldY));if([[0,0],[-18,-10],[18,-10],[-18,10],[18,10]].some(([x,y])=>isSolid(tx+x,ty+y))){state.awaitingShot=false;if(fromNet){state.turnFired=true;finishShootingPhase(30);}showToast('اختر مكاناً فارغاً للانتقال');return;}tank.x=tx;tank.y=ty;tank.vx=tank.vy=0;tank.teleportSafe=true;tank.teleportX=tank.teleportY=undefined;tank.ammo.teleport--;state.turnFired=true;state.phase='settle';state.settleTimer=80;state.settleDeadline=state.time+240;return;}
         if (config.mode === 'p2p') checkpointLanShot();
         state.turnFired = true;state.shotDamage={};haptic(12);
         if (isFinite(tank.ammo[w.id])) tank.ammo[w.id]--;
@@ -1583,7 +1590,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
         // 4. ITANO CIRCUS ANIME MISSILE BARRAGE (7 curving homing micro-missiles!)
         if (w.type === 'itano') {
-          const enemy = nearestEnemy(tank);
+          const enemy = state.tanks.find(t=>t.idx===tank.targetIdx&&t.hp>0&&t.team!==tank.team)||nearestEnemy(tank);
           state.phase = 'firing'; state.camera.manualPan = false;
           for (let i = 0; i < 3; i++) {
             const spread = tank.aimAngle + (i - 1) * 0.22;
@@ -1594,7 +1601,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
               weapon: w, ownerIdx: state.activeIdx, age: 0, trail: [],
               homingDelay: 18 + i * 5,
               targetX: enemy.x + (seededRand() - 0.5) * 110,
-              targetY: enemy.y - 10,
+              targetY: enemy.y - 10,targetIdx:enemy.idx,
               color: ['#f43f5e', '#38bdf8', '#facc15', '#a855f7', '#22d3ee', '#fb923c', '#ec4899'][i]
             });
           }
@@ -1901,22 +1908,23 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const plan=chooseComputerShot(ai,target,hard);
         if(level==='normal'){plan.targetAngle+=(Math.random()-.5)*.13;plan.power=Math.max(.18,Math.min(1,plan.power+(Math.random()-.5)*.12));}
         let weapon='shell',best=-Infinity;
-        if(level!=='normal'){
-          for(const id of ['shell','drill','triple','sticky','pulse']){
+        {
+          for(const id of WEAPONS.filter(w=>!['shield','teleport'].includes(w.id)).map(w=>w.id)){
             if(!(ai.ammo[id]>0))continue;
             const w=getWeapon(id),point=traceShot(ai,w,plan.targetAngle,plan.power,target);
             const miss=Math.hypot(target.x-point.x,target.y-6-point.y);
             const own=Math.hypot(ai.x-point.x,ai.y-point.y);
-            const score=w.dmg*Math.max(0,1-miss/(w.radius+22))*(id==='triple'?1.7:1)-Math.max(0,w.radius-own)*2+(id==='drill'&&miss<150?7:0);
+            const score=w.dmg*Math.max(0,1-miss/(w.radius+22))*(id==='triple'?1.7:1)-Math.max(0,w.radius-own)*2+(id==='drill'&&miss<150?7:0)+(ai.usedWeapons?.includes(id)?-12:50)+seededRand()*8;
             if(score>best){best=score;weapon=id;}
           }
-          if(ai.ammo.kame>0 && Math.abs(target.y-ai.y)<170 && ai.hp>ai.maxHp*.25){weapon='kame';plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);}
+          if(!ai.usedWeapons?.includes('kame')&&ai.ammo.kame>0 && Math.abs(target.y-ai.y)<170 && ai.hp>ai.maxHp*.25){weapon='kame';plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);}
           if(ai.hp<ai.maxHp*.42 && ai.ammo.shield>0)weapon='shield';
           if(ai.aiMemory && weapon==='shell' && Math.abs(ai.aiMemory.targetX-target.x)<45 && Math.abs(ai.aiMemory.originX-ai.x)<20 && Math.abs(ai.aiMemory.wind-state.wind)<.2){
             plan.power=Math.max(.15,Math.min(1,plan.power+ai.aiMemory.error*Math.sign(target.x-ai.x)*.00008));
           }
         }
-        ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?48:65};updateWeaponHUD();
+        if(ai.ammo.teleport>0&&ai.hp<ai.maxHp*.35&&!(ai.ammo.shield>0)){const tx=Math.max(70,Math.min(WORLD_W-70,ai.x+(ai.x<target.x?-220:220)));ai.teleportX=tx;ai.teleportY=Math.max(45,findSurfaceY(tx)-180);weapon='teleport';}
+        ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?48:65};updateWeaponHUD();
       }
 
       // ============================================================
@@ -2073,7 +2081,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if (grounded && !crumbling) {
             let lift = 0;
             while (isSolid(t.x, t.y + 11) && lift < 24) { t.y -= 1; lift++; }
-            if (impactVy > 7.8) {
+            if (impactVy > 7.8 && !t.teleportSafe) {
               const fallDmg = Math.min(28, Math.round((impactVy - 7.2) * 3.2));
               if (t.hp > 0) {
                 applyTankDamage(t, fallDmg, '💥 سقوط!');
@@ -2090,9 +2098,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             // Smooth slope angle
             const leftY = findLocalY(t.x - 12, t.y), rightY = findLocalY(t.x + 12, t.y);
             const normal=getSurfaceNormal(t.x,t.y+12,10);const targetSlope=Math.atan2(normal.x,-normal.y);
-            if(t.wasGrounded===false && Math.cos(t.slope)<0){applyTankDamage(t,Math.min(24,8+Math.round(impactVy*1.5)),'↻ انقلاب');t.toppledFrames=50;}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
+            if(t.wasGrounded===false && Math.cos(t.slope)<0 && !t.teleportSafe){applyTankDamage(t,Math.min(24,8+Math.round(impactVy*1.5)),'↻ انقلاب');t.toppledFrames=50;}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
           }
-          if(!grounded){if(t.wasGrounded && Math.abs(t.slope)>1.05)t.angularV=Math.sign(t.slope)*.09;t.slope+=(t.angularV||0);}else t.angularV=0;t.wasGrounded=grounded;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
+          if(!grounded){if(t.wasGrounded && Math.abs(t.slope)>1.05)t.angularV=Math.sign(t.slope)*.09;t.slope+=(t.angularV||0);}else t.angularV=0;t.wasGrounded=grounded;if(grounded)t.teleportSafe=false;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
 
           // Smoke when heavily damaged (< 40% HP)
           if (t.hp < t.maxHp * 0.4 && state.time % 8 === 0) {
@@ -2113,14 +2121,14 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
               p.y = p.attachedTank.y + p.offsetY;
             }
             if (--p.fuse <= 0) {
-              explode(p.x, p.y, p.weapon.radius, p.weapon.dmg, p.color);
+              explode(p.x, p.y, p.weapon.radius, p.weapon.dmg, p.color,false,false,p.attachedTank||null);
               state.projectiles.splice(i, 1);
             }
             continue;
           } else if (p.weapon.type === 'itano') {
             // Iconic anime curving homing missiles!
             if (p.age > p.homingDelay) {
-              const desAng = Math.atan2(p.targetY - p.y, p.targetX - p.x);
+              const tracked=state.tanks[p.targetIdx];if(tracked?.hp>0){p.targetX=tracked.x;p.targetY=tracked.y-10;}const desAng = Math.atan2(p.targetY - p.y, p.targetX - p.x);
               const curAng = Math.atan2(p.vy, p.vx);
               let diff = desAng - curAng;
               while (diff > Math.PI) diff -= Math.PI * 2;
@@ -2315,7 +2323,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           return;
         }
         if (w.type === 'volcano') {
-          explode(p.x, p.y, 40, 12, '#ea580c', false);
+          explode(p.x, p.y, 40, target?35:12, '#ea580c', false,false,target);
           for (let k = 0; k < 4; k++) {
             const ang = -Math.PI / 2 + (k - 1.5) * 0.23;
             const spd = 7.5 + seededRand() * 4.5;
@@ -2339,8 +2347,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function moveTank(t, dx) {if(t.toppledFrames>0)return;
         const nx = t.x + dx;
         if (nx < 28 || nx > WORLD_W - 28) return;
-        for (let climb = 0; climb <= 26; climb++) {
-          if (!isSolid(nx, t.y + 8 - climb) && !isSolid(nx, t.y - 4 - climb)) {
+        for (let climb = 0; climb <= 42; climb++) {
+          if (!isSolid(nx, t.y + 8 - climb) && !isSolid(nx, t.y - 4 - climb)&&!isSolid(nx+Math.sign(dx)*17,t.y+6-climb)) {
             t.x = nx; t.y -= climb; t.fuel = Math.max(0, t.fuel - 0.85); t.wheelPhase += dx * 0.25;
             document.getElementById('fuelFill').style.width = `${t.fuel}%`;
             if (state.time % 5 === 0) {
@@ -2352,7 +2360,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
 
       function focusCameraOn(wx, wy) { state.camera.targetX = wx; state.camera.targetY = wy; }
-      function getMinZoom() { return Math.min(canvas.clientWidth / WORLD_W, canvas.clientHeight / WORLD_H) * .96; }
+      function getMinZoom() { return Math.max(canvas.clientWidth / WORLD_W, canvas.clientHeight / WORLD_H); }
       function battleZoom() { return Math.min(1.65, Math.max(.91, canvas.clientWidth / 1020)); }
       function fitCameraDefault() {
         const z = state.running ? battleZoom() : Math.max(.46, getMinZoom());
@@ -2369,12 +2377,12 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         document.getElementById('btnMap').setAttribute('aria-pressed',String(overview));
       }
       function clampCamera() {
-        const vw = canvas.clientWidth, vh = canvas.clientHeight, z = state.camera.zoom;
+        const vw = canvas.clientWidth, vh = canvas.clientHeight;state.camera.zoom=Math.max(getMinZoom(),state.camera.zoom);state.camera.targetZoom=Math.max(getMinZoom(),state.camera.targetZoom);const z=state.camera.zoom;
         const hw = vw / (2 * z), hh = vh / (2 * z);
-        if (hw >= WORLD_W / 2 + 60) { state.camera.x = WORLD_W / 2; state.camera.targetX = WORLD_W / 2; }
-        else { state.camera.x = Math.max(hw - 60, Math.min(WORLD_W - hw + 60, state.camera.x)); state.camera.targetX = Math.max(hw - 60, Math.min(WORLD_W - hw + 60, state.camera.targetX)); }
-        if (hh >= WORLD_H / 2 + 50) { state.camera.y = WORLD_H / 2; state.camera.targetY = WORLD_H / 2; }
-        else { state.camera.y = Math.max(hh - 50, Math.min(WORLD_H - hh + 50, state.camera.y)); state.camera.targetY = Math.max(hh - 50, Math.min(WORLD_H - hh + 50, state.camera.targetY)); }
+        if (hw >= WORLD_W / 2) { state.camera.x = WORLD_W / 2; state.camera.targetX = WORLD_W / 2; }
+        else { state.camera.x = Math.max(hw, Math.min(WORLD_W - hw, state.camera.x)); state.camera.targetX = Math.max(hw, Math.min(WORLD_W - hw, state.camera.targetX)); }
+        if (hh >= WORLD_H / 2) { state.camera.y = WORLD_H / 2; state.camera.targetY = WORLD_H / 2; }
+        else { state.camera.y = Math.max(hh, Math.min(WORLD_H - hh, state.camera.y)); state.camera.targetY = Math.max(hh, Math.min(WORLD_H - hh, state.camera.targetY)); }
       }
 
       // ============================================================
@@ -2614,7 +2622,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           }
           ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
         }
-        paintedTank(ctx,t,state.time);
+        if(active){ctx.save();ctx.shadowColor=t.color;ctx.shadowBlur=24;ctx.strokeStyle=t.glow;ctx.lineWidth=3;ctx.globalAlpha=.7+.2*Math.sin(state.time*.08);ctx.beginPath();ctx.ellipse(t.x,t.y,37,28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}paintedTank(ctx,t,state.time);
         if(config.format==='teams'){
           ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.team===0?'#ffd29a':'#99eee3';ctx.strokeStyle='#09151c';ctx.lineWidth=3;
           const label='ف'+(t.team+1);ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
@@ -2874,12 +2882,12 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const t1 = state.tanks[0], t2 = state.tanks[1];
         if (!t1 || !t2) return;
         const displayHp = t=>Math.ceil(t.hp*t.healthLabel/t.maxHp);
-        el('multiHealth').hidden = state.tanks.length<=2;
-        el('duelHealth').hidden = state.tanks.length>2;
-        if (state.tanks.length>2) {
+        el('multiHealth').hidden = false;
+        el('duelHealth').hidden = true;
+        if (true) {
           const panel=el('multiHealth');panel.style.setProperty('--players',state.tanks.length);
           if(panel.children.length!==state.tanks.length)panel.replaceChildren(...state.tanks.map(()=>document.createElement('span')));
-          state.tanks.forEach((t,i)=>{const chip=panel.children[i];chip.style.color=t.glow;chip.replaceChildren();const name=document.createElement('b'),bar=document.createElement('progress'),value=document.createElement('span');name.textContent=(t.idx===state.activeIdx?'▸ ':'')+t.name;bar.max=t.maxHp;bar.value=t.hp;bar.style.accentColor=t.color;value.textContent=displayHp(t)+'٪';chip.replaceChildren(name,bar,value);chip.title=t.name;});
+          state.tanks.forEach((t,i)=>{const chip=panel.children[i];chip.style.color=t.glow;chip.classList.toggle('active-player',t.idx===state.activeIdx);chip.style.setProperty('--neon',t.color);chip.replaceChildren();const name=document.createElement('b'),bar=document.createElement('progress'),value=document.createElement('span');name.textContent=(t.idx===state.activeIdx?'▸ ':'')+t.name;bar.max=t.maxHp;bar.value=t.hp;bar.style.accentColor=t.color;value.textContent=displayHp(t)+'٪';chip.replaceChildren(name,bar,value);chip.title=t.name;});
         }
         document.getElementById('p1HpFill').style.width = `${(t1.hp / t1.maxHp) * 100}%`;
         document.getElementById('p1HpText').textContent = displayHp(t1)+'%';
@@ -2904,7 +2912,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
 
       let weaponHudKey='';
-      function updateWeaponHUD() {
+      function updateWeaponHUD() {const allowed=isLocalTurn()&&state.phase==='aim'&&!state.turnFired;el('btnWeapons').hidden=!allowed;if(!allowed){el('weaponDrawer').classList.remove('open');el('weaponGrid').innerHTML='';weaponHudKey='';return;}
         const tank = state.tanks[state.activeIdx]; if (!tank) return;
         const w = getWeapon(tank.selectedWeapon), ammo = tank.ammo[w.id];
         document.getElementById('curWeaponIcon').textContent = w.icon;
@@ -2931,6 +2939,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function aimAtWorld(wx, wy) {
         if (state.phase !== 'aim' || state.turnFired || !isLocalTurn()) return;
         const t = state.tanks[state.activeIdx];
+        const picked=state.tanks.filter(other=>other.hp>0&&other.team!==t.team).sort((a,b)=>Math.hypot(a.x-wx,a.y-wy)-Math.hypot(b.x-wx,b.y-wy))[0];if(picked&&Math.hypot(picked.x-wx,picked.y-wy)<65)t.targetIdx=picked.idx;
         t.aimAngle = Math.atan2(wy - (t.y - 10), wx - t.x);
         if (config.mode === 'p2p' && net.connected) {
           const now = performance.now();
@@ -2990,7 +2999,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           closeAllDropdowns();
           const pt = screenToWorld(e.clientX, e.clientY);
           const w = getWeapon(state.tanks[state.activeIdx].selectedWeapon);
-          if (w.type === 'meteor') fireWeapon(1, pt.x);
+          if(w.type==='teleport'){const tank=state.tanks[state.activeIdx];tank.teleportX=pt.x;tank.teleportY=pt.y;fireWeapon(1,pt.x);}else if (w.type === 'meteor'){aimAtWorld(pt.x,pt.y);fireWeapon(1, pt.x);}
           else aimAtWorld(pt.x, pt.y);
         }
       }
@@ -3008,7 +3017,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if (k === 'arrowright' || k === 'd') state.keys.right = true;
         if (k === 'arrowup' || k === 'w') state.keys.up = true;
         if (k === 'arrowdown' || k === 's') state.keys.down = true;
-        if (k === 'b') toggleDropdown('weaponDrawer');
+        if (k === 'b' && isLocalTurn()) toggleDropdown('weaponDrawer');
         if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) startFire(); }
       });
       window.addEventListener('keyup', e => {
@@ -3025,6 +3034,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if (state.phase !== 'aim' || state.turnFired || !isLocalTurn() || document.querySelector('.modal-backdrop:not(.hidden)')) return;
         const w = getWeapon(state.tanks[state.activeIdx].selectedWeapon);
         if (w.type === 'beam' || w.type === 'shield') { fireWeapon(1); return; }
+        if(w.type==='teleport'){showToast('اختر نقطة فارغة على الخريطة للانتقال');return;}
         if (w.type === 'meteor') { showToast('☄️ انقر نقرة سريعة على الخريطة لإنزال النيزك!'); return; }
         if (!state.charging) { state.charging = true; state.chargePower = 0.08; state.chargeDir = 1; sfx.startChargeTone(); document.getElementById('btnFire').classList.add('charging'); }
       }
@@ -3042,7 +3052,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
       document.getElementById('btnMenuDropdown').addEventListener('click', () => { sfx.init(); toggleDropdown('menuDropdown', 'btnMenuDropdown'); });
       document.getElementById('btnMap').addEventListener('click', () => toggleOverview());
-      document.getElementById('btnWeapons').addEventListener('click', () => { sfx.init(); toggleDropdown('weaponDrawer'); });
+      document.getElementById('btnWeapons').addEventListener('click', () => { sfx.init();if(isLocalTurn())toggleDropdown('weaponDrawer'); });
       document.getElementById('btnCloseDrawer').addEventListener('click', () => document.getElementById('weaponDrawer').classList.remove('open'));
 
       document.getElementById('btnFullscreen').addEventListener('click', () => {
@@ -3086,11 +3096,11 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         el('roster').replaceChildren();el('admissionActions').replaceChildren();
         for(let i=0;i<s.count;i++){
           const player=data.players.find(p=>p.idx===i),row=document.createElement('div');
-          row.textContent=player?player.name+(teams?(player.team<0?' • لم يختر فريقاً':' • الفريق '+(player.team===0?'الأول':'الثاني')):'')+' — '+(!player.approved?'طلب انضمام':player.connected===false?'إعادة الاتصال…':player.ready?'جاهز':'انضم، بانتظار الجاهزية'):'مكان شاغر';
+          row.textContent=player?player.name+(teams?(player.team<0?' • لم يختر فريقاً':' • الفريق '+(['الأول','الثاني','الثالث'][player.team])):'')+' — '+(!player.approved?'طلب انضمام':player.connected===false?'إعادة الاتصال…':player.ready?'جاهز':'انضم، بانتظار الجاهزية'):'مكان شاغر';
           el('roster').appendChild(row);
           if(s.idx===0 && !player && !data.started){
             const team=document.createElement('select'),level=document.createElement('select'),add=document.createElement('button');
-            for(const [value,label] of [[0,'الفريق الأول'],[1,'الفريق الثاني']]){const o=document.createElement('option');o.value=value;o.textContent=label;team.appendChild(o);}
+            for(const [value,label] of [[0,'الفريق الأول'],[1,'الفريق الثاني'],[2,'الفريق الثالث']]){const o=document.createElement('option');o.value=value;o.textContent=label;team.appendChild(o);}
             team.value=String(i%2);team.hidden=!teams;
             for(const [value,label] of [['normal','عادي'],['medium','متوسط'],['hard','صعب']]){const o=document.createElement('option');o.value=value;o.textContent=label;level.appendChild(o);}
             level.value='medium';add.textContent='إضافة كمبيوتر';add.className='secondary-btn';add.onclick=()=>roomCommand('bot',{target:i,team:+team.value,aiLevel:level.value});
@@ -3107,7 +3117,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
         el('teamChoice').hidden=!teams;el('myTeam').disabled=!own?.approved || data.started;
         if(own && document.activeElement!==el('myTeam'))el('myTeam').value=String(own.team);
-        const bothTeams=!teams||(data.players.some(p=>p.team===0)&&data.players.some(p=>p.team===1));
+        const bothTeams=!teams||(new Set(data.players.filter(p=>p.team>=0).map(p=>p.team)).size>=2);
         el('roomStart').disabled=data.started||data.players.length!==s.count||!data.players.every(p=>p.ready&&p.approved)||!bothTeams;
         el('roomReady').disabled=!own?.approved||own.ready||(teams&&own.team<0);
         if(own && !own.approved)statusRoom('بانتظار قبول المضيف لطلب انضمامك إلى '+s.name);
@@ -3274,7 +3284,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if(authority && state.phase==='aim')for(let i=(state.mines||[]).length-1;i>=0;i--){
           const mine=state.mines[i];if(state.turnSeq<mine.armedTurn)continue;
           mine.y=Math.min(WORLD_H-8,mine.y+3);if(isSolid(mine.x,mine.y))mine.y-=3;
-          if(state.tanks.some(t=>t.hp>0&&Math.hypot(t.x-mine.x,t.y-mine.y)<38)){
+          const prey=state.tanks.filter(t=>t.hp>0&&t.team!==mine.team).sort((a,b)=>Math.abs(a.x-mine.x)-Math.abs(b.x-mine.x))[0];if(prey){const distance=Math.hypot(prey.x-mine.x,prey.y-mine.y);if(distance<145&&distance>38)prey.vx+=Math.sign(mine.x-prey.x)*.16*(1-distance/145);}
+          if(prey&&Math.hypot(prey.x-mine.x,prey.y-mine.y)<38){
             state.mines.splice(i,1);const w=getWeapon('mine');explode(mine.x,mine.y,w.radius,w.dmg,w.color);finishShootingPhase(45);
             break;
 
