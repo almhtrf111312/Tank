@@ -96,3 +96,10 @@ Guest gameplay is rendered from authoritative host state (including projectiles 
 Debug measurements: `window.tankNetworkMetrics()` in the WebView and local-only `/room/diagnostics` on debuggable Android builds. Counters are bounded and contain sizes, durations, queue lengths and event retention; they do not contain player tokens or signing keys.
 
 Run `bash tests/run.sh`, `npm ci --prefix tests --ignore-scripts`, `python3 tests/run-game.py`, and `TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py`. The new workflow builds **debug**, signs with the existing repository key, and runs Android lint. It does not publish or merge a release.
+
+## Version 1.3 — six seats / protocol 3
+All LAN devices must run protocol 3. Rooms support 2–6 seats, up to three teams (maximum three seats per team), bots and multiple human seats on one connected device. In a vacant-seat menu the host chooses a bot or an approved player's device, name and team. A device controls its assigned seats when their turn begins; it becomes a spectator only after all its seats are defeated.
+
+Safe teleport has three uses per tank and ignores fall/roll damage until the first landing. Tap an empty destination. Missile targets can be selected by tapping an enemy; target markers are shared with peers. Weapon inventory UI is hidden outside the local turn, without hiding the fired weapon. New seeded sky-obstacle and cave maps use the same collision geometry on every peer.
+
+Automated feature checks: `TANK_GAME_TEST=six-features.cjs python3 tests/run-game.py` and `TANK_GAME_TEST=shared-seats.cjs python3 tests/run-game.py`. Real-phone performance and terrain corner cases still require device testing.
