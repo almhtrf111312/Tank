@@ -130,9 +130,12 @@ async function test(){
  const target=api.state.tanks[1],initialHP=target.hp;
  for(let i=0;i<3;i++)api.applyTankDamage(target,10);
  api.applyTankDamage(target,10);assert.equal(initialHP-target.hp,30,'entire barrage capped at 30');assert.ok(target.hp>0);
- for(const [weapon,cap] of [['volcano',38],['mirv',36],['plasma',36],['meteor',40]]){
+ for(const [weapon,cap] of [['volcano',40],['mirv',40],['plasma',35],['meteor',35]]){
    api.startNewGame(913,0);api.selectWeapon(weapon);api.fireWeapon(.5);const t=api.state.tanks[1],hp=t.hp;for(let i=0;i<12;i++)api.applyTankDamage(t,20);assert.equal(hp-t.hp,cap,weapon+' total cap');
  }
+ // A direct drill hit is 25% stronger than its 32 point blast; submunition hits add separately.
+ api.startNewGame(920,0);api.selectWeapon('drill');api.state.turnFired=true;let directVictim=api.state.tanks[1],beforeDirect=directVictim.hp;api.onProjectileImpact({weapon:api.getWeapon('drill'),x:directVictim.x,y:directVictim.y,vx:1,ownerIdx:0},directVictim);assert.equal(beforeDirect-directVictim.hp,40);
+ api.startNewGame(921,0);api.selectWeapon('mirv');api.state.turnFired=true;directVictim=api.state.tanks[1];beforeDirect=directVictim.hp;for(let n=1;n<=4;n++){api.onProjectileImpact({weapon:{id:'mirv_sub',type:'shell',dmg:10,radius:40,color:'#f00'},x:directVictim.x,y:directVictim.y,vx:1,ownerIdx:0},directVictim);assert.equal(beforeDirect-directVictim.hp,n*10);}
  api.startNewGame(914,0);const first=api.state.tanks[0],second=api.state.tanks[1];first.hp=30;second.hp=40;assert.equal(api.timeoutWinner().idx,1);second.hp=30;assert.equal(api.timeoutWinner(),null,'equal HP draws');second.hp=40;api.state.matchDeadline=now-1;api.upgradeStep();assert.equal(api.state.gameOver,true,'deadline ends the match');assert.match(solo.el('winnerTitle').textContent,/الزرقاء/);api.startNewGame(915,0);
  api.prefs.quality='auto';solo.sandbox.devicePixelRatio=3;assert.equal(api.renderScale(),1.25);for(let i=0;i<90;i++)api.observeFrame(35);assert.equal(api.economicQuality(),true);assert.equal(api.renderScale(),1);assert.ok(api.effectCount(100)<30);api.state.particles=[{type:'smoke',x:400,y:300,r:9,life:20,maxLife:30,color:'#64748b'},{type:'shockwave',x:400,y:300,r:15,life:18,maxLife:25,color:'#f59e0b'}];api.render();
  if(process.env.TANK_PREVIEW)writeFileSync(process.env.TANK_PREVIEW,pages[0].el('gameCanvas').toBuffer('image/png'));

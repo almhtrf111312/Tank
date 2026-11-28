@@ -82,7 +82,7 @@ public final class MainActivity extends Activity {
                                             byte[] body, boolean local) throws Exception {
         if (method.equals("GET") && path.equals("/") && local)
             return new LocalHttpServer.Response(200, "text/html; charset=utf-8", page);
-        if (!method.equals("POST") || !path.matches("/room/(create|join|poll|ready|start|packet|leave|discover|team|decision|heartbeat|snapshot|checkpoint|info|local|diagnostics)"))
+        if (!method.equals("POST") || !path.matches("/room/(create|join|poll|ready|start|packet|leave|discover|team|decision|bot|heartbeat|snapshot|checkpoint|info|local|diagnostics)"))
             return LocalHttpServer.Response.json(404, Json.object("error", "طلب غير موجود"));
         String origin = headers.get("origin");
         if (origin != null && !origin.equals("http://127.0.0.1:" + server.port()))
