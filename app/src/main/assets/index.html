@@ -587,7 +587,7 @@
     #health,#seatCount{margin-bottom:10px}
     #multiHealth{display:flex;gap:6px;justify-content:center;direction:ltr;background:#101b21a8;border-radius:7px;padding:6px;font:bold 11px system-ui}
   
-#multiHealth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;min-width:min(44vw,420px);padding:8px}#multiHealth[hidden]{display:none}#multiHealth>span{display:grid;grid-template-columns:minmax(0,1fr) 55px;gap:2px 6px;align-items:center;font-size:12px}#multiHealth b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#multiHealth progress{grid-row:2;grid-column:1/-1;width:100%;height:7px}#savedPlayerName{max-width:130px;background:#172c34;color:white;border:1px solid #567780;border-radius:6px;padding:6px}
+#multiHealth{display:grid;grid-template-columns:repeat(var(--players,4),minmax(0,1fr));gap:8px;width:min(56vw,650px);padding:6px;direction:rtl}#multiHealth[hidden]{display:none}#multiHealth>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:center;font-size:12px}#multiHealth b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#multiHealth progress{grid-row:2;grid-column:1/-1;width:100%;height:7px}#savedPlayerName{max-width:130px;background:#172c34;color:white;border:1px solid #567780;border-radius:6px;padding:6px}
 @media(orientation:landscape) and (max-height:520px){#setupModal .modal-card{width:min(980px,98vw);grid-template-columns: .65fr 1.7fr;max-height:96dvh}.setup-content{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px}.setup-content .setup-section{margin:0}.controls-hint{display:none}.setup-content .primary-cta{grid-column:1;grid-row:1}.setup-content .opt-btn{padding:6px;font-size:11px}.setup-content .opt-emoji{display:none}#p2pModal .modal-card{max-width:900px!important;width:96vw;padding:12px}#roomEntry{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#roomEntry[hidden]{display:none}#roomEntry>button{margin:0;padding:9px}#availableRooms{grid-column:1;grid-row:3/8;max-height:40vh;overflow:auto}#roomEntry>label,#roomEntry>details{grid-column:2}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:1;grid-row:2}.lan-label{margin:0!important}#multiHealth{font-size:11px}}
 </style>
 <style>
@@ -858,9 +858,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         { id: 'shell', name: 'قذيفة قياسية', icon: '💥', ammo: Infinity, dmg: 38, radius: 52, type: 'shell', color: '#fbbf24', desc: 'قذيفة مدفعية متوازنة بانفجار ناري' },
         { id: 'mirv', name: 'قذيفة انشطارية', icon: '🎆', ammo: 4, dmg: 12, radius: 42, type: 'mirv', color: '#f43f5e', desc: 'تنشطر في القمة إلى 5 رؤوس ملونة!' },
         { id: 'drill', name: 'خارقة الأرض', icon: '🔩', ammo: 3, dmg: 40, radius: 64, type: 'drill', color: '#f97316', desc: 'تخترق الجبال وتحفر نفقاً ثم تنفجر بالداخل!' },
-        { id: 'kame', name: 'نبضة ليزر', icon: '⚡', ammo: 2, dmg: 32, range: 1400, hitRadius: 25, cutRadius: 17, width: 28, type: 'beam', color: '#38bdf8', desc: 'شعاع بعيد المدى يخترق التضاريس.' },
-        { id: 'meteor', name: 'ضربة النيزك', icon: '☄️', ammo: 2, dmg: 40, radius: 92, type: 'meteor', color: '#ef4444', callout: '☄️ استدعاء النيزك السماوي!', desc: 'انقر على الخريطة لفتح بوابة وإنزال نيزك عملاق!' },
-        { id: 'itano', name: 'وابل صواريخ', icon: '🚀', ammo: 3, dmg: 10, radius: 34, type: 'itano', color: '#a855f7', callout: '🚀 وابل صواريخ!', desc: '3 صواريخ موجهة؛ مجموع الضرر المباشر لا يتجاوز 30 لكل دبابة.' },
+        { id: 'kame', name: 'نبضة ليزر', icon: '⚡', ammo: 1, dmg: 32, range: 1400, hitRadius: 25, cutRadius: 17, width: 28, type: 'beam', color: '#38bdf8', desc: 'شعاع بعيد المدى يخترق التضاريس.' },
+        { id: 'meteor', name: 'ضربة النيزك', icon: '☄️', ammo: 1, dmg: 40, radius: 92, type: 'meteor', color: '#ef4444', callout: '☄️ استدعاء النيزك السماوي!', desc: 'انقر على الخريطة لفتح بوابة وإنزال نيزك عملاق!' },
+        { id: 'itano', name: 'وابل صواريخ', icon: '🚀', ammo: 1, dmg: 10, radius: 34, type: 'itano', color: '#a855f7', callout: '🚀 وابل صواريخ!', desc: '3 صواريخ موجهة؛ مجموع الضرر المباشر لا يتجاوز 30 لكل دبابة.' },
         { id: 'blackhole', name: 'الثقب الأسود', icon: '🌀', ammo: 1, dmg: 38, radius: 86, type: 'blackhole', color: '#8b5cf6', callout: '🌀 تفجير الثقب الأسود!', desc: 'يجذب دبابة الخصم والغبار ثم ينهار بانفجار هائل!' },
         { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 18, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
         { id: 'volcano', name: 'ثوران البركان', icon: '🌋', ammo: 2, dmg: 14, radius: 36, type: 'volcano', color: '#ea580c', callout: '🌋 ثوران البركان الملتهب!', desc: 'أربع كرات حمم؛ ضرر الهجمة محدود ومتوازن.' },
@@ -2857,7 +2857,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         el('multiHealth').hidden = state.tanks.length<=2;
         el('duelHealth').hidden = state.tanks.length>2;
         if (state.tanks.length>2) {
-          const panel=el('multiHealth');
+          const panel=el('multiHealth');panel.style.setProperty('--players',state.tanks.length);
           if(panel.children.length!==state.tanks.length)panel.replaceChildren(...state.tanks.map(()=>document.createElement('span')));
           state.tanks.forEach((t,i)=>{const chip=panel.children[i];chip.style.color=t.glow;chip.replaceChildren();const name=document.createElement('b'),bar=document.createElement('progress'),value=document.createElement('span');name.textContent=(t.idx===state.activeIdx?'▸ ':'')+t.name;bar.max=t.maxHp;bar.value=t.hp;bar.style.accentColor=t.color;value.textContent=displayHp(t)+'٪';chip.replaceChildren(name,bar,value);chip.title=t.name;});
         }
