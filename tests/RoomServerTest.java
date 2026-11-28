@@ -19,6 +19,7 @@ public final class RoomServerTest {
  public static void main(String[] args)throws Exception{
   check(Json.stringify(Json.parse("{\"a\":[1,true,null,\"عربي\"]}")).contains("عربي"),"JSON");rejected(()->Json.parse("[1,]"));
   RoomEngine incompatible=new RoomEngine();rejected(()->incompatible.call("create",Json.object("count",2,"hp",100)));rejected(()->incompatible.call("create",Json.object("protocol",1,"count",2,"hp",100)));
+  RoomEngine bots=new RoomEngine();Map<String,Object> bh=Json.map(bots.call("create",Json.object("protocol",2,"count",4,"hp",100,"format","teams")));bots.call("bot",auth(bh,"target",1,"team",1,"aiLevel","medium"));bots.call("bot",auth(bh,"target",2,"team",0,"aiLevel","hard"));bots.call("bot",auth(bh,"target",3,"team",1,"aiLevel","normal"));rejected(()->bots.call("bot",auth(bh,"target",1,"team",1,"aiLevel","medium")));bots.call("start",auth(bh,"theme","aurora"));check(Boolean.TRUE.equals(Json.map(bots.call("poll",auth(bh,"cursor",0))).get("started")),"Host and bot teammates start together");
   for(int count:new int[]{2,3,4}){
    Match m=new Match(new RoomEngine(),count);Map<String,Object> control=m.packet("CONTROL","idx",0,"aimAngle",-2.7,"keys",Json.object("left",false));m.e.call("packet",auth(m.host,"msg",control));
    Map<String,Object> fire=m.packet("FIRE","idx",0,"x",200,"y",400,"vx",0,"vy",0,"slope",0,"fuel",100,"hp",83,"aimAngle",-2.7,"power",.5,"shotSeed",1,"weaponId","shell");

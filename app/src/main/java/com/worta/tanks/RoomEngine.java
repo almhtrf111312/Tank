@@ -16,7 +16,7 @@ final class RoomEngine {
 
     private static final class Player {
         final int index;
-        boolean ready, approved;
+        boolean ready, approved, bot; String aiLevel="medium";
         int team; String name;
         long seen;
         Player(int index, long now, String name) { this.index = index; ready = approved = index == 0; team=index%2; this.name=name; seen = now; }
@@ -114,7 +114,7 @@ final class RoomEngine {
                 int cursor = Json.number(data, "cursor");
                 boolean resync=cursor<room.cursor && (room.events.isEmpty() || cursor<Json.number(room.events.peekFirst(),"id")-1);
                 List<Object> roster = new ArrayList<>(), events = new ArrayList<>();
-                for (Player p : room.players.values()) roster.add(Json.object("idx", p.index, "ready", p.ready, "connected", now - p.seen < 8000,"approved",p.approved,"team",p.team,"name",p.name));
+                for (Player p : room.players.values()) roster.add(Json.object("idx", p.index, "ready", p.ready, "bot",p.bot,"aiLevel",p.aiLevel,"connected", p.bot || now - p.seen < 8000,"approved",p.approved,"team",p.team,"name",p.name));
                 if(resync && index==0 && room.world==null && room.start!=null){events.add(Json.object("id",room.cursor,"sender",0,"msg",room.start));resync=false;cursor=room.cursor;}
                 int batchBytes=0;
                 if(!resync)for(Map<String,Object> e:room.events)if(Json.number(e,"id")>cursor){int bytes=Json.stringify(e).length();if(events.size()>=64 || batchBytes+bytes>128000)break;events.add(e);batchBytes+=bytes;}
@@ -140,6 +140,15 @@ final class RoomEngine {
                     room.rejected.add(remove);room.players.remove(remove);
                 }
                 break;
+            case "bot":
+                require(index==0 && !room.started,"المضيف يضيف الكمبيوتر قبل المعركة");
+                int botIdx=Json.number(data,"target"),botTeam=Json.number(data,"team");
+                require(botIdx>0 && botIdx<room.count && botTeam>=0 && botTeam<=1,"مقعد أو فريق غير صالح");
+                String level=Json.text(data,"aiLevel");require(Arrays.asList("normal","medium","hard").contains(level),"مستوى غير صالح");
+                require(room.players.values().stream().noneMatch(p->p.index==botIdx),"المقعد مشغول");
+                require(!room.format.equals("teams")||room.players.values().stream().filter(p->p.team==botTeam).count()<2,"الفريق مكتمل");
+                Player bot=new Player(botIdx,now,"كمبيوتر "+botIdx);bot.bot=true;bot.aiLevel=level;bot.team=botTeam;bot.ready=bot.approved=true;room.players.put(token(),bot);
+                break;
             case "team":
                 require(!room.started && player.approved && room.format.equals("teams"),"اختر الفريق بعد قبول المضيف وقبل المعركة");
                 int team=Json.number(data,"team");require(team>=-1 && team<=1,"فريق غير صالح");
@@ -164,7 +173,7 @@ final class RoomEngine {
                 room.turn = room.sequence = 0;room.revision=0;room.world=null;room.terrain=null;room.events.clear();room.eventBytes=0;
                 room.match = token();
                 room.start=Json.object("type", "START", "seed", random.nextInt(1_000_000_000),
-                        "durationMs",room.durationMs,"wind", 0, "theme", theme, "matchId", room.match,"format",room.format,"seriesLength",room.seriesLength,"seriesRound",room.seriesRound,"trajectory",room.trajectory,"players",room.players.values().stream().map(p->Json.object("idx",p.index,"team",p.team,"name",p.name)).collect(java.util.stream.Collectors.toList()));
+                        "durationMs",room.durationMs,"wind", 0, "theme", theme, "matchId", room.match,"format",room.format,"seriesLength",room.seriesLength,"seriesRound",room.seriesRound,"trajectory",room.trajectory,"players",room.players.values().stream().map(p->Json.object("idx",p.index,"team",p.team,"name",p.name,"bot",p.bot,"aiLevel",p.aiLevel)).collect(java.util.stream.Collectors.toList()));
                 emit(index,room.start);
                 break;
             case "packet":

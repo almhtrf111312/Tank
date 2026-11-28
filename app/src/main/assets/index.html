@@ -589,6 +589,8 @@
   
 #multiHealth{display:grid;grid-template-columns:repeat(var(--players,4),minmax(0,1fr));gap:8px;width:min(56vw,650px);padding:6px;direction:rtl}#multiHealth[hidden]{display:none}#multiHealth>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:center;font-size:12px}#multiHealth b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#multiHealth progress{grid-row:2;grid-column:1/-1;width:100%;height:7px}#savedPlayerName{max-width:130px;background:#172c34;color:white;border:1px solid #567780;border-radius:6px;padding:6px}
 @media(orientation:landscape) and (max-height:520px){#setupModal .modal-card{width:min(980px,98vw);grid-template-columns: .65fr 1.7fr;max-height:96dvh}.setup-content{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px}.setup-content .setup-section{margin:0}.controls-hint{display:none}.setup-content .primary-cta{grid-column:1;grid-row:1}.setup-content .opt-btn{padding:6px;font-size:11px}.setup-content .opt-emoji{display:none}#p2pModal .modal-card{max-width:900px!important;width:96vw;padding:12px}#roomEntry{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#roomEntry[hidden]{display:none}#roomEntry>button{margin:0;padding:9px}#availableRooms{grid-column:1;grid-row:3/8;max-height:40vh;overflow:auto}#roomEntry>label,#roomEntry>details{grid-column:2}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:1;grid-row:2}.lan-label{margin:0!important}#multiHealth{font-size:11px}}
+#homeRooms{position:relative;z-index:2;width:100%;padding:8px;background:#101b2188;border-radius:10px}#homeRoomList{max-height:23vh;overflow:auto;font-size:12px}#homeRoomList button{display:block;width:100%;margin-top:5px}#setupModal .game-logo{flex-wrap:wrap}#homeRooms strong{font-size:13px}.exit-card{text-align:center;max-width:420px!important;border:1px solid #75b9c566;background:linear-gradient(145deg,#203843,#101e29);box-shadow:0 20px 80px #0009}.exit-symbol{font-size:40px;color:#7dd3fc}.exit-actions{display:flex;gap:12px;align-items:center}.exit-actions button{flex:1;margin:0;min-height:48px}.exit-card p{color:#bdd1da;line-height:1.7}
+@media(orientation:landscape){#setupModal,#p2pModal{padding:8px}#setupModal>.modal-card,#p2pModal>.modal-card{height:calc(100dvh - 16px);max-height:none;overflow:hidden}#setupModal>.modal-card{width:min(1200px,98vw);display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr)}#setupModal .game-logo{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px}#setupModal .game-logo h1{font-size:18px}#setupModal #heroCanvas{display:none}#setupModal .setup-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:8px;padding:10px;min-width:0}#setupModal .setup-section{margin:0}#setupModal .option-grid{gap:4px}#setupModal .opt-btn{min-height:34px;padding:5px;font-size:11px}#setupModal .opt-emoji,#setupModal .controls-hint{display:none}#setupModal label{font-size:12px;margin:0}#setupModal input,#setupModal select{max-width:100%;min-width:0}#setupModal .compact-options{display:grid;gap:4px;grid-column:2/4}#setupModal .primary-cta{grid-column:1;grid-row:auto;padding:8px;min-height:40px}#p2pModal>.modal-card{width:min(1100px,98vw);max-width:none!important;display:flex;flex-direction:column}#p2pModal #roomEntry{min-height:0;flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px 12px;align-items:center}#p2pModal #roomEntry[hidden]{display:none}#roomEntry>label{grid-column:2}#availableRooms{grid-column:1;grid-row:2/5;max-height:none;height:100%;overflow:auto}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:3;grid-row:1}#roomEntry>details{grid-column:3;max-height:100%;overflow:auto}#roomEntry>details:first-of-type{grid-row:2}#roomEntry>details:last-of-type{grid-row:3/5}#roomEntry button{margin:0;padding:7px;min-height:36px}#roomEntry input{padding:5px}#p2pModal .p2p-status{margin:4px;font-size:12px}#p2pModal .drawer-header{margin:0!important}#p2pModal #lobby{min-height:0;overflow:auto}#homeRoomList{max-height:35vh}}
 </style>
 <style>
 .compact-options{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.compact-options label,#controlSettings label{display:block;font-size:13px;margin:9px 0;color:#d6e9ed}select{background:#172c34;color:white;border:1px solid #567780;border-radius:7px;padding:6px}
@@ -702,7 +704,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
     <!-- START / SETUP MODAL -->
     <div class="modal-backdrop" id="setupModal">
       <div class="modal-card">
-        <div class="game-logo">
+        <div class="game-logo"><section id="homeRooms" aria-label="الغرف المتاحة"><strong>غرف على الشبكة</strong><div id="homeRoomList">جارٍ البحث…</div></section>
           <canvas id="heroCanvas" aria-hidden="true"></canvas>
           <div><h1>Worta Tank Multiplayer</h1><p>معارك دبابات على أرض قابلة للتدمير</p></div>
         </div>
@@ -749,6 +751,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       </div>
     </div>
 
+    <div class="modal-backdrop hidden" id="exitModal"><div class="modal-card exit-card"><div class="exit-symbol">↩</div><h2 id="exitTitle"></h2><p id="exitDescription"></p><div class="exit-actions"><button id="exitCancel" class="secondary-btn">متابعة اللعب</button><button id="exitConfirm" class="primary-cta"></button></div></div></div>
     <!-- NETWORK MODAL -->
     <div class="modal-backdrop hidden" id="p2pModal">
       <div class="modal-card" style="max-width: 460px;">
@@ -854,20 +857,20 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       };
 
       const WEAPONS = [
-        { id:'mine',name:'لغم أرضي',icon:'◈',ammo:3,dmg:34,radius:48,type:'mine',color:'#a3e635',desc:'يبقى عند نقطة الاصطدام ويُفعّل عند اقتراب دبابة في دور لاحق.' },
-        { id: 'shell', name: 'قذيفة قياسية', icon: '💥', ammo: Infinity, dmg: 38, radius: 52, type: 'shell', color: '#fbbf24', desc: 'قذيفة مدفعية متوازنة بانفجار ناري' },
-        { id: 'mirv', name: 'قذيفة انشطارية', icon: '🎆', ammo: 4, dmg: 12, radius: 42, type: 'mirv', color: '#f43f5e', desc: 'تنشطر في القمة إلى 5 رؤوس ملونة!' },
-        { id: 'drill', name: 'خارقة الأرض', icon: '🔩', ammo: 3, dmg: 40, radius: 64, type: 'drill', color: '#f97316', desc: 'تخترق الجبال وتحفر نفقاً ثم تنفجر بالداخل!' },
+        { id:'mine',name:'لغم أرضي',icon:'◈',ammo:3,dmg:32,radius:48,type:'mine',color:'#a3e635',desc:'يبقى عند نقطة الاصطدام ويُفعّل عند اقتراب دبابة في دور لاحق.' },
+        { id: 'shell', name: 'قذيفة قياسية', icon: '💥', ammo: Infinity, dmg: 32, radius: 52, type: 'shell', color: '#fbbf24', desc: 'قذيفة مدفعية متوازنة بانفجار ناري' },
+        { id: 'mirv', name: 'قذيفة انشطارية', icon: '🎆', ammo: 4, dmg: 12, radius: 42, type: 'mirv', color: '#f43f5e', desc: 'تنشطر في القمة إلى 4 رؤوس ملونة!' },
+        { id: 'drill', name: 'خارقة الأرض', icon: '🔩', ammo: 3, dmg: 32, radius: 64, type: 'drill', color: '#f97316', desc: 'تخترق الجبال وتحفر نفقاً ثم تنفجر بالداخل!' },
         { id: 'kame', name: 'نبضة ليزر', icon: '⚡', ammo: 1, dmg: 32, range: 1400, hitRadius: 25, cutRadius: 17, width: 28, type: 'beam', color: '#38bdf8', desc: 'شعاع بعيد المدى يخترق التضاريس.' },
-        { id: 'meteor', name: 'ضربة النيزك', icon: '☄️', ammo: 1, dmg: 40, radius: 92, type: 'meteor', color: '#ef4444', callout: '☄️ استدعاء النيزك السماوي!', desc: 'انقر على الخريطة لفتح بوابة وإنزال نيزك عملاق!' },
+        { id: 'meteor', name: 'ضربة النيزك', icon: '☄️', ammo: 1, dmg: 35, radius: 92, type: 'meteor', color: '#ef4444', callout: '☄️ استدعاء النيزك السماوي!', desc: 'انقر على الخريطة لفتح بوابة وإنزال نيزك عملاق!' },
         { id: 'itano', name: 'وابل صواريخ', icon: '🚀', ammo: 1, dmg: 10, radius: 34, type: 'itano', color: '#a855f7', callout: '🚀 وابل صواريخ!', desc: '3 صواريخ موجهة؛ مجموع الضرر المباشر لا يتجاوز 30 لكل دبابة.' },
-        { id: 'blackhole', name: 'الثقب الأسود', icon: '🌀', ammo: 1, dmg: 38, radius: 86, type: 'blackhole', color: '#8b5cf6', callout: '🌀 تفجير الثقب الأسود!', desc: 'يجذب دبابة الخصم والغبار ثم ينهار بانفجار هائل!' },
-        { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 18, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
+        { id: 'blackhole', name: 'الثقب الأسود', icon: '🌀', ammo: 1, dmg: 35, radius: 86, type: 'blackhole', color: '#8b5cf6', callout: '🌀 تفجير الثقب الأسود!', desc: 'يجذب دبابة الخصم والغبار ثم ينهار بانفجار هائل!' },
+        { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 30, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
         { id: 'volcano', name: 'ثوران البركان', icon: '🌋', ammo: 2, dmg: 14, radius: 36, type: 'volcano', color: '#ea580c', callout: '🌋 ثوران البركان الملتهب!', desc: 'أربع كرات حمم؛ ضرر الهجمة محدود ومتوازن.' },
         { id: 'shield', name: 'درع طاقة وإصلاح', icon: '🛡️', ammo: 2, dmg: 0, radius: 0, type: 'shield', color: '#22c55e', callout: '🛡️ تفعيل الدرع النانوي (+35)!', desc: 'يصلح +35 صحة ويفعّل درعاً يقلل الضرر 40%!' },
-        { id: 'triple', name: 'رشقة ثلاثية', icon: '✦', ammo: 3, dmg: 12, radius: 32, type: 'shell', color: '#ffd491', desc: 'ثلاث قذائف خفيفة بزوايا متقاربة.' },
-        { id: 'sticky', name: 'قذيفة لاصقة', icon: '◉', ammo: 2, dmg: 38, radius: 49, type: 'sticky', color: '#f9a8d4', desc: 'تلتصق عند الاصطدام ثم تنفجر بعد لحظة.' },
-        { id: 'pulse', name: 'نبضة دافعة', icon: '◎', ammo: 3, dmg: 15, radius: 90, type: 'pulse', color: '#99f6e4', desc: 'تدفع الدبابات القريبة وتترك الأرض سليمة.' }
+        { id: 'triple', name: 'رشقة ثلاثية', icon: '✦', ammo: 3, dmg: 10, radius: 32, type: 'shell', color: '#ffd491', desc: 'ثلاث قذائف خفيفة بزوايا متقاربة.' },
+        { id: 'sticky', name: 'قذيفة لاصقة', icon: '◉', ammo: 2, dmg: 32, radius: 49, type: 'sticky', color: '#f9a8d4', desc: 'تلتصق عند الاصطدام ثم تنفجر بعد لحظة.' },
+        { id: 'pulse', name: 'نبضة دافعة', icon: '◎', ammo: 3, dmg: 30, radius: 160, type: 'pulse', color: '#99f6e4', desc: 'تدفع الدبابات القريبة وتترك الأرض سليمة.' }
       ];
 
       // ============================================================
@@ -1007,7 +1010,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
       const PROTOCOL=2;
-      const SHOT_CAPS={shell:38,itano:30,mirv:36,drill:40,kame:32,meteor:40,blackhole:38,plasma:36,volcano:38,triple:36,sticky:38,pulse:15,mine:34};
+      const SHOT_CAPS={shell:32,itano:30,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:30,sticky:32,pulse:30,mine:32};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
       let guestCuts=0,guestRects=0,lastWorldKey='',tournament=null,matchSeed=0;
@@ -1031,7 +1034,20 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
       let leavingRoom=Promise.resolve();
       function closeP2PConnection(){const old=session;session=null;if(old)leavingRoom=Promise.allSettled([leavingRoom,old.out,old.poseOut]).then(()=>api('leave',old.auth,{attempts:1})).catch(()=>{});Object.assign(net,{active:false,connected:false,matchStarted:false,role:null,spectating:false});remoteControl=null;lanResult=null;el('lobby').hidden=true;el('roomEntry').hidden=false;updateNetBadge();}
-      function resetToMenu(){cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';}
+      window.__tankBack=()=>{
+        if(!el('exitModal').classList.contains('hidden')){el('exitModal').classList.add('hidden');return;}
+        if(!el('controlSettings').classList.contains('hidden')){el('controlSettings').classList.add('hidden');return;}
+        const inMatch=state.running||!!session;
+        el('exitTitle').textContent=inMatch?'العودة للواجهة الرئيسية؟':'إغلاق اللعبة؟';
+        el('exitDescription').textContent=inMatch?(net.role==='host'?'مغادرتك كمضيف ستنهي غرفة اللعب الحالية.':'ستغادر المباراة الحالية وتعود للقائمة.'): 'يمكنك فتح اللعبة مجدداً في أي وقت.';
+        el('exitCancel').textContent=inMatch?'متابعة اللعب':'البقاء في اللعبة';
+        el('exitConfirm').textContent=inMatch?'الواجهة الرئيسية':'إغلاق التطبيق';
+        el('exitConfirm').onclick=()=>{el('exitModal').classList.add('hidden');if(inMatch){resetToMenu();el('setupModal').classList.remove('hidden');}else if(window.TankPreferences?.exitApp)TankPreferences.exitApp();};
+        cancelInput();el('exitModal').classList.remove('hidden');
+      };
+      el('exitCancel').onclick=()=>el('exitModal').classList.add('hidden');
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();window.__tankBack();}});
+      function resetToMenu(){el('btnResume').hidden=true;cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';if(window.TankPreferences)setTimeout(refreshRooms,100);}
       function failRoom(s,error){if(session!==s)return;closeP2PConnection();cancelInput();state.running=false;el('gameOverModal').classList.add('hidden');el('p2pModal').classList.remove('hidden');statusRoom(error.message);}
       function handleRoomFailure(s,error){
         if(session!==s)return false;
@@ -1066,7 +1082,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
       let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
       identityFields.forEach(id=>{el(id).value=savedName;el(id).addEventListener('input',()=>{const name=el(id).value.slice(0,32);identityFields.filter(other=>other!==id).forEach(other=>el(other).value=name);try{if(window.TankPreferences?.savePlayerName)TankPreferences.savePlayerName(name);else localStorage.setItem('worta.playerName',name);}catch{}});});
-      function worldState(fullAmmo=false){return {turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
+      function worldState(fullAmmo=false){return {impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
       async function checkpointHost(s){if(session!==s||!state.running)return;const reply=await api('checkpoint',{...s.auth,matchId:net.lastMatchId,revision:s.revision||0,terrainRle:encodeTerrain(),cutCount:terrainHistory.length,rectCount:terrainRects.length,world:worldState(true)},{attempts:2,timeout:8000});s.ackCuts=reply.cutCount;s.ackRects=reply.rectCount;}
       function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players,durationMs:msg.durationMs??600000});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
       function remoteDeath(tank){state.particles.push({type:'shockwave',x:tank.x,y:tank.y,r:6,maxR:65,life:28,maxLife:28,color:tank.color});for(let i=0;i<14;i++)state.particles.push({type:i%2?'smoke':'spark',x:tank.x,y:tank.y-5,vx:(Math.random()-.5)*5,vy:-Math.random()*4,r:5,life:30,maxLife:30,color:tank.color});sfx.playExplosion(.8);}
@@ -1079,6 +1095,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if(!full&&!final&&i===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;}
           tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=[];state.pendingBeam=null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
@@ -1359,7 +1376,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
         matchSeed=customSeed !== null ? customSeed : Math.floor(Math.random() * 1e9);setSeed(matchSeed);
         document.getElementById('btnResume').hidden = false;
-        state.matchDeadline=(config.mode==='p2p'?(config.durationMs??600000):+el('matchDuration').value)===0?Infinity:performance.now()+(config.mode==='p2p'?(config.durationMs??600000):+el('matchDuration').value);el('matchClock').textContent='بدون وقت';state.timedOut=false;state.shotDamage={};state.projectileSerial=0;state.lastRevision=0;
+        state.matchDeadline=(config.mode==='p2p'?(config.durationMs??600000):+el('matchDuration').value)===0?Infinity:performance.now()+(config.mode==='p2p'?(config.durationMs??600000):+el('matchDuration').value);el('matchClock').textContent='بدون وقت';state.timedOut=false;state.shotDamage={};state.projectileSerial=0;state.netImpacts=[];state.impactSerial=0;state.seenImpacts=new Set();state.lastRevision=0;
         state.running = true; state.gameOver = false; state.phase = 'aim'; state.turnFired = false; state.turnSeq = 0;
         lanCuts=[];lanBackup=null;lanResult=null;terrainHistory=[];terrainRects=[];guestCuts=guestRects=0;terrainDirty=false;remoteControl=null;state.mines=[];lastWorldKey='';lastHostState=-Infinity;if(session){session.ackCuts=session.ackRects=0;session.lastControlKey='';}
         state.flashAlpha = 0; state.shakeTime = 0; state.hitStop = 0;
@@ -1385,6 +1402,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           ['الحمراء','#f43f5e','#fda4af','#881337'], ['الزرقاء','#38bdf8','#bae6fd','#0c4a6e'],
           ['الخضراء','#22c55e','#bbf7d0','#14532d'], ['الذهبية','#f6b847','#fff1ae','#854d0e']
         ];
+        const spawnSlots=Array.from({length:count},(_,i)=>x1+i*(x2-x1)/(count-1));
+        for(let i=count-1;i>0;i--){const j=Math.floor(seededRand()*(i+1));[spawnSlots[i],spawnSlots[j]]=[spawnSlots[j],spawnSlots[i]];}
         state.tanks = palette.slice(0,count).map(([label,color,glow,dark],idx)=>{
           const members=network?config.players:null;
           const team=config.format==='teams'?(members?.find(p=>p.idx===idx)?.team??idx%2):idx;
@@ -1392,10 +1411,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             const ta=members?.find(p=>p.idx===a)?.team??a%2,tb=members?.find(p=>p.idx===b)?.team??b%2;return ta-tb||a-b;
           });
           const position=config.format==='teams'?order.indexOf(idx):idx;
-          const x = x1 + position * (x2-x1)/(count-1);
+          const x = spawnSlots[idx];
           return {idx,name:(network?config.players?.find(p=>p.idx===idx)?.name:null)||(idx===0?el('savedPlayerName').value.trim():'')||'الدبابة '+label,color,glow,dark,x,y:findSurfaceY(x)-14,vx:0,vy:0,slope:0,
             team,hp,maxHp:hp,healthLabel:health,aimAngle:x<WORLD_W/2?-.65:-Math.PI+.65,fuel:100,shield:0,
-            recoil:0,wheelPhase:0,hurtTimer:0,isAI:config.mode==='pvai'&&idx!==0,ammo:makeAmmo(),selectedWeapon:'shell'};
+            recoil:0,wheelPhase:0,hurtTimer:0,isAI:(config.mode==='pvai'&&idx!==0)||(network&&net.role==='host'&&!!members?.find(p=>p.idx===idx)?.bot),aiLevel:members?.find(p=>p.idx===idx)?.aiLevel||config.aiLevel,ammo:makeAmmo(),selectedWeapon:'shell'};
         });
 
         document.getElementById('setupModal').classList.add('hidden');
@@ -1613,10 +1632,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const path = traceBeam(tank, angle, weapon);
         tank.recoil = 10;
         sfx.playDrill();
-        for (let d = 8; d < path.distance; d += weapon.cutRadius) {
-          const x = path.x + path.dx * d, y = path.y + path.dy * d;
-          if (isSolid(x,y)) carveTerrain(x,y,weapon.cutRadius,'rgba(56,189,248,.65)');
-        }
+        // Energy beam damages tanks without excavating terrain.
         let firstHit = null;
         let nearest = Infinity;
         for (const target of survivors()) {
@@ -1691,7 +1707,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
       }
 
-      function explode(cx, cy, radius, maxDmg, color = '#f97316', isMega = false, withCracklers = false) {
+      function explode(cx, cy, radius, maxDmg, color = '#f97316', isMega = false, withCracklers = false, directTarget = null, directBonus = 1) {
         carveTerrain(cx, cy, radius, color);
         sfx.playExplosion(isMega ? 1.65 : radius / 52);
         state.hitStop = isMega ? 4 : (radius >= 48 ? 2 : 0);
@@ -1773,7 +1789,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           const dx = t.x - cx, dy = (t.y - 8) - cy, dist = Math.hypot(dx, dy);
           if (dist < blastRange) {
             const factor = Math.pow(1 - dist / blastRange, 0.8);
-            const dmg = maxDmg>0?Math.max(1, Math.round(maxDmg * factor)):0;
+            const dmg = maxDmg>0?Math.max(1, Math.round(maxDmg * (t===directTarget?directBonus:factor))):0;
             applyTankDamage(t, dmg);
             const knock = (isMega ? 11 : 7) * factor;
             const ang = Math.atan2(dy - 14, dx || 0.01);
@@ -1881,7 +1897,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
       function prepareAITurn(){
         const ai=state.tanks[state.activeIdx],target=nearestEnemy(ai);if(!target)return;
-        const level=config.aiLevel,hard=level==='hard';
+        const level=state.tanks[state.activeIdx].aiLevel||config.aiLevel,hard=level==='hard';
         const plan=chooseComputerShot(ai,target,hard);
         if(level==='normal'){plan.targetAngle+=(Math.random()-.5)*.13;plan.power=Math.max(.18,Math.min(1,plan.power+(Math.random()-.5)*.12));}
         let weapon='shell',best=-Infinity;
@@ -2073,10 +2089,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             if (Math.abs(t.vx) < 0.12) t.vx = 0;
             // Smooth slope angle
             const leftY = findLocalY(t.x - 12, t.y), rightY = findLocalY(t.x + 12, t.y);
-            const targetSlope = Math.max(-0.55, Math.min(0.55, Math.atan2(rightY - leftY, 24)));
-            t.slope += (targetSlope - t.slope) * 0.25;
+            const normal=getSurfaceNormal(t.x,t.y+12,10);const targetSlope=Math.atan2(normal.x,-normal.y);
+            if(t.wasGrounded===false && Math.cos(t.slope)<0){applyTankDamage(t,Math.min(24,8+Math.round(impactVy*1.5)),'↻ انقلاب');t.toppledFrames=50;}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
           }
-          if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
+          if(!grounded){if(t.wasGrounded && Math.abs(t.slope)>1.05)t.angularV=Math.sign(t.slope)*.09;t.slope+=(t.angularV||0);}else t.angularV=0;t.wasGrounded=grounded;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
 
           // Smoke when heavily damaged (< 40% HP)
           if (t.hp < t.maxHp * 0.4 && state.time % 8 === 0) {
@@ -2139,11 +2155,11 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             sfx.playSplit();
             state.particles.push({ type: 'shockwave', x: p.x, y: p.y, r: 4, maxR: 42, life: 14, maxLife: 14, color: '#fde047' });
             const colors = ['#f43f5e', '#38bdf8', '#facc15', '#a855f7', '#4ade80'];
-            for (let k = -2; k <= 2; k++) {
+            for (let k = 0; k < 4; k++) {
               state.projectiles.push({
-                x: p.x, y: p.y, vx: p.vx + k * 1.9, vy: p.vy - 1.5,
-                weapon: { id: 'mirv_sub', dmg: 10, radius: 40, type: 'shell', color: colors[k + 2] },
-                ownerIdx: p.ownerIdx, age: 0, trail: [], color: colors[k + 2]
+                x: p.x, y: p.y, vx: p.vx + (k-1.5) * 1.9, vy: p.vy - 1.5,
+                weapon: { id: 'mirv_sub', dmg: 10, radius: 40, type: 'shell', color: colors[k] },
+                ownerIdx: p.ownerIdx, age: 0, trail: [], color: colors[k]
               });
             }
             state.projectiles.splice(i, 1); continue;
@@ -2239,7 +2255,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             pt.x += pt.vx; pt.y += pt.vy;
             if (pt.rot !== undefined && pt.vRot !== undefined) pt.rot += pt.vRot;
             if (pt.type === 'casing' || pt.type === 'debris') {
-              pt.vy += 0.28;
+              pt.vy += 0.28;if(pt.type==='debris'&&pt.vy>0&&isSolid(pt.x,pt.y+pt.r)){pt.y-=pt.vy;pt.vy=0;pt.vx=0;pt.life=Math.min(pt.life,25);}
               if (pt.type === 'debris' && pt.life % 4 === 0 && pt.life > 12) {
                 state.particles.push({ type: 'smoke', x: pt.x, y: pt.y, vx: state.wind * 0.3, vy: -0.4, r: pt.r * 0.85, life: 14, maxLife: 14, color: 'rgba(148,163,184,0.38)' });
               }
@@ -2268,9 +2284,11 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
       function onProjectileImpact(p, target = null) {
         const w = p.weapon;
+        state.netImpacts ||= [];state.netImpacts.push({id:++state.impactSerial,x:p.x,y:p.y,radius:w.radius,color:w.color,kind:w.type,time:state.time});state.netImpacts=state.netImpacts.slice(-16);
         const shooter=state.tanks[p.ownerIdx],enemy=shooter&&nearestEnemy(shooter);
         if(shooter?.isAI && enemy)shooter.aiMemory={error:enemy.x-p.x,targetX:enemy.x,originX:shooter.x,wind:state.wind};
         if(w.type==='mine'){state.mines.push({x:p.x,y:p.y,owner:p.ownerIdx,team:state.tanks[p.ownerIdx].team,armedTurn:state.turnSeq+1});return;}
+        if(w.type==='mirv' && target){for(let n=0;n<4;n++)explode(p.x,p.y,40,10,w.color,false,false,target);return;}
         if (w.type === 'sticky') {
           state.projectiles.push({...p, trail:[], fuse:42, attachedTank:target,
             offsetX:target ? p.x - target.x : 0, offsetY:target ? p.y - target.y : 0});
@@ -2283,11 +2301,11 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           for (const tank of state.tanks) {
             const dx = tank.x - p.x, distance = Math.hypot(dx, tank.y - 6 - p.y);
             if (tank.hp <= 0 || distance >= w.radius) continue;
-            const factor = 1 - distance / w.radius;
+            const factor = Math.pow(1 - Math.max(0,distance-24) / w.radius,.65);
             const damage = Math.round(w.dmg * factor);
             if (damage > 0) applyTankDamage(tank, damage);
-            tank.vx += (Math.sign(dx) || Math.sign(p.vx)) * factor * 11;
-            tank.vy -= factor * 4;
+            tank.vx += (Math.sign(dx) || Math.sign(p.vx)) * factor * 24;
+            tank.vy -= factor * 9;
           }
           return;
         }
@@ -2309,7 +2327,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           }
           return;
         }
-        explode(p.x, p.y, w.radius, w.dmg, p.color || w.color, w.type === 'meteor' || w.type === 'drill', w.id === 'mirv_sub' || w.type === 'itano' || w.id === 'lava');
+        explode(p.x, p.y, w.radius, w.dmg, p.color || w.color, w.type === 'meteor' || w.type === 'drill', w.id === 'mirv_sub' || w.type === 'itano' || w.id === 'lava', target, w.type==='drill'?1.25:1);
       }
 
       function findLocalY(x, approxY) {
@@ -2318,10 +2336,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         return approxY + 12;
       }
 
-      function moveTank(t, dx) {
+      function moveTank(t, dx) {if(t.toppledFrames>0)return;
         const nx = t.x + dx;
         if (nx < 28 || nx > WORLD_W - 28) return;
-        for (let climb = 0; climb <= 11; climb++) {
+        for (let climb = 0; climb <= 26; climb++) {
           if (!isSolid(nx, t.y + 8 - climb) && !isSolid(nx, t.y - 4 - climb)) {
             t.x = nx; t.y -= climb; t.fuel = Math.max(0, t.fuel - 0.85); t.wheelPhase += dx * 0.25;
             document.getElementById('fuelFill').style.width = `${t.fuel}%`;
@@ -3051,15 +3069,15 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       };
       async function refreshRooms(){
         if(session || el('refreshRooms').disabled)return;
-        const list=el('availableRooms');el('refreshRooms').disabled=true;list.textContent='جارٍ البحث عن الغرف…';
+        const list=el('availableRooms'),home=el('homeRoomList');el('refreshRooms').disabled=true;list.textContent='جارٍ البحث عن الغرف…';
         try{
-          const data=await api('discover',{});if(session)return;list.replaceChildren();
-          if(!data.rooms.length)list.textContent='لم تظهر غرف بعد؛ افتح غرفة على الجهاز الآخر ثم اضغط تحديث.';
+          const data=await api('discover',{});if(session)return;list.replaceChildren();home.replaceChildren();
+          if(!data.rooms.length)home.textContent='لا توجد غرف متاحة حالياً';if(!data.rooms.length)list.textContent='لم تظهر غرف بعد؛ افتح غرفة على الجهاز الآخر ثم اضغط تحديث.';
           for(const room of data.rooms){
             const button=document.createElement('button');button.className='secondary-btn';button.textContent=room.name+' • '+room.code+' — انضمام';
-            button.disabled=room.protocol!==PROTOCOL;if(button.disabled)button.textContent+=' • إصدار غير متوافق';button.onclick=()=>{el('manualAddress').value='';el('roomCode').value=room.code;return enterRoom('join');};list.appendChild(button);
+            button.disabled=room.protocol!==PROTOCOL;if(button.disabled)button.textContent+=' • إصدار غير متوافق';button.onclick=()=>{el('manualAddress').value='';el('roomCode').value=room.code;return enterRoom('join');};list.appendChild(button);const quick=document.createElement('button');quick.className='secondary-btn';quick.textContent=room.name+' — انضمام';quick.disabled=button.disabled;quick.onclick=()=>{el('setupModal').classList.add('hidden');el('p2pModal').classList.remove('hidden');button.onclick();};home.appendChild(quick);
           }
-        }catch(error){list.textContent=error.message;}finally{el('refreshRooms').disabled=false;if(!session&&!el('p2pModal').classList.contains('hidden'))setTimeout(refreshRooms,2000);}
+        }catch(error){list.textContent=error.message;}finally{el('refreshRooms').disabled=false;if(!session&&(!el('p2pModal').classList.contains('hidden')||!el('setupModal').classList.contains('hidden')))setTimeout(refreshRooms,2500);}
       }
       function renderLobby(s,data){
         s.players=data.players;s.format=data.format;
@@ -3070,6 +3088,14 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           const player=data.players.find(p=>p.idx===i),row=document.createElement('div');
           row.textContent=player?player.name+(teams?(player.team<0?' • لم يختر فريقاً':' • الفريق '+(player.team===0?'الأول':'الثاني')):'')+' — '+(!player.approved?'طلب انضمام':player.connected===false?'إعادة الاتصال…':player.ready?'جاهز':'انضم، بانتظار الجاهزية'):'مكان شاغر';
           el('roster').appendChild(row);
+          if(s.idx===0 && !player && !data.started){
+            const team=document.createElement('select'),level=document.createElement('select'),add=document.createElement('button');
+            for(const [value,label] of [[0,'الفريق الأول'],[1,'الفريق الثاني']]){const o=document.createElement('option');o.value=value;o.textContent=label;team.appendChild(o);}
+            team.value=String(i%2);team.hidden=!teams;
+            for(const [value,label] of [['normal','عادي'],['medium','متوسط'],['hard','صعب']]){const o=document.createElement('option');o.value=value;o.textContent=label;level.appendChild(o);}
+            level.value='medium';add.textContent='إضافة كمبيوتر';add.className='secondary-btn';add.onclick=()=>roomCommand('bot',{target:i,team:+team.value,aiLevel:level.value});
+            row.appendChild(team);row.appendChild(level);row.appendChild(add);
+          }
           if(s.idx===0 && player && i!==0 && !data.started){
             const actions=document.createElement('div');
             const title=document.createElement('span');title.textContent=player.name+' ';actions.appendChild(title);
@@ -3202,19 +3228,17 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
       function collapseTerrain(){
         if(!terrainDirty || (config.mode==='p2p' && net.role==='guest'))return;terrainDirty=false;
-        const cell=8,cols=WORLD_W/cell,rows=Math.ceil(WORLD_H/cell),grid=new Uint8Array(cols*rows),seen=new Uint8Array(cols*rows),queue=new Int32Array(cols*rows);let head=0,tail=0;
-        for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
-          let count=0;for(let y=gy*cell;y<Math.min(WORLD_H,(gy+1)*cell);y+=2)for(let x=gx*cell;x<(gx+1)*cell;x+=2)count+=solidMask[y*WORLD_W+x];
-          grid[gy*cols+gx]=count>0?1:0;
+        const total=WORLD_W*WORLD_H,seen=new Uint8Array(total),queue=new Int32Array(total);let head=0,tail=0;
+        for(let x=0;x<WORLD_W;x++){const i=(WORLD_H-1)*WORLD_W+x;if(solidMask[i]){seen[i]=1;queue[tail++]=i;}}
+        while(head<tail){const i=queue[head++],x=i%WORLD_W;for(const n of [x?i-1:-1,x<WORLD_W-1?i+1:-1,i>=WORLD_W?i-WORLD_W:-1,i+WORLD_W<total?i+WORLD_W:-1])if(n>=0&&solidMask[n]&&!seen[n]){seen[n]=1;queue[tail++]=n;}}
+        let fragments=0;const rubbleLimit=effectCount(40);
+        for(let y=0;y<WORLD_H;y++)for(let x=0;x<WORLD_W;){
+          let i=y*WORLD_W+x;if(!solidMask[i]||seen[i]){x++;continue;}const start=x;while(x<WORLD_W&&solidMask[y*WORLD_W+x]&&!seen[y*WORLD_W+x])x++;
+          eraseTerrainRect(start,y,x-start,1);
+          if(fragments<rubbleLimit && y%4===0){state.particles.push({type:'debris',x:(start+x)/2,y,vx:0,vy:1,r:Math.min(6,Math.max(2,(x-start)/2)),life:100,maxLife:100,color:'#79969e'});fragments++;}
         }
-        for(let x=0;x<cols;x++){const i=(rows-1)*cols+x;if(grid[i]){seen[i]=1;queue[tail++]=i;}}
-        while(head<tail){const i=queue[head++],x=i%cols,y=Math.floor(i/cols);for(const n of [x>0?i-1:-1,x<cols-1?i+1:-1,y>0?i-cols:-1,y<rows-1?i+cols:-1])if(n>=0&&grid[n]&&!seen[n]){seen[n]=1;queue[tail++]=n;}}
-        let removed=0;for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;){
-          const i=gy*cols+gx;if(!grid[i]||seen[i]){gx++;continue;}const start=gx;while(gx<cols&&grid[gy*cols+gx]&&!seen[gy*cols+gx])gx++;
-          eraseTerrainRect(start*cell,gy*cell,(gx-start)*cell,Math.min(cell,WORLD_H-gy*cell));removed++;
-        }
-        if(removed)showToast('انهارت الأرض غير المدعومة');
       }
+
       let engineTone=null;
       function updateEngineTone(){
         const moving=state.running && !state.gameOver && state.phase==='aim' && Object.values(state.keys).some(Boolean) && isLocalTurn();
@@ -3296,7 +3320,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       };
       window.__tankResume=()=>{lastFrame=lastBackgroundTick=performance.now();acc=0;if(session&&net.matchStarted)session.needsSnapshot=true;};
       window.onload = () => {
-        resizeCanvas(); setSeed(777777); generateTerrain(config.theme); initBackdrop(); fitCameraDefault();
+        if(window.TankPreferences)refreshRooms();resizeCanvas(); setSeed(777777); generateTerrain(config.theme); initBackdrop(); fitCameraDefault();
         lastFrame = performance.now(); if (rafId) cancelAnimationFrame(rafId); rafId = requestAnimationFrame(loop);
       };
     })();
