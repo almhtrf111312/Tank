@@ -72,7 +72,7 @@ function page(w,h) {
     btoa,atob,console};
   sandbox.window=sandbox;
   vm.runInNewContext(src,sandbox);
-  for(const [id,value] of [['health','100'],['slots','2'],['seatCount','2'],['battleFormat','free'],['seriesLength','1']])byId.get(id).value=value;byId.get('trajectoryOption').checked=true;
+  for(const [id,value] of [['matchDuration','600000'],['health','100'],['slots','2'],['seatCount','2'],['battleFormat','free'],['seriesLength','1']])byId.get(id).value=value;byId.get('trajectoryOption').checked=true;
   sandbox.onload();
   return {api:sandbox.testing,el:id=>document.getElementById(id),options,sandbox,netRequests:()=>netRequests};
 }
