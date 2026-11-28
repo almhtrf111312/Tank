@@ -1,7 +1,7 @@
 name: LAN recovery debug APK
 on:
   push:
-    branches: ['fix/lan-recovery-spectators-v2']
+    branches: ['fix/player-hud-meteors']
   workflow_dispatch:
 permissions:
   contents: read

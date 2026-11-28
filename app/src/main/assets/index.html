@@ -586,7 +586,10 @@
     #roomCode{width:8em}#availableRooms button{display:block;width:100%;margin:6px 0}#admissionActions button{margin:4px}#teamChoice{display:block;margin:10px 0}#playerName,#roomName{width:100%;padding:8px;color:white;background:#172c34;border:1px solid #567780;border-radius:7px}#roster>div{padding:5px 0;border-bottom:1px solid #48616a44}
     #health,#seatCount{margin-bottom:10px}
     #multiHealth{display:flex;gap:6px;justify-content:center;direction:ltr;background:#101b21a8;border-radius:7px;padding:6px;font:bold 11px system-ui}
-  </style>
+  
+#multiHealth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;min-width:min(44vw,420px);padding:8px}#multiHealth[hidden]{display:none}#multiHealth>span{display:grid;grid-template-columns:minmax(0,1fr) 55px;gap:2px 6px;align-items:center;font-size:12px}#multiHealth b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#multiHealth progress{grid-row:2;grid-column:1/-1;width:100%;height:7px}#savedPlayerName{max-width:130px;background:#172c34;color:white;border:1px solid #567780;border-radius:6px;padding:6px}
+@media(orientation:landscape) and (max-height:520px){#setupModal .modal-card{width:min(980px,98vw);grid-template-columns: .65fr 1.7fr;max-height:96dvh}.setup-content{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px}.setup-content .setup-section{margin:0}.controls-hint{display:none}.setup-content .primary-cta{grid-column:1;grid-row:1}.setup-content .opt-btn{padding:6px;font-size:11px}.setup-content .opt-emoji{display:none}#p2pModal .modal-card{max-width:900px!important;width:96vw;padding:12px}#roomEntry{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#roomEntry[hidden]{display:none}#roomEntry>button{margin:0;padding:9px}#availableRooms{grid-column:1;grid-row:3/8;max-height:40vh;overflow:auto}#roomEntry>label,#roomEntry>details{grid-column:2}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:1;grid-row:2}.lan-label{margin:0!important}#multiHealth{font-size:11px}}
+</style>
 <style>
 .compact-options{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.compact-options label,#controlSettings label{display:block;font-size:13px;margin:9px 0;color:#d6e9ed}select{background:#172c34;color:white;border:1px solid #567780;border-radius:7px;padding:6px}
 .hud-bottom .corner-cluster{opacity:var(--control-opacity,.72);transform:scale(var(--control-scale,1));transform-origin:bottom center;position:relative}
@@ -723,7 +726,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             </div>
           </div>
 
-          <label>دم الدبابة <select id="health"><option value="100" selected>١٠٠٪</option><option value="200">٢٠٠٪</option><option value="300">٣٠٠٪</option></select></label>
+          <label>اسم اللاعب <input id="savedPlayerName" maxlength="32" placeholder="اسمك المحفوظ"></label><label>مدة المباراة <select id="matchDuration"><option value="600000">١٠ دقائق</option><option value="0">بدون وقت</option></select></label><label>دم الدبابة <select id="health"><option value="100" selected>١٠٠٪</option><option value="200">٢٠٠٪</option><option value="300">٣٠٠٪</option></select></label>
           <label id="sameCount" hidden>عدد اللاعبين <select id="seatCount"><option>2</option><option>3</option><option>4</option></select></label>
           <label id="aiOptions">مستوى الخصم
             <select id="aiLevel">
@@ -780,7 +783,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
     <div class="modal-backdrop hidden" id="controlSettings"><div class="modal-card">
       <div class="drawer-header"><strong>التحكم والأداء</strong><button id="closeControls" class="icon-x">✕</button></div>
-      <label>حجم الأزرار <input id="controlSize" type="range" min="80" max="130" value="100"></label>
+      <label>اسم اللاعب <input id="settingsPlayerName" maxlength="32"></label><label>حجم الأزرار <input id="controlSize" type="range" min="80" max="130" value="100"></label>
       <label>شفافية الأزرار <input id="controlOpacity" type="range" min="30" max="100" value="72"></label>
       <label>ارتفاع لوحة الحركة <input id="moveHeight" type="range" min="0" max="35" value="0"></label>
       <label>ارتفاع لوحة السلاح <input id="fireHeight" type="range" min="0" max="35" value="0"></label>
@@ -1058,9 +1061,12 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function loadTerrain(runs){let offset=0,bit=0;for(const n of runs){if(!Number.isInteger(n)||n<0||offset+n>solidMask.length)throw Error('لقطة أرض غير صالحة');solidMask.fill(bit,offset,offset+n);offset+=n;bit^=1;}if(offset!==solidMask.length)throw Error('لقطة أرض غير مكتملة');const pixels=tCtx.getImageData(0,0,WORLD_W,WORLD_H);for(let i=0;i<solidMask.length;i++)if(!solidMask[i])pixels.data[i*4+3]=0;tCtx.putImageData(pixels,0,0);}
       function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon};if(ammo)pose.ammo={...t.ammo};return pose;}
       function decodeAmmo(ammo){return Object.fromEntries(Object.entries(ammo||{}).map(([k,v])=>[k,v===null?Infinity:v]));}
-      function worldState(fullAmmo=false){return {turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
+      const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
+      let savedName='';try{savedName=localStorage.getItem('worta.playerName')||'';}catch{}
+      identityFields.forEach(id=>{el(id).value=savedName;el(id).addEventListener('input',()=>{const name=el(id).value.slice(0,32);identityFields.filter(other=>other!==id).forEach(other=>el(other).value=name);try{localStorage.setItem('worta.playerName',name);}catch{}});});
+      function worldState(fullAmmo=false){return {turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
       async function checkpointHost(s){if(session!==s||!state.running)return;const reply=await api('checkpoint',{...s.auth,matchId:net.lastMatchId,revision:s.revision||0,terrainRle:encodeTerrain(),cutCount:terrainHistory.length,rectCount:terrainRects.length,world:worldState(true)},{attempts:2,timeout:8000});s.ackCuts=reply.cutCount;s.ackRects=reply.rectCount;}
-      function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
+      function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players,durationMs:msg.durationMs??600000});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
       function remoteDeath(tank){state.particles.push({type:'shockwave',x:tank.x,y:tank.y,r:6,maxR:65,life:28,maxLife:28,color:tank.color});for(let i=0;i<14;i++)state.particles.push({type:i%2?'smoke':'spark',x:tank.x,y:tank.y-5,vx:(Math.random()-.5)*5,vy:-Math.random()*4,r:5,life:30,maxLife:30,color:tank.color});sfx.playExplosion(.8);}
       function updateSpectator(){net.spectating=net.role==='guest'&&state.tanks[net.localTankIdx]?.hp<=0;updateNetBadge();}
       function applyWorld(msg,final=false,full=false){
@@ -1072,7 +1078,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
-        state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:[]}));state.beams=msg.beams||[];state.portals=[];state.blackHoles=[];state.pendingBeam=null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
+        state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=[];state.pendingBeam=null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
         else {state.gameOver=false;el('gameOverModal').classList.add('hidden');if(oldPhase!==state.phase||final)focusCameraOn(state.tanks[state.activeIdx].x,state.tanks[state.activeIdx].y);}
       }
@@ -1082,7 +1088,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if(snap.pending){if(net.role==='host'&&snap.start){if(net.lastMatchId!==snap.start.matchId)startFromServer(snap.start);else await checkpointHost(s);s.checkpointReady=Promise.resolve();s.needsSnapshot=false;s.cursor=snap.cursor;net.connected=true;return true;}return false;}
           if(net.role==='host'){s.cursor=snap.cursor;s.events=[];net.connected=true;await checkpointHost(s);}
           else {netMetrics.resyncs++;net.connected=true;startFromServer(snap.start);loadTerrain(snap.terrainRle);guestCuts=snap.cutCount;guestRects=snap.rectCount;s.cursor=snap.cursor;s.events=[];tournament=snap.world.tournament||tournament;applyWorld(snap.world,false,true);}
-          if(Number.isFinite(snap.remainingMs))state.matchDeadline=performance.now()+snap.remainingMs;s.needsSnapshot=false;updateNetBadge();return true;
+          if(Number.isFinite(snap.remainingMs))state.matchDeadline=snap.remainingMs<0?Infinity:performance.now()+snap.remainingMs;s.needsSnapshot=false;updateNetBadge();return true;
         })().finally(()=>{s.recovering=null;});return s.recovering;
       }
       function receiveLanAction(msg){
@@ -1106,14 +1112,14 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if(s.needsSnapshot&&net.matchStarted){if(!await recoverSession(s))return;}
           const data=await api('poll',{...s.auth,cursor:s.cursor,wait:true},{attempts:1,timeout:4000});if(session!==s)return;
           if(data.resync){s.needsSnapshot=true;await recoverSession(s);return;}
-          net.connected=true;if(data.started&&Number.isFinite(data.remainingMs))state.matchDeadline=performance.now()+data.remainingMs;renderLobby(s,data);s.nextPollDelay=data.events.length?35:90;
+          net.connected=true;if(data.started&&Number.isFinite(data.remainingMs))state.matchDeadline=data.remainingMs<0?Infinity:performance.now()+data.remainingMs;renderLobby(s,data);s.nextPollDelay=data.events.length?35:90;
           if(data.events.length){s.cursor=data.events.at(-1).id;s.events.push(...data.events);applyRoomEvents(s);}updateSpectator();return data.events.length;
         }catch(error){handleRoomFailure(s,error);}finally{s.polling=null;if(session===s)setTimeout(()=>poll(s),net.connected?(s.nextPollDelay||90):800);}})();return s.polling;
       }
       async function enterRoom(action){
         if(session||el('createRoom').disabled)return;el('createRoom').disabled=el('joinRoom').disabled=true;
         try{const code=el('roomCode').value.trim().replace(/[٠-٩۰-۹]/g,ch=>String(ch.charCodeAt(0)-(ch<'۰'?0x660:0x6f0)));statusRoom('جارٍ الاتصال…');
-          const room=await api(action,{count:+el('slots').value,hp:+el('health').value,format:el('battleFormat').value,seriesLength:+el('seriesLength').value,trajectory:el('trajectoryOption').checked,roomName:el('roomName').value,playerName:el('playerName').value,code,manualAddress:el('manualAddress').value},{timeout:9000,attempts:2});
+          const room=await api(action,{durationMs:+el('matchDuration').value,count:+el('slots').value,hp:+el('health').value,format:el('battleFormat').value,seriesLength:+el('seriesLength').value,trajectory:el('trajectoryOption').checked,roomName:el('roomName').value,playerName:el('playerName').value,code,manualAddress:el('manualAddress').value},{timeout:9000,attempts:2});
           session={...room,auth:{code:room.code,token:room.token},cursor:0,appliedCursor:0,events:[],out:Promise.resolve(),poseOut:Promise.resolve(),checkpointReady:Promise.resolve(),ackCuts:0,ackRects:0};Object.assign(net,{localTankIdx:room.idx,role:room.idx===0?'host':'guest',active:true,connected:true,spectating:false});
           el('roomEntry').hidden=true;el('lobby').hidden=false;el('roomStart').hidden=room.idx!==0;el('roomReady').hidden=room.idx===0;el('roomStart').disabled=true;statusRoom(room.name+' • '+room.count+' لاعبين'+(room.discoveryWarning?' • '+room.discoveryWarning:''));el('roomNumber').textContent=room.name;updateNetBadge();poll(session);
           if(room.idx===0)api('local',{}).then(info=>el('manualHostInfo').textContent='للاتصال اليدوي: '+info.addresses.join(' / ')).catch(()=>{});
@@ -1351,7 +1357,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
         matchSeed=customSeed !== null ? customSeed : Math.floor(Math.random() * 1e9);setSeed(matchSeed);
         document.getElementById('btnResume').hidden = false;
-        state.matchDeadline=performance.now()+600000;state.timedOut=false;state.shotDamage={};state.projectileSerial=0;state.lastRevision=0;
+        state.matchDeadline=(config.mode==='p2p'?(config.durationMs??600000):+el('matchDuration').value)===0?Infinity:performance.now()+(config.mode==='p2p'?(config.durationMs??600000):+el('matchDuration').value);el('matchClock').textContent='بدون وقت';state.timedOut=false;state.shotDamage={};state.projectileSerial=0;state.lastRevision=0;
         state.running = true; state.gameOver = false; state.phase = 'aim'; state.turnFired = false; state.turnSeq = 0;
         lanCuts=[];lanBackup=null;lanResult=null;terrainHistory=[];terrainRects=[];guestCuts=guestRects=0;terrainDirty=false;remoteControl=null;state.mines=[];lastWorldKey='';lastHostState=-Infinity;if(session){session.ackCuts=session.ackRects=0;session.lastControlKey='';}
         state.flashAlpha = 0; state.shakeTime = 0; state.hitStop = 0;
@@ -1385,7 +1391,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           });
           const position=config.format==='teams'?order.indexOf(idx):idx;
           const x = x1 + position * (x2-x1)/(count-1);
-          return {idx,name:(network?config.players?.find(p=>p.idx===idx)?.name:null)||'الدبابة '+label,color,glow,dark,x,y:findSurfaceY(x)-14,vx:0,vy:0,slope:0,
+          return {idx,name:(network?config.players?.find(p=>p.idx===idx)?.name:null)||(idx===0?el('savedPlayerName').value.trim():'')||'الدبابة '+label,color,glow,dark,x,y:findSurfaceY(x)-14,vx:0,vy:0,slope:0,
             team,hp,maxHp:hp,healthLabel:health,aimAngle:x<WORLD_W/2?-.65:-Math.PI+.65,fuel:100,shield:0,
             recoil:0,wheelPhase:0,hurtTimer:0,isAI:config.mode==='pvai'&&idx!==0,ammo:makeAmmo(),selectedWeapon:'shell'};
         });
@@ -1447,15 +1453,15 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         const title = document.getElementById('winnerTitle');
         const stats = document.getElementById('winnerStats');
         if (winner) {
-          title.textContent = config.format==='teams'?`فوز فريق ${winner.team===0?'الأول':'الثاني'}!`:`انتصار ${winner.name}!`;
+          title.textContent = config.format==='teams'?`فوز ${state.tanks.filter(t=>t.team===winner.team).map(t=>t.name).join(' و ')}!`:`انتصار ${winner.name}!`;
           title.style.color = winner.glow;
           stats.textContent = `انتهت المواجهة الملحمية في الجولة ${state.round} بدم متبقٍ ${Math.ceil(winner.hp * winner.healthLabel / winner.maxHp)}٪.`;
         } else {
           title.textContent = state.timedOut?'انتهى الوقت — تعادل!':'تدمير متبادل! تعادل!';
           title.style.color = '#fde047';
-          stats.textContent = state.timedOut?'تساوى الدم عند انتهاء الدقائق العشر.':`تدمير متبادل في الجولة ${state.round}!`;
+          stats.textContent = state.timedOut?'تساوى الدم عند انتهاء الوقت.':`تدمير متبادل في الجولة ${state.round}!`;
         }
-        if(state.timedOut && winner)stats.textContent='انتهت الدقائق العشر؛ الفوز بحسب '+(config.format==='teams'?'مجموع دم الفريق.':'الدم المتبقي.');
+        if(state.timedOut && winner)stats.textContent='انتهى الوقت؛ الفوز بحسب '+(config.format==='teams'?'مجموع دم الفريق.':'الدم المتبقي.');
         if(tournament){
           if(winner&&!recorded)state.tanks.filter(t=>t.team===winner.team).forEach(t=>tournament.scores[t.idx]++);
           tournament.complete=tournament.round>=config.seriesLength;
@@ -2853,7 +2859,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if (state.tanks.length>2) {
           const panel=el('multiHealth');
           if(panel.children.length!==state.tanks.length)panel.replaceChildren(...state.tanks.map(()=>document.createElement('span')));
-          state.tanks.forEach((t,i)=>{const chip=panel.children[i];chip.style.color=t.glow;chip.textContent=(t.idx===state.activeIdx?'▸':'')+(t.idx+1)+(config.format==='teams'?' ف'+(t.team+1):'')+'·'+displayHp(t)+'%';chip.title=t.name;});
+          state.tanks.forEach((t,i)=>{const chip=panel.children[i];chip.style.color=t.glow;chip.replaceChildren();const name=document.createElement('b'),bar=document.createElement('progress'),value=document.createElement('span');name.textContent=(t.idx===state.activeIdx?'▸ ':'')+t.name;bar.max=t.maxHp;bar.value=t.hp;bar.style.accentColor=t.color;value.textContent=displayHp(t)+'٪';chip.replaceChildren(name,bar,value);chip.title=t.name;});
         }
         document.getElementById('p1HpFill').style.width = `${(t1.hp / t1.maxHp) * 100}%`;
         document.getElementById('p1HpText').textContent = displayHp(t1)+'%';

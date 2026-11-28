@@ -26,7 +26,7 @@ final class RoomEngine {
         int count, hp, cursor, turn, sequence, seriesLength = 1, seriesRound;
         String format = "free"; boolean trajectory = true;
         boolean started, fired, done;
-        long seen,deadline;
+        long seen,deadline; int durationMs=600000;
         int eventBytes,revision;
         Map<String,Object> start,world;
         TerrainState terrain;
@@ -85,6 +85,8 @@ final class RoomEngine {
             room.code = Integer.toString(100000 + random.nextInt(900000));
             room.count = count;room.name=cleanName(data,"roomName","غرفة الدبابات");
             room.hp = hp;
+            room.durationMs=data.containsKey("durationMs")?Json.number(data,"durationMs"):600000;
+            require(room.durationMs==0||room.durationMs==600000,"مدة غير صالحة");
             String format = Json.text(data, "format");
             require(format.isEmpty() || format.equals("free") || format.equals("teams"), "نمط غير صالح");
 
@@ -116,11 +118,11 @@ final class RoomEngine {
                 if(resync && index==0 && room.world==null && room.start!=null){events.add(Json.object("id",room.cursor,"sender",0,"msg",room.start));resync=false;cursor=room.cursor;}
                 int batchBytes=0;
                 if(!resync)for(Map<String,Object> e:room.events)if(Json.number(e,"id")>cursor){int bytes=Json.stringify(e).length();if(events.size()>=64 || batchBytes+bytes>128000)break;events.add(e);batchBytes+=bytes;}
-                return Json.object("players", roster, "events", events, "started", room.started,"format",room.format,"name",room.name,"remainingMs",Math.max(0,room.deadline-now),"resync",resync,"protocol",Protocol.VERSION);
+                return Json.object("players", roster, "events", events, "started", room.started,"format",room.format,"name",room.name,"remainingMs",room.durationMs==0?-1:Math.max(0,room.deadline-now),"resync",resync,"protocol",Protocol.VERSION);
             case "snapshot":
                 require(player.approved,"بانتظار موافقة المضيف");snapshotRequests++;
                 if(room.world==null || room.terrain==null)return Json.object("pending",true,"started",room.started,"start",room.start,"cursor",room.cursor);
-                return Json.object("start",room.start,"world",Json.parse(Json.stringify(room.world)),"terrainRle",room.terrain.encode(),"cutCount",room.terrain.cuts,"rectCount",room.terrain.rects,"cursor",room.cursor,"remainingMs",Math.max(0,room.deadline-now),"protocol",Protocol.VERSION);
+                return Json.object("start",room.start,"world",Json.parse(Json.stringify(room.world)),"terrainRle",room.terrain.encode(),"cutCount",room.terrain.cuts,"rectCount",room.terrain.rects,"cursor",room.cursor,"remainingMs",room.durationMs==0?-1:Math.max(0,room.deadline-now),"protocol",Protocol.VERSION);
             case "checkpoint":
                 require(index==0 && room.started && room.match.equals(Json.text(data,"matchId")),"المضيف ينشئ اللقطة");
                 TerrainState terrain=new TerrainState();terrain.load(data.get("terrainRle"),Json.number(data,"cutCount"),Json.number(data,"rectCount"));
@@ -157,12 +159,12 @@ final class RoomEngine {
                 String theme = Json.text(data, "theme");
                 require(Arrays.asList("aurora", "canyon", "cyber").contains(theme), "ساحة غير صالحة");
                 room.seriesRound = room.seriesRound >= room.seriesLength ? 1 : room.seriesRound + 1;
-                room.started = true;room.deadline=now+600_000;
+                room.started = true;room.deadline=room.durationMs==0?Long.MAX_VALUE:now+room.durationMs;
                 room.fired = room.done = false;
                 room.turn = room.sequence = 0;room.revision=0;room.world=null;room.terrain=null;room.events.clear();room.eventBytes=0;
                 room.match = token();
                 room.start=Json.object("type", "START", "seed", random.nextInt(1_000_000_000),
-                        "wind", 0, "theme", theme, "matchId", room.match,"format",room.format,"seriesLength",room.seriesLength,"seriesRound",room.seriesRound,"trajectory",room.trajectory,"players",room.players.values().stream().map(p->Json.object("idx",p.index,"team",p.team,"name",p.name)).collect(java.util.stream.Collectors.toList()));
+                        "durationMs",room.durationMs,"wind", 0, "theme", theme, "matchId", room.match,"format",room.format,"seriesLength",room.seriesLength,"seriesRound",room.seriesRound,"trajectory",room.trajectory,"players",room.players.values().stream().map(p->Json.object("idx",p.index,"team",p.team,"name",p.name)).collect(java.util.stream.Collectors.toList()));
                 emit(index,room.start);
                 break;
             case "packet":

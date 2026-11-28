@@ -115,9 +115,9 @@ async function test(){
  // All peers end a timed match with the host's team-health winner.
  [30,20,40,30].forEach((hp,i)=>host.api.state.tanks[i].hp=hp);
  host.api.expireMatch();await drain();frames(pages.slice(1),2);await drain();
- for(const p of pages){assert.equal(p.api.state.gameOver,true);assert.match(p.el('winnerTitle').textContent,/الثاني/);}
+ for(const p of pages){assert.equal(p.api.state.gameOver,true);assert.match(p.el('winnerTitle').textContent,/Guest 2 و Guest 3/);}
  const solo=page(844,390),api=solo.api;api.config.mode='pvp';solo.el('seatCount').value='4';api.config.format='teams';api.startNewGame(818,0);
- assert.equal(api.state.tanks.length,4);api.state.tanks[1].hp=api.state.tanks[3].hp=0;assert.ok(api.battleFinished());api.endGame(api.state.tanks[0]);assert.match(solo.el('winnerTitle').textContent,/فريق/);assert.match(solo.el('winnerStats').textContent,/الدبابة/);
+ assert.equal(api.state.tanks.length,4);api.state.tanks[1].hp=api.state.tanks[3].hp=0;assert.ok(api.battleFinished());api.endGame(api.state.tanks[0]);assert.match(solo.el('winnerTitle').textContent,/الدبابة/);assert.match(solo.el('winnerStats').textContent,/الدبابة/);
  api.config.format='free';api.startNewGame(819,0);const mask=api.terrain(),w=api.WORLD_W,tank=api.state.tanks[0];
  mask.fill(0);for(let y=880;y<900;y++)mask.fill(1,y*w,(y+1)*w);for(let y=380;y<420;y++)mask.fill(1,y*w+350,y*w+450);
  api.carveTerrain(400,850,2);api.collapseTerrain();assert.equal(api.isSolid(400,400),false,'floating island removed');assert.ok(api.isSolid(400,890),'bedrock retained');
