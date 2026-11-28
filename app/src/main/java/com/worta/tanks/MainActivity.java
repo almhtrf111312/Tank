@@ -130,6 +130,11 @@ public final class MainActivity extends Activity {
             }else if(!engine.code().equals(Json.text(data,"code"))){host=discovery.find(Json.text(data,"code"));}
         }
         Discovery.Endpoint target = host;
+        if (target != null && local && action.equals("leave")) {
+            host=null;sessionAuth=null;
+            try{forward(target,path,body);}catch(Exception ignored){}
+            return LocalHttpServer.Response.json(200,Json.object("left",true));
+        }
         if (target != null && local) {
             LocalHttpServer.Response response;
             try { response = forward(target, path, body); }
@@ -169,6 +174,9 @@ public final class MainActivity extends Activity {
     }
 
     public final class ControlPreferences {
+        @JavascriptInterface public String getPlayerName(){return getSharedPreferences("tank-settings",MODE_PRIVATE).getString("player-name", "");}
+        @JavascriptInterface public void savePlayerName(String name){if(name!=null && name.length()<=32)getSharedPreferences("tank-settings",MODE_PRIVATE).edit().putString("player-name",name).apply();}
+
         @JavascriptInterface public String getControls() {
             return getSharedPreferences("tank-settings", MODE_PRIVATE).getString("controls-landscape", "{}");
         }

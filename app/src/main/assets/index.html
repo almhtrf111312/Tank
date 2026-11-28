@@ -1029,7 +1029,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           finally{clearTimeout(timer);netMetrics.requestMs.push(Math.max(0,Date.now()-started));if(netMetrics.requestMs.length>256)netMetrics.requestMs.shift();}
         }
       }
-      function closeP2PConnection(){const old=session;session=null;if(old)api('leave',old.auth,{attempts:1}).catch(()=>{});Object.assign(net,{active:false,connected:false,matchStarted:false,role:null,spectating:false});remoteControl=null;lanResult=null;el('lobby').hidden=true;el('roomEntry').hidden=false;updateNetBadge();}
+      let leavingRoom=Promise.resolve();
+      function closeP2PConnection(){const old=session;session=null;if(old)leavingRoom=Promise.allSettled([leavingRoom,old.out,old.poseOut]).then(()=>api('leave',old.auth,{attempts:1})).catch(()=>{});Object.assign(net,{active:false,connected:false,matchStarted:false,role:null,spectating:false});remoteControl=null;lanResult=null;el('lobby').hidden=true;el('roomEntry').hidden=false;updateNetBadge();}
+      function resetToMenu(){cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';}
       function failRoom(s,error){if(session!==s)return;closeP2PConnection();cancelInput();state.running=false;el('gameOverModal').classList.add('hidden');el('p2pModal').classList.remove('hidden');statusRoom(error.message);}
       function handleRoomFailure(s,error){
         if(session!==s)return false;
@@ -1062,8 +1064,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon};if(ammo)pose.ammo={...t.ammo};return pose;}
       function decodeAmmo(ammo){return Object.fromEntries(Object.entries(ammo||{}).map(([k,v])=>[k,v===null?Infinity:v]));}
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
-      let savedName='';try{savedName=localStorage.getItem('worta.playerName')||'';}catch{}
-      identityFields.forEach(id=>{el(id).value=savedName;el(id).addEventListener('input',()=>{const name=el(id).value.slice(0,32);identityFields.filter(other=>other!==id).forEach(other=>el(other).value=name);try{localStorage.setItem('worta.playerName',name);}catch{}});});
+      let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
+      identityFields.forEach(id=>{el(id).value=savedName;el(id).addEventListener('input',()=>{const name=el(id).value.slice(0,32);identityFields.filter(other=>other!==id).forEach(other=>el(other).value=name);try{if(window.TankPreferences?.savePlayerName)TankPreferences.savePlayerName(name);else localStorage.setItem('worta.playerName',name);}catch{}});});
       function worldState(fullAmmo=false){return {turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
       async function checkpointHost(s){if(session!==s||!state.running)return;const reply=await api('checkpoint',{...s.auth,matchId:net.lastMatchId,revision:s.revision||0,terrainRle:encodeTerrain(),cutCount:terrainHistory.length,rectCount:terrainRects.length,world:worldState(true)},{attempts:2,timeout:8000});s.ackCuts=reply.cutCount;s.ackRects=reply.rectCount;}
       function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players,durationMs:msg.durationMs??600000});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
@@ -1118,7 +1120,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
       async function enterRoom(action){
         if(session||el('createRoom').disabled)return;el('createRoom').disabled=el('joinRoom').disabled=true;
-        try{const code=el('roomCode').value.trim().replace(/[٠-٩۰-۹]/g,ch=>String(ch.charCodeAt(0)-(ch<'۰'?0x660:0x6f0)));statusRoom('جارٍ الاتصال…');
+        try{await leavingRoom;const code=el('roomCode').value.trim().replace(/[٠-٩۰-۹]/g,ch=>String(ch.charCodeAt(0)-(ch<'۰'?0x660:0x6f0)));statusRoom('جارٍ الاتصال…');
           const room=await api(action,{durationMs:+el('matchDuration').value,count:+el('slots').value,hp:+el('health').value,format:el('battleFormat').value,seriesLength:+el('seriesLength').value,trajectory:el('trajectoryOption').checked,roomName:el('roomName').value,playerName:el('playerName').value,code,manualAddress:el('manualAddress').value},{timeout:9000,attempts:2});
           session={...room,auth:{code:room.code,token:room.token},cursor:0,appliedCursor:0,events:[],out:Promise.resolve(),poseOut:Promise.resolve(),checkpointReady:Promise.resolve(),ackCuts:0,ackRects:0};Object.assign(net,{localTankIdx:room.idx,role:room.idx===0?'host':'guest',active:true,connected:true,spectating:false});
           el('roomEntry').hidden=true;el('lobby').hidden=false;el('roomStart').hidden=room.idx!==0;el('roomReady').hidden=room.idx===0;el('roomStart').disabled=true;statusRoom(room.name+' • '+room.count+' لاعبين'+(room.discoveryWarning?' • '+room.discoveryWarning:''));el('roomNumber').textContent=room.name;updateNetBadge();poll(session);
@@ -3034,7 +3036,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       document.getElementById('btnCenter').addEventListener('click', () => { closeAllDropdowns(); toggleOverview(false); });
       document.getElementById('btnMute').addEventListener('click', () => { sfx.muted = !sfx.muted; document.getElementById('muteStatus').textContent = sfx.muted ? 'مكتوم' : 'مفعّل'; });
       document.getElementById('btnResume').addEventListener('click',() => document.getElementById('setupModal').classList.add('hidden'));
-      document.getElementById('btnOpenSetup').addEventListener('click', () => { closeAllDropdowns(); cancelInput(); document.getElementById('setupModal').classList.remove('hidden'); });
+      document.getElementById('btnOpenSetup').addEventListener('click', () => { resetToMenu(); closeAllDropdowns(); cancelInput(); document.getElementById('setupModal').classList.remove('hidden'); });
       function openConnectionPanel() {
         closeAllDropdowns(); cancelInput();
         el('p2pModal').classList.remove('hidden');
@@ -3165,7 +3167,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         else if (config.mode === 'p2p') openConnectionPanel();
         else startNewGame();
       });
-      document.getElementById('btnBackMenu').addEventListener('click', () => { document.getElementById('gameOverModal').classList.add('hidden'); document.getElementById('setupModal').classList.remove('hidden'); });
+      document.getElementById('btnBackMenu').addEventListener('click', () => { resetToMenu(); document.getElementById('gameOverModal').classList.add('hidden'); document.getElementById('setupModal').classList.remove('hidden'); });
 
       let autoLow=false,frameAverage=16.67,frameSamples=0,lastRendered=-Infinity,lastMapTime=-Infinity;
       function economicQuality(){return prefs.quality==='low'||(prefs.quality==='auto'&&autoLow);}
