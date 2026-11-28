@@ -2082,11 +2082,12 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
           const grounded = t.vy >= 0 && isSolid(t.x, t.y + 12);
           const crumbling = grounded && crumbleTankSupport(t);
+          const rollImpact=t.wasGrounded===false&&Math.cos(t.slope)<-.3&&impactVy>7.8&&(t.airFrames||0)>=10&&(t.airDrop||0)>=50;
           if (crumbling) anyMoving=true;
           if (grounded && !crumbling) {
             let lift = 0;
             while (isSolid(t.x, t.y + 11) && lift < 24) { t.y -= 1; lift++; }
-            if (impactVy > 7.8 && !t.teleportSafe) {
+            if (impactVy > 7.8 && !t.teleportSafe && !rollImpact) {
               const fallDmg = Math.min(28, Math.round((impactVy - 7.2) * 3.2));
               if (t.hp > 0) {
                 applyTankDamage(t, fallDmg, '💥 سقوط!');
@@ -2103,9 +2104,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             // Smooth slope angle
             const leftY = findLocalY(t.x - 12, t.y), rightY = findLocalY(t.x + 12, t.y);
             const normal=getSurfaceNormal(t.x,t.y+12,10);const targetSlope=Math.atan2(normal.x,-normal.y);
-            if(t.wasGrounded===false && Math.cos(t.slope)<0 && !t.teleportSafe){applyTankDamage(t,Math.min(24,8+Math.round(impactVy*1.5)),'↻ انقلاب');t.toppledFrames=50;}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
+            if(rollImpact && !t.teleportSafe && !t.friendlyFallSafe){applyTankDamage(t,Math.min(28,Math.round((impactVy-6)*2.5)),'💥 انقلاب مع سقوط');t.toppledFrames=50;state.particles.push({type:'shockwave',x:t.x,y:t.y,r:5,maxR:48,life:24,maxLife:24,color:t.color});}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
           }
-          if(!grounded){if(t.wasGrounded && Math.abs(t.slope)>1.05)t.angularV=Math.sign(t.slope)*.09;t.slope+=(t.angularV||0);}else t.angularV=0;t.wasGrounded=grounded;if(grounded)t.teleportSafe=false;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
+          if(!grounded){if(t.wasGrounded||!Number.isFinite(t.airStartY)){t.airStartY=t.y;t.airFrames=0;}t.airFrames=(t.airFrames||0)+1;t.airDrop=Math.max(t.airDrop||0,t.y-t.airStartY);if(!t.angularV&&t.airFrames>=6&&Math.abs(t.slope)>1.3&&Math.abs(t.vx)>.7)t.angularV=Math.sign(t.slope)*.06;t.slope+=(t.angularV||0);}else{t.angularV=0;t.airFrames=t.airDrop=0;t.airStartY=NaN;}t.wasGrounded=grounded;if(grounded)t.teleportSafe=false;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
 
           // Smoke when heavily damaged (< 40% HP)
           if (t.hp < t.maxHp * 0.4 && state.time % 8 === 0) {
@@ -2627,10 +2628,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           }
           ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
         }
-        if(active){ctx.save();ctx.shadowColor=t.color;ctx.shadowBlur=economicQuality()?8:24;ctx.strokeStyle=t.glow;ctx.lineWidth=3;ctx.globalAlpha=.7+.2*Math.sin(state.time*.08);ctx.beginPath();ctx.ellipse(t.x,t.y,37,28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}paintedTank(ctx,t,state.time);
-        if(config.format==='teams'){
+const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}ctx.save();if(active){ctx.globalAlpha=reducedMotion.matches?1:.9+.1*Math.sin(state.time*.08);ctx.shadowColor=t.color;ctx.shadowBlur=economicQuality()?4:9;}paintedTank(ctx,t,state.time);ctx.restore();
+        if(t.name){
           ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.team===0?'#ffd29a':'#99eee3';ctx.strokeStyle='#09151c';ctx.lineWidth=3;
-          const label='ف'+(t.team+1);ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
+          const label=t.name+(config.format==='teams'?' · ف'+(t.team+1):'');ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
         }
         if (!active) return;
         const y = t.y - 36 + (reducedMotion.matches ? 0 : Math.sin(state.time * .09) * 2.5);
