@@ -595,7 +595,7 @@
 .hud-bottom .corner-cluster{opacity:var(--control-opacity,.72);transform:scale(var(--control-scale,1));transform-origin:bottom center;position:relative}
 .hud-bottom .corner-cluster:first-child{bottom:var(--move-height,0vh);inset-inline-start:var(--move-offset,0vw)}.hud-bottom .corner-cluster:last-child{bottom:var(--fire-height,0vh);inset-inline-end:var(--fire-offset,0vw)}
 body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:none;position:fixed;inset:0;z-index:10000;background:#081820;color:#c7ecee;align-items:center;justify-content:center;font-size:22px;text-align:center}
-@media(orientation:portrait){#rotateNotice{display:flex}}#controlSettings .modal-card{max-width:450px}#controlSettings input[type=range]{width:55%;vertical-align:middle}#weaponDrawer{max-height:78vh;overflow:auto}
+@media(orientation:portrait){#rotateNotice{display:flex}}#controlSettings .modal-card{max-width:450px}#controlSettings .drawer-header{position:sticky;top:0;z-index:5;background:#14252d;padding:8px 0;gap:12px}#closeControls{flex-shrink:0;min-height:44px;padding:0 14px}#controlSettings input[type=range]{width:55%;vertical-align:middle}#weaponDrawer{max-height:78vh;overflow:auto}
 </style></head>
 <body>
   <div id="app">
@@ -650,7 +650,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       <button class="menu-item" id="btnCenter"><span>🎯 تركيز على الدبابة</span><span>وسط</span></button>
       <button class="menu-item" id="btnMute"><span>🔊 الصوت</span><span id="muteStatus">مفعّل</span></button>
       <button class="menu-item" id="btnControls">🎮 التحكم والأداء</button>
-      <button class="menu-item" id="btnOpenSetup"><span>⚙️ معركة جديدة</span><span>إعدادات</span></button>
+      <button class="menu-item" id="btnOpenSetup"><span>⚙️ إعدادات الجولة</span><span>التحكم والأداء</span></button>
     </div>
 
     <!-- ANIME ATTACK CALLOUT BANNER -->
@@ -782,7 +782,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
     </div>
 
     <div class="modal-backdrop hidden" id="controlSettings"><div class="modal-card">
-      <div class="drawer-header"><strong>التحكم والأداء</strong><button id="closeControls" class="icon-x">✕</button></div>
+      <div class="drawer-header"><strong>التحكم والأداء</strong><button id="closeControls" class="pill-btn" aria-label="إغلاق الإعدادات والعودة للعب">✕ العودة للعب</button></div>
       <label>اسم اللاعب <input id="settingsPlayerName" maxlength="32"></label><label>حجم الأزرار <input id="controlSize" type="range" min="80" max="130" value="100"></label>
       <label>شفافية الأزرار <input id="controlOpacity" type="range" min="30" max="100" value="72"></label>
       <label>ارتفاع لوحة الحركة <input id="moveHeight" type="range" min="0" max="35" value="0"></label>
@@ -3036,7 +3036,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       document.getElementById('btnCenter').addEventListener('click', () => { closeAllDropdowns(); toggleOverview(false); });
       document.getElementById('btnMute').addEventListener('click', () => { sfx.muted = !sfx.muted; document.getElementById('muteStatus').textContent = sfx.muted ? 'مكتوم' : 'مفعّل'; });
       document.getElementById('btnResume').addEventListener('click',() => document.getElementById('setupModal').classList.add('hidden'));
-      document.getElementById('btnOpenSetup').addEventListener('click', () => { resetToMenu(); closeAllDropdowns(); cancelInput(); document.getElementById('setupModal').classList.remove('hidden'); });
+      document.getElementById('btnOpenSetup').addEventListener('click', () => { openControls(); });
       function openConnectionPanel() {
         closeAllDropdowns(); cancelInput();
         el('p2pModal').classList.remove('hidden');
