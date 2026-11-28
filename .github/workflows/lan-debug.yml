@@ -39,6 +39,7 @@ jobs:
           set -euo pipefail
           npm ci --prefix tests --ignore-scripts
           python3 tests/run-game.py | tee game-test-results.txt
+          TANK_GAME_TEST=bot-smoke.cjs python3 tests/run-game.py
           TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py | tee recovery-test-results.txt
       - name: Install SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
