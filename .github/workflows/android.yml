@@ -58,16 +58,21 @@ jobs:
         run: |
           VERSION=$(sed -n "s/.*baseVersion = '\([^']*\)'.*/\1/p" app/build.gradle)
           VERSION="$VERSION.$GITHUB_RUN_NUMBER"
-          mkdir -p deliverables
+          mkdir -p deliverables/apk deliverables/source
           APK=app/build/outputs/apk/release/app-release.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/tank-signature.txt"
           grep -q 'certificate SHA-256 digest: 5fe6429665cafb6a9594cfd6d77d84c672ee2bc44ae9c5d2b3f5fd3ad65c075c' "$RUNNER_TEMP/tank-signature.txt"
-          cp "$APK" "deliverables/tank-multiplayer-$VERSION.apk"
-          git archive --format=zip --output="deliverables/tank-source-$VERSION.zip" HEAD
+          cp "$APK" "deliverables/apk/tank-multiplayer-$VERSION.apk"
+          git archive --format=zip --output="deliverables/source/tank-source-$VERSION.zip" HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: tank-android
-          path: deliverables/*
+          path: deliverables/apk/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tank-source
+          path: deliverables/source/*.zip
           if-no-files-found: error
       - name: Remove temporary signing key
         if: always()
