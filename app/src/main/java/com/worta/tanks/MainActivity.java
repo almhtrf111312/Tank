@@ -174,6 +174,7 @@ public final class MainActivity extends Activity {
     }
 
     public final class ControlPreferences {
+        @JavascriptInterface public void exitApp(){runOnUiThread(()->finish());}
         @JavascriptInterface public String getPlayerName(){return getSharedPreferences("tank-settings",MODE_PRIVATE).getString("player-name", "");}
         @JavascriptInterface public void savePlayerName(String name){if(name!=null && name.length()<=32)getSharedPreferences("tank-settings",MODE_PRIVATE).edit().putString("player-name",name).apply();}
 
@@ -205,10 +206,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed() { confirmExit(); }
     private void confirmExit() {
-        new AlertDialog.Builder(this).setTitle("هل تريد الخروج؟")
-            .setMessage("الخروج يغلق جلستك. للرجوع خلال دقيقتين انتقل مؤقتاً لتطبيق آخر بزر الرئيسية.")
-            .setNegativeButton("متابعة اللعب",(dialog,which)->dialog.dismiss())
-            .setPositiveButton("خروج",(dialog,which)->finish()).show();
+        if(web!=null)web.evaluateJavascript("window.__tankBack&&window.__tankBack()",null);
     }
     @Override protected void onPause() {
         super.onPause();backgroundSince=SystemClock.elapsedRealtime();lifecycleHandler.removeCallbacks(backgroundPump);lifecycleHandler.post(backgroundPump);
