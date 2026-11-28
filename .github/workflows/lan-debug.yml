@@ -41,6 +41,7 @@ jobs:
           python3 tests/run-game.py | tee game-test-results.txt
           TANK_GAME_TEST=bot-smoke.cjs python3 tests/run-game.py
           TANK_GAME_TEST=six-features.cjs python3 tests/run-game.py
+          TANK_GAME_TEST=shared-seats.cjs python3 tests/run-game.py
           TANK_GAME_TEST=navigation-terrain.cjs python3 tests/run-game.py
           TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py | tee recovery-test-results.txt
       - name: Install SDK

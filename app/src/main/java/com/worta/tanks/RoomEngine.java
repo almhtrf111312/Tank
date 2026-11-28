@@ -17,9 +17,9 @@ final class RoomEngine {
     private static final class Player {
         final int index;
         boolean ready, approved, bot; String aiLevel="medium";
-        int team; String name;
+        int team,ownerIdx; String name;
         long seen;
-        Player(int index, long now, String name) { this.index = index; ready = approved = index == 0; team=index%2; this.name=name; seen = now; }
+        Player(int index, long now, String name) { this.index = index; ownerIdx=index; ready = approved = index == 0; team=index%2; this.name=name; seen = now; }
     }
     private static final class Room {
         String code, name, match = "";
@@ -114,7 +114,7 @@ final class RoomEngine {
                 int cursor = Json.number(data, "cursor");
                 boolean resync=cursor<room.cursor && (room.events.isEmpty() || cursor<Json.number(room.events.peekFirst(),"id")-1);
                 List<Object> roster = new ArrayList<>(), events = new ArrayList<>();
-                for (Player p : room.players.values()) roster.add(Json.object("idx", p.index, "ready", p.ready, "bot",p.bot,"aiLevel",p.aiLevel,"connected", p.bot || now - p.seen < 8000,"approved",p.approved,"team",p.team,"name",p.name));
+                for (Player p : room.players.values()) roster.add(Json.object("idx", p.index, "ready", p.ready, "bot",p.bot,"ownerIdx",p.ownerIdx,"aiLevel",p.aiLevel,"connected", p.bot || room.players.values().stream().anyMatch(owner->owner.index==p.ownerIdx && now-owner.seen<8000),"approved",p.approved,"team",p.team,"name",p.name));
                 if(resync && index==0 && room.world==null && room.start!=null){events.add(Json.object("id",room.cursor,"sender",0,"msg",room.start));resync=false;cursor=room.cursor;}
                 int batchBytes=0;
                 if(!resync)for(Map<String,Object> e:room.events)if(Json.number(e,"id")>cursor){int bytes=Json.stringify(e).length();if(events.size()>=64 || batchBytes+bytes>128000)break;events.add(e);batchBytes+=bytes;}
@@ -137,8 +137,17 @@ final class RoomEngine {
                 if(Boolean.TRUE.equals(data.get("accept")))candidate.approved=true;
                 else {
                     String remove=room.players.entrySet().stream().filter(e->e.getValue()==candidate).findFirst().get().getKey();
-                    room.rejected.add(remove);room.players.remove(remove);
+                    room.rejected.add(remove);room.players.remove(remove);room.players.entrySet().removeIf(e->e.getValue().ownerIdx==candidate.index && e.getValue().index!=candidate.index);
                 }
+                break;
+            case "seat":
+                require(index==0 && !room.started,"المضيف يوزع مقاعد الأجهزة قبل المعركة");
+                int seatIdx=Json.number(data,"target"),ownerIdx=Json.number(data,"ownerIdx"),seatTeam=Json.number(data,"team");
+                require(seatIdx>0 && seatIdx<room.count && seatTeam>=0 && seatTeam<=2,"مقعد أو فريق غير صالح");
+                require(room.players.values().stream().noneMatch(p->p.index==seatIdx),"المقعد مشغول");
+                require(room.players.values().stream().anyMatch(p->p.index==ownerIdx && p.ownerIdx==p.index && !p.bot && p.approved),"جهاز اللاعب غير جاهز");
+                require(!room.format.equals("teams")||room.players.values().stream().filter(p->p.team==seatTeam).count()<3,"الفريق مكتمل");
+                Player shared=new Player(seatIdx,now,cleanName(data,"playerName","اللاعب "+(seatIdx+1)));shared.ownerIdx=ownerIdx;shared.team=seatTeam;shared.ready=shared.approved=true;room.players.put(token(),shared);
                 break;
             case "bot":
                 require(index==0 && !room.started,"المضيف يضيف الكمبيوتر قبل المعركة");
@@ -173,7 +182,7 @@ final class RoomEngine {
                 room.turn = room.sequence = 0;room.revision=0;room.world=null;room.terrain=null;room.events.clear();room.eventBytes=0;
                 room.match = token();
                 room.start=Json.object("type", "START", "seed", random.nextInt(1_000_000_000),
-                        "durationMs",room.durationMs,"wind", 0, "theme", theme, "matchId", room.match,"format",room.format,"seriesLength",room.seriesLength,"seriesRound",room.seriesRound,"trajectory",room.trajectory,"players",room.players.values().stream().map(p->Json.object("idx",p.index,"team",p.team,"name",p.name,"bot",p.bot,"aiLevel",p.aiLevel)).collect(java.util.stream.Collectors.toList()));
+                        "durationMs",room.durationMs,"wind", 0, "theme", theme, "matchId", room.match,"format",room.format,"seriesLength",room.seriesLength,"seriesRound",room.seriesRound,"trajectory",room.trajectory,"players",room.players.values().stream().map(p->Json.object("idx",p.index,"team",p.team,"name",p.name,"bot",p.bot,"ownerIdx",p.ownerIdx,"aiLevel",p.aiLevel)).collect(java.util.stream.Collectors.toList()));
                 emit(index,room.start);
                 break;
             case "packet":
@@ -181,7 +190,7 @@ final class RoomEngine {
                 return Json.object("cutCount",room.terrain==null?0:room.terrain.cuts,"rectCount",room.terrain==null?0:room.terrain.rects);
             case "leave":
                 if (index == 0 || room.started) clear();
-                else room.players.remove(Json.text(data, "token"));
+                else {room.players.remove(Json.text(data, "token"));room.players.entrySet().removeIf(e->e.getValue().ownerIdx==index);}
                 break;
             default: throw new IllegalArgumentException("طلب غير صالح");
         }
@@ -223,7 +232,7 @@ final class RoomEngine {
         } else if (type.equals("HOST_STATE")) {
             require(index == 0 && msg.get("tanks") instanceof List && ((List<?>) msg.get("tanks")).size() == room.count, "المضيف يزامن الحالة");
         } else if (type.equals("CONTROL") || type.equals("FIRE_REQUEST")) {
-            require(index == room.turn && index == Json.number(msg,"idx") && !room.fired, "انتظر دورك");
+            require(room.turn == Json.number(msg,"idx") && room.players.values().stream().anyMatch(p->p.index==room.turn && p.ownerIdx==index) && !room.fired, "انتظر دورك");
             require(msg.get("aimAngle") instanceof Number && Double.isFinite(((Number)msg.get("aimAngle")).doubleValue()), "زاوية غير صالحة");
             if(type.equals("CONTROL")) require(msg.get("keys") instanceof Map, "تحكم غير صالح");
             else {

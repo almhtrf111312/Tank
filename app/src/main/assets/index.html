@@ -1088,13 +1088,13 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       async function checkpointHost(s){if(session!==s||!state.running)return;const reply=await api('checkpoint',{...s.auth,matchId:net.lastMatchId,revision:s.revision||0,terrainRle:encodeTerrain(),cutCount:terrainHistory.length,rectCount:terrainRects.length,world:worldState(true)},{attempts:2,timeout:8000});s.ackCuts=reply.cutCount;s.ackRects=reply.rectCount;}
       function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players,durationMs:msg.durationMs??600000});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
       function remoteDeath(tank){state.particles.push({type:'shockwave',x:tank.x,y:tank.y,r:6,maxR:65,life:28,maxLife:28,color:tank.color});for(let i=0;i<14;i++)state.particles.push({type:i%2?'smoke':'spark',x:tank.x,y:tank.y-5,vx:(Math.random()-.5)*5,vy:-Math.random()*4,r:5,life:30,maxLife:30,color:tank.color});sfx.playExplosion(.8);}
-      function updateSpectator(){net.spectating=net.role==='guest'&&state.tanks[net.localTankIdx]?.hp<=0;updateNetBadge();}
+      function updateSpectator(){net.spectating=net.role==='guest'&&state.tanks.filter(t=>(t.ownerIdx??t.idx)===net.localTankIdx).every(t=>t.hp<=0);updateNetBadge();}
       function applyWorld(msg,final=false,full=false){
         if(!full&&(msg.turnSeq<state.turnSeq||(msg.revision??Infinity)<(state.lastRevision||0)))return;
         if(Number.isFinite(msg.revision))state.lastRevision=msg.revision;
         const oldPhase=state.phase;state.turnSeq=msg.turnSeq;state.activeIdx=msg.activeIdx;state.wind=msg.wind;state.round=msg.round;state.phase=msg.phase;state.turnFired=msg.phase==='firing'||msg.phase==='settle';state.awaitingShot=false;
         msg.tanks.forEach((pose,i)=>{const tank=state.tanks[i];if(!tank)return;const wasAlive=tank.hp>0;const {x,y,ammo,...rest}=pose;
-          if(!full&&!final&&i===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
+          if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
         for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
@@ -1155,7 +1155,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         sendNet({type:'LAN_RESULT',turnSeq:sequence,nextIdx,done,winnerIdx:done?(winner?.idx??-1):undefined,wind:state.wind,round:state.round,...terrainDelta(),mines:state.mines,tournament,tanks:state.tanks.map(t=>tankPose(t))});lanCuts=[];
       }
       function syncLanTank(tank){if(net.role!=='guest'||!session)return;const key=JSON.stringify([tank.aimAngle,tank.selectedWeapon,tank.targetIdx,state.keys]),pressed=Object.values(state.keys).some(Boolean);if(key===session.lastControlKey&&!pressed)return;if(sendNet({type:'CONTROL',idx:tank.idx,turnSeq:state.turnSeq,aimAngle:tank.aimAngle,weaponId:tank.selectedWeapon,targetIdx:tank.targetIdx??-1,keys:{...state.keys}}))session.lastControlKey=key;}
-      function isLocalTurn(){const t=state.tanks[state.activeIdx];if(!t||t.isAI||t.hp<=0)return false;if(config.mode==='p2p')return net.connected&&!state.awaitingShot&&state.activeIdx===net.localTankIdx;return true;}
+      function isLocalTurn(){const t=state.tanks[state.activeIdx];if(!t||t.isAI||t.hp<=0)return false;if(config.mode==='p2p')return net.connected&&!state.awaitingShot&&(t.ownerIdx??t.idx)===net.localTankIdx;return true;}
       function publishHostState(){const s=session;if(!s||net.role!=='host'||!state.running||state.gameOver||!s.checkpointReady)return;const now=performance.now();if(now-lastHostState<100)return;const world=worldState(false),key=JSON.stringify(world)+':'+terrainHistory.length+':'+terrainRects.length;if(key===lastWorldKey&&now-lastHostState<600)return;if(sendNet({type:'HOST_STATE',...world,...terrainDelta()})){lastHostState=now;lastWorldKey=key;}}
       function guestVisualStep(){
         if(state.flashAlpha>0)state.flashAlpha=Math.max(0,state.flashAlpha-.04);if(state.shakeTime>0)state.shakeTime--;
@@ -1417,7 +1417,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           const position=config.format==='teams'?order.indexOf(idx):idx;
           const x = spawnSlots[idx];
           return {idx,name:(network?config.players?.find(p=>p.idx===idx)?.name:null)||(idx===0?el('savedPlayerName').value.trim():'')||'الدبابة '+label,color,glow,dark,x,y:findSurfaceY(x)-14,vx:0,vy:0,slope:0,
-            team,hp,maxHp:hp,healthLabel:health,aimAngle:x<WORLD_W/2?-.65:-Math.PI+.65,fuel:100,shield:0,
+            team,ownerIdx:members?.find(p=>p.idx===idx)?.ownerIdx??idx,hp,maxHp:hp,healthLabel:health,aimAngle:x<WORLD_W/2?-.65:-Math.PI+.65,fuel:100,shield:0,
             recoil:0,wheelPhase:0,hurtTimer:0,isAI:(config.mode==='pvai'&&idx!==0)||(network&&net.role==='host'&&!!members?.find(p=>p.idx===idx)?.bot),aiLevel:members?.find(p=>p.idx===idx)?.aiLevel||config.aiLevel,ammo:makeAmmo(),selectedWeapon:'shell'};
         });
 
@@ -1491,7 +1491,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           if(winner&&!recorded)state.tanks.filter(t=>t.team===winner.team).forEach(t=>tournament.scores[t.idx]++);
           tournament.complete=tournament.round>=config.seriesLength;
           const ranking=state.tanks.slice().sort((a,b)=>tournament.scores[b.idx]-tournament.scores[a.idx]||b.hp-a.hp);
-          stats.textContent+=' • '+(config.format==='teams'?'الفريق الأول ضد الفريق الثاني • ':'')+'الجولة '+tournament.round+'/'+config.seriesLength+' — '+ranking.map(t=>t.name+': '+tournament.scores[t.idx]).join(' | ');
+          stats.textContent+=' • '+(config.format==='teams'?'الفرق المشاركة • ':'')+'الجولة '+tournament.round+'/'+config.seriesLength+' — '+ranking.map(t=>t.name+': '+tournament.scores[t.idx]).join(' | ');
           el('btnPlayAgain').textContent=tournament.complete?'إعادة المباراة':'الجولة التالية';
         }
         document.getElementById('btnResume').hidden = true;
@@ -1874,8 +1874,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         return {x, y, hit:false};
       }
 
-      function chooseComputerShot(tank, target, hard) {
-        const weapon = getWeapon('shell');
+      function chooseComputerShot(tank, target, hard, weapon = getWeapon('shell')) {
         const side = Math.sign(target.x - tank.x) || 1;
         let best = {score:-Infinity, angle:-0.6, power:0.8};
         function evaluate(angle, power) {
@@ -1924,6 +1923,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           }
         }
         if(ai.ammo.teleport>0&&ai.hp<ai.maxHp*.35&&!(ai.ammo.shield>0)){const tx=Math.max(70,Math.min(WORLD_W-70,ai.x+(ai.x<target.x?-220:220)));ai.teleportX=tx;ai.teleportY=Math.max(45,findSurfaceY(tx)-180);weapon='teleport';}
+        if(weapon==='kame')plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);else if(!['shield','teleport','meteor','itano'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,hard,getWeapon(weapon)));if(level==='normal'){plan.targetAngle+=(Math.random()-.5)*.13;plan.power=Math.max(.18,Math.min(1,plan.power+(Math.random()-.5)*.12));}}
         ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?48:65};updateWeaponHUD();
       }
 
@@ -2004,7 +2004,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         // Human Input
         const activeTank = state.tanks[state.activeIdx];
         if (state.phase === 'aim' && !state.turnFired && activeTank && activeTank.hp > 0 && (isLocalTurn() || (config.mode==='p2p' && net.role==='host' && state.activeIdx!==0)) && !document.querySelector('.modal-backdrop:not(.hidden)')) {
-          const driveKeys=config.mode==='p2p' && net.role==='host' && state.activeIdx!==0 ? (remoteControl && performance.now()-remoteControl.seen<900?remoteControl.keys:{}) : state.keys;
+          const driveKeys=config.mode==='p2p' && net.role==='host' && !isLocalTurn() ? (remoteControl && performance.now()-remoteControl.seen<900?remoteControl.keys:{}) : state.keys;
           const canDrive=config.mode!=='p2p'||net.role==='host';
           let changed = false;
           if (driveKeys.left && canDrive && activeTank.fuel > 0) { moveTank(activeTank, -1.7); changed = true; }
@@ -2622,7 +2622,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           }
           ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
         }
-        if(active){ctx.save();ctx.shadowColor=t.color;ctx.shadowBlur=24;ctx.strokeStyle=t.glow;ctx.lineWidth=3;ctx.globalAlpha=.7+.2*Math.sin(state.time*.08);ctx.beginPath();ctx.ellipse(t.x,t.y,37,28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}paintedTank(ctx,t,state.time);
+        if(active){ctx.save();ctx.shadowColor=t.color;ctx.shadowBlur=economicQuality()?8:24;ctx.strokeStyle=t.glow;ctx.lineWidth=3;ctx.globalAlpha=.7+.2*Math.sin(state.time*.08);ctx.beginPath();ctx.ellipse(t.x,t.y,37,28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}paintedTank(ctx,t,state.time);
         if(config.format==='teams'){
           ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.team===0?'#ffd29a':'#99eee3';ctx.strokeStyle='#09151c';ctx.lineWidth=3;
           const label='ف'+(t.team+1);ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
@@ -3104,7 +3104,9 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             team.value=String(i%2);team.hidden=!teams;
             for(const [value,label] of [['normal','عادي'],['medium','متوسط'],['hard','صعب']]){const o=document.createElement('option');o.value=value;o.textContent=label;level.appendChild(o);}
             level.value='medium';add.textContent='إضافة كمبيوتر';add.className='secondary-btn';add.onclick=()=>roomCommand('bot',{target:i,team:+team.value,aiLevel:level.value});
-            row.appendChild(team);row.appendChild(level);row.appendChild(add);
+            row.appendChild(team);row.appendChild(level);row.appendChild(add);const device=document.createElement('select'),human=document.createElement('button'),name=document.createElement('input');name.placeholder='اسم اللاعب على الجهاز';name.maxLength=32;
+            for(const owner of data.players.filter(p=>p.approved&&!p.bot&&(p.ownerIdx??p.idx)===p.idx)){const o=document.createElement('option');o.value=owner.idx;o.textContent='جهاز '+owner.name;device.appendChild(o);}
+            human.className='secondary-btn';human.textContent='إضافة لاعب على هذا الجهاز';human.onclick=()=>roomCommand('seat',{target:i,ownerIdx:+device.value,team:+team.value,playerName:name.value});row.appendChild(device);row.appendChild(name);row.appendChild(human);const assignment=document.createElement('details'),summary=document.createElement('summary');summary.textContent='إضافة كمبيوتر أو لاعب على جهاز';assignment.appendChild(summary);for(const child of Array.from(row.children))assignment.appendChild(child);row.appendChild(assignment);
           }
           if(s.idx===0 && player && i!==0 && !data.started){
             const actions=document.createElement('div');
