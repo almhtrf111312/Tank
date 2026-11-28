@@ -994,6 +994,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             s.start(t);
           }
         }
+        playTurnCue(){if(this.muted)return;this.init();if(!this.ctx)return;const now=this.ctx.currentTime;for(let i=0;i<2;i++){const osc=this.ctx.createOscillator(),gain=this.ctx.createGain(),at=now+i*.16;osc.type='sine';osc.frequency.setValueAtTime(880,at);gain.gain.setValueAtTime(.001,at);gain.gain.exponentialRampToValueAtTime(.09,at+.015);gain.gain.exponentialRampToValueAtTime(.001,at+.1);osc.connect(gain);gain.connect(this.ctx.destination);osc.start(at);osc.stop(at+.12);}}
         playVictory() {
           if (this.muted) return; this.init(); if (!this.ctx) return;
           const now = this.ctx.currentTime;
@@ -1377,7 +1378,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           document.getElementById('p2pModal').classList.remove('hidden');
           return;
         }
-        if (config.mode !== 'p2p') closeP2PConnection();
+        if (config.mode !== 'p2p'){closeP2PConnection();state.localMatchSerial=(state.localMatchSerial||0)+1;}
 
         matchSeed=customSeed !== null ? customSeed : Math.floor(Math.random() * 1e9);setSeed(matchSeed);
         document.getElementById('btnResume').hidden = false;
@@ -2082,13 +2083,14 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
           const grounded = t.vy >= 0 && isSolid(t.x, t.y + 12);
           const crumbling = grounded && crumbleTankSupport(t);
-          const rollImpact=t.wasGrounded===false&&Math.cos(t.slope)<-.3&&impactVy>7.8&&(t.airFrames||0)>=10&&(t.airDrop||0)>=50;
+          const realFall=t.wasGrounded===false&&impactVy>=9&&(t.airFrames||0)>=12&&(t.airDrop||0)>=80;
+          const rollImpact=realFall&&Math.cos(t.slope)<-.3;
           if (crumbling) anyMoving=true;
           if (grounded && !crumbling) {
             let lift = 0;
             while (isSolid(t.x, t.y + 11) && lift < 24) { t.y -= 1; lift++; }
-            if (impactVy > 7.8 && !t.teleportSafe && !rollImpact) {
-              const fallDmg = Math.min(28, Math.round((impactVy - 7.2) * 3.2));
+            if (realFall && !t.teleportSafe && !rollImpact) {
+              const fallDmg = Math.max(2,Math.min(12,Math.round((impactVy-8)*.9)));
               if (t.hp > 0) {
                 applyTankDamage(t, fallDmg, '💥 سقوط!');
               }
@@ -2098,13 +2100,13 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
                 state.particles.push({ type: 'smoke', x: t.x + (Math.random() - 0.5) * 26, y: t.y + 8, vx: (Math.random() - 0.5) * 3, vy: -0.6 - Math.random(), r: 6 + Math.random() * 5, life: 22, maxLife: 22, color: 'rgba(148,163,184,0.55)' });
               }
             }
-            t.vy = impactVy > 4.2 ? -impactVy * 0.18 : 0;
+            t.vy = realFall&&impactVy>12 ? -impactVy*.08 : 0;
             t.vx *= 0.74;
             if (Math.abs(t.vx) < 0.12) t.vx = 0;
             // Smooth slope angle
             const leftY = findLocalY(t.x - 12, t.y), rightY = findLocalY(t.x + 12, t.y);
             const normal=getSurfaceNormal(t.x,t.y+12,10);const targetSlope=Math.atan2(normal.x,-normal.y);
-            if(rollImpact && !t.teleportSafe && !t.friendlyFallSafe){applyTankDamage(t,Math.min(28,Math.round((impactVy-6)*2.5)),'💥 انقلاب مع سقوط');t.toppledFrames=50;state.particles.push({type:'shockwave',x:t.x,y:t.y,r:5,maxR:48,life:24,maxLife:24,color:t.color});}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
+            if(rollImpact && !t.teleportSafe && !t.friendlyFallSafe){applyTankDamage(t,Math.max(3,Math.min(14,Math.round((impactVy-8)*1.1))),'💥 انقلاب مع سقوط');t.toppledFrames=50;state.particles.push({type:'shockwave',x:t.x,y:t.y,r:5,maxR:48,life:24,maxLife:24,color:t.color});}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
           }
           if(!grounded){if(t.wasGrounded||!Number.isFinite(t.airStartY)){t.airStartY=t.y;t.airFrames=0;}t.airFrames=(t.airFrames||0)+1;t.airDrop=Math.max(t.airDrop||0,t.y-t.airStartY);if(!t.angularV&&t.airFrames>=6&&Math.abs(t.slope)>1.3&&Math.abs(t.vx)>.7)t.angularV=Math.sign(t.slope)*.06;t.slope+=(t.angularV||0);}else{t.angularV=0;t.airFrames=t.airDrop=0;t.airStartY=NaN;}t.wasGrounded=grounded;if(grounded)t.teleportSafe=false;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
 
@@ -2883,6 +2885,8 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
         document.getElementById('btnFire').disabled = !isLocalTurn() || state.phase !== 'aim' || state.turnFired;
       }
 
+      let alertedTurnKey='';
+      function notifyLocalTurn(){if(!state.running||state.gameOver||state.phase!=='aim'||state.turnFired||!isLocalTurn())return;const match=config.mode==='p2p'?net.lastMatchId:matchSeed+':'+state.localMatchSerial;const key=match+':'+state.turnSeq+':'+state.activeIdx;if(key===alertedTurnKey)return;alertedTurnKey=key;haptic([45,70,45]);sfx.playTurnCue();}
       function updateHUD() {
         updateTurnStatus();
         const t1 = state.tanks[0], t2 = state.tanks[1];
@@ -2913,7 +2917,7 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
         if (state.wind >= 0) { fill.style.left = '50%'; fill.style.width = `${pct}%`; fill.style.background = '#38bdf8'; val.textContent = `→${Math.round(state.wind * 100)}`; }
         else { fill.style.left = `${50 - pct}%`; fill.style.width = `${pct}%`; fill.style.background = '#818cf8'; val.textContent = `${Math.round(Math.abs(state.wind) * 100)}←`; }
 
-        updateWeaponHUD();
+        updateWeaponHUD();notifyLocalTurn();
       }
 
       function updatePowerHUD() {
