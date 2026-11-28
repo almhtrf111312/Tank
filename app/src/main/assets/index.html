@@ -2632,7 +2632,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
 const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}ctx.save();if(active){ctx.globalAlpha=reducedMotion.matches?1:.9+.1*Math.sin(state.time*.08);ctx.shadowColor=t.color;ctx.shadowBlur=economicQuality()?4:9;}paintedTank(ctx,t,state.time);ctx.restore();
         if(t.name){
-          ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.team===0?'#ffd29a':'#99eee3';ctx.strokeStyle='#09151c';ctx.lineWidth=3;
+          ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.glow;ctx.strokeStyle='#09151c';ctx.lineWidth=3;
           const label=t.name+(config.format==='teams'?' · ف'+(t.team+1):'');ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
         }
         if (!active) return;
