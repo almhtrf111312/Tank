@@ -35,6 +35,7 @@ jobs:
           npm ci --prefix tests --ignore-scripts
           python3 tests/run-game.py
           TANK_GAME_TEST=utility-settings.cjs python3 tests/run-game.py
+          TANK_GAME_TEST=utility-network.cjs python3 tests/run-game.py
           TANK_GAME_TEST=team-protection.cjs python3 tests/run-game.py
           TANK_GAME_TEST=fall-turn-cue.cjs python3 tests/run-game.py
           TANK_GAME_TEST=bot-smoke.cjs python3 tests/run-game.py
