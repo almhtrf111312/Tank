@@ -82,7 +82,7 @@ public final class MainActivity extends Activity {
                                             byte[] body, boolean local) throws Exception {
         if (method.equals("GET") && path.equals("/") && local)
             return new LocalHttpServer.Response(200, "text/html; charset=utf-8", page);
-        if (!method.equals("POST") || !path.matches("/room/(create|join|poll|ready|start|packet|leave|discover|team|decision|bot|seat|heartbeat|snapshot|checkpoint|info|local|diagnostics)"))
+        if (!method.equals("POST") || !path.matches("/room/(create|join|poll|ready|start|packet|leave|discover|team|decision|bot|seat|configure|heartbeat|snapshot|checkpoint|info|local|diagnostics)"))
             return LocalHttpServer.Response.json(404, Json.object("error", "طلب غير موجود"));
         String origin = headers.get("origin");
         if (origin != null && !origin.equals("http://127.0.0.1:" + server.port()))
@@ -126,7 +126,7 @@ public final class MainActivity extends Activity {
                 host=new Discovery.Endpoint(endpoint.address,endpoint.port);host.protocol=Protocol.VERSION;
                 LocalHttpServer.Response info=forward(host,"/room/info",Json.stringify(Json.object("protocol",Protocol.VERSION)).getBytes(StandardCharsets.UTF_8));
                 Map<String,Object> metadata=Json.map(Json.parse(new String(info.body,StandardCharsets.UTF_8)));
-                if(info.status!=200)throw new IllegalArgumentException("إصدار اللعبة غير متوافق أو العنوان لا يشغّل غرفة بروتوكول 3");Protocol.requireVersion(metadata);if(Json.text(metadata,"code").isEmpty())throw new IllegalArgumentException("لا توجد غرفة على هذا العنوان");data.put("code",Json.text(metadata,"code"));body=Json.stringify(data).getBytes(StandardCharsets.UTF_8);
+                if(info.status!=200)throw new IllegalArgumentException("إصدار اللعبة غير متوافق أو العنوان لا يشغّل غرفة بروتوكول 4");Protocol.requireVersion(metadata);if(Json.text(metadata,"code").isEmpty())throw new IllegalArgumentException("لا توجد غرفة على هذا العنوان");data.put("code",Json.text(metadata,"code"));body=Json.stringify(data).getBytes(StandardCharsets.UTF_8);
             }else if(!engine.code().equals(Json.text(data,"code"))){host=discovery.find(Json.text(data,"code"));}
         }
         Discovery.Endpoint target = host;

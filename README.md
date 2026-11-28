@@ -103,3 +103,6 @@ All LAN devices must run protocol 3. Rooms support 2–6 seats, up to three team
 Safe teleport has three uses per tank and ignores fall/roll damage until the first landing. Tap an empty destination. Missile targets can be selected by tapping an enemy; target markers are shared with peers. Weapon inventory UI is hidden outside the local turn, without hiding the fired weapon. New seeded sky-obstacle and cave maps use the same collision geometry on every peer.
 
 Automated feature checks: `TANK_GAME_TEST=six-features.cjs python3 tests/run-game.py` and `TANK_GAME_TEST=shared-seats.cjs python3 tests/run-game.py`. Real-phone performance and terrain corner cases still require device testing.
+
+## Version 1.4 — compact lobby and defensive tools
+Protocol 4 requires updating every LAN device. Options now contain Sound, Controls and Performance only. Empty seats default to Medium Computer with inline team/difficulty controls; the host can also edit an approved seat after adding it. Camera zoom-out and panning allow intentional space beyond world edges. Shield and Repair each have one use: Shield reduces damage without healing, expires at the start of the second owner turn after casting; Repair adds up to 35 HP without granting or refreshing Shield.
