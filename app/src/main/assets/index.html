@@ -591,7 +591,8 @@
 @media(orientation:landscape) and (max-height:520px){#setupModal .modal-card{width:min(980px,98vw);grid-template-columns: .65fr 1.7fr;max-height:96dvh}.setup-content{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px}.setup-content .setup-section{margin:0}.controls-hint{display:none}.setup-content .primary-cta{grid-column:1;grid-row:1}.setup-content .opt-btn{padding:6px;font-size:11px}.setup-content .opt-emoji{display:none}#p2pModal .modal-card{max-width:900px!important;width:96vw;padding:12px}#roomEntry{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#roomEntry[hidden]{display:none}#roomEntry>button{margin:0;padding:9px}#availableRooms{grid-column:1;grid-row:3/8;max-height:40vh;overflow:auto}#roomEntry>label,#roomEntry>details{grid-column:2}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:1;grid-row:2}.lan-label{margin:0!important}#multiHealth{font-size:11px}}
 #homeRooms{position:relative;z-index:2;width:100%;padding:8px;background:#101b2188;border-radius:10px}#homeRoomList{max-height:23vh;overflow:auto;font-size:12px}#homeRoomList button{display:block;width:100%;margin-top:5px}#setupModal .game-logo{flex-wrap:wrap}#homeRooms strong{font-size:13px}.exit-card{text-align:center;max-width:420px!important;border:1px solid #75b9c566;background:linear-gradient(145deg,#203843,#101e29);box-shadow:0 20px 80px #0009}.exit-symbol{font-size:40px;color:#7dd3fc}.exit-actions{display:flex;gap:12px;align-items:center}.exit-actions button{flex:1;margin:0;min-height:48px}.exit-card p{color:#bdd1da;line-height:1.7}
 @media(orientation:landscape){#setupModal,#p2pModal{padding:8px}#setupModal>.modal-card,#p2pModal>.modal-card{height:calc(100dvh - 16px);max-height:none;overflow:hidden}#setupModal>.modal-card{width:min(1200px,98vw);display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr)}#setupModal .game-logo{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px}#setupModal .game-logo h1{font-size:18px}#setupModal #heroCanvas{display:none}#setupModal .setup-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:8px;padding:10px;min-width:0}#setupModal .setup-section{margin:0}#setupModal .option-grid{gap:4px}#setupModal .opt-btn{min-height:34px;padding:5px;font-size:11px}#setupModal .opt-emoji,#setupModal .controls-hint{display:none}#setupModal label{font-size:12px;margin:0}#setupModal input,#setupModal select{max-width:100%;min-width:0}#setupModal .compact-options{display:grid;gap:4px;grid-column:2/4}#setupModal .primary-cta{grid-column:1;grid-row:auto;padding:8px;min-height:40px}#p2pModal>.modal-card{width:min(1100px,98vw);max-width:none!important;display:flex;flex-direction:column}#p2pModal #roomEntry{min-height:0;flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px 12px;align-items:center}#p2pModal #roomEntry[hidden]{display:none}#roomEntry>label{grid-column:2}#availableRooms{grid-column:1;grid-row:2/5;max-height:none;height:100%;overflow:auto}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:3;grid-row:1}#roomEntry>details{grid-column:3;max-height:100%;overflow:auto}#roomEntry>details:first-of-type{grid-row:2}#roomEntry>details:last-of-type{grid-row:3/5}#roomEntry button{margin:0;padding:7px;min-height:36px}#roomEntry input{padding:5px}#p2pModal .p2p-status{margin:4px;font-size:12px}#p2pModal .drawer-header{margin:0!important}#p2pModal #lobby{min-height:0;overflow:auto}#homeRoomList{max-height:35vh}}
-#multiHealth{width:calc(100vw - 300px);max-width:1000px;background:transparent;gap:5px}#multiHealth>span{border:1px solid #6d899455;border-radius:999px;padding:5px 9px;background:#10212bd9;min-width:0;transition:box-shadow .2s,border-color .2s}#multiHealth>span.active-player{border-color:var(--neon);box-shadow:0 0 9px var(--neon),inset 0 0 9px color-mix(in srgb,var(--neon) 20%,transparent)}#multiHealth progress{border-radius:99px;height:5px}#btnWeapons[hidden]{display:none!important}@media(max-width:740px){#multiHealth{width:calc(100vw - 210px)}#multiHealth>span{padding:4px;font-size:10px}}</style>
+#multiHealth{width:calc(100vw - 300px);max-width:1000px;background:transparent;gap:5px}#multiHealth>span{border:1px solid #6d899455;border-radius:999px;padding:5px 9px;background:#10212bd9;min-width:0;transition:box-shadow .2s,border-color .2s}#multiHealth>span.active-player{border-color:var(--neon);box-shadow:0 0 9px var(--neon),inset 0 0 9px color-mix(in srgb,var(--neon) 20%,transparent)}#multiHealth progress{border-radius:99px;height:5px}#btnWeapons[hidden]{display:none!important}@media(max-width:740px){#multiHealth{width:calc(100vw - 210px)}#multiHealth>span{padding:4px;font-size:10px}}#multiHealth{display:flex;direction:rtl;gap:clamp(14px,3vw,42px);align-items:stretch;padding:9px 4px 3px;background:transparent}#multiHealth .health-team{position:relative;display:flex;flex:1;min-width:0;gap:5px;direction:rtl}#multiHealth .health-team:before{content:attr(data-team);position:absolute;top:-11px;right:8px;font-size:9px;color:#dce8eea0}#multiHealth .health-chip{display:grid;flex:1;min-width:0;grid-template-columns:minmax(0,1fr) auto;gap:3px 5px;align-content:center;border:1px solid #8ca4b64d;border-radius:18px;padding:5px 7px;background:#0c1a2459;font-size:clamp(10px,.9vw,14px)}#multiHealth .health-chip b{color:inherit;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.12}#multiHealth .health-chip.active-player{border-color:var(--neon);box-shadow:0 0 8px var(--neon),inset 0 0 6px #ffffff18}#multiHealth .health-meter{grid-column:1/-1;height:5px;background:#dbeafe22;border-radius:99px;overflow:hidden}#multiHealth .health-meter>div{height:100%;border-radius:99px}#weaponDrawer{width:min(450px,calc(100vw - 24px))!important;right:max(8px,env(safe-area-inset-right));left:auto;top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));max-height:none!important;overflow:hidden!important;box-sizing:border-box}#weaponDrawer.open{display:flex;flex-direction:column}#weaponDrawer .drawer-header{flex:0 0 auto;position:sticky;top:0;z-index:2;background:#14202ff2;margin:0;padding:4px 0 8px}#weaponDrawer .weapon-grid{min-height:0;flex:1;overflow:auto;max-height:none!important}#weaponDrawer .drawer-title{min-width:0;flex:1;white-space:normal}#btnCloseDrawer{min-width:44px;min-height:44px;flex-shrink:0}
+</style>
 <style>
 .compact-options{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.compact-options label,#controlSettings label{display:block;font-size:13px;margin:9px 0;color:#d6e9ed}select{background:#172c34;color:white;border:1px solid #567780;border-radius:7px;padding:6px}
 .hud-bottom .corner-cluster{opacity:var(--control-opacity,.72);transform:scale(var(--control-scale,1));transform-origin:bottom center;position:relative}
@@ -993,6 +994,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             s.start(t);
           }
         }
+        playTurnCue(){if(this.muted)return;this.init();if(!this.ctx)return;const now=this.ctx.currentTime;for(let i=0;i<2;i++){const osc=this.ctx.createOscillator(),gain=this.ctx.createGain(),at=now+i*.16;osc.type='sine';osc.frequency.setValueAtTime(880,at);gain.gain.setValueAtTime(.001,at);gain.gain.exponentialRampToValueAtTime(.09,at+.015);gain.gain.exponentialRampToValueAtTime(.001,at+.1);osc.connect(gain);gain.connect(this.ctx.destination);osc.start(at);osc.stop(at+.12);}}
         playVictory() {
           if (this.muted) return; this.init(); if (!this.ctx) return;
           const now = this.ctx.currentTime;
@@ -1079,7 +1081,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       }
       function encodeTerrain(){let bit=0,count=0;const runs=[];for(const pixel of solidMask){if(pixel!==bit){runs.push(count);count=0;bit=pixel;}count++;}runs.push(count);return runs;}
       function loadTerrain(runs){let offset=0,bit=0;for(const n of runs){if(!Number.isInteger(n)||n<0||offset+n>solidMask.length)throw Error('لقطة أرض غير صالحة');solidMask.fill(bit,offset,offset+n);offset+=n;bit^=1;}if(offset!==solidMask.length)throw Error('لقطة أرض غير مكتملة');const pixels=tCtx.getImageData(0,0,WORLD_W,WORLD_H);for(let i=0;i<solidMask.length;i++)if(!solidMask[i])pixels.data[i*4+3]=0;tCtx.putImageData(pixels,0,0);}
-      function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon,targetIdx:t.targetIdx??-1,teleportSafe:!!t.teleportSafe};if(ammo)pose.ammo={...t.ammo};return pose;}
+      function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon,targetIdx:t.targetIdx??-1,teleportSafe:!!t.teleportSafe,friendlyFallSafe:!!t.friendlyFallSafe};if(ammo)pose.ammo={...t.ammo};return pose;}
       function decodeAmmo(ammo){return Object.fromEntries(Object.entries(ammo||{}).map(([k,v])=>[k,v===null?Infinity:v]));}
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
       let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
@@ -1376,7 +1378,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           document.getElementById('p2pModal').classList.remove('hidden');
           return;
         }
-        if (config.mode !== 'p2p') closeP2PConnection();
+        if (config.mode !== 'p2p'){closeP2PConnection();state.localMatchSerial=(state.localMatchSerial||0)+1;}
 
         matchSeed=customSeed !== null ? customSeed : Math.floor(Math.random() * 1e9);setSeed(matchSeed);
         document.getElementById('btnResume').hidden = false;
@@ -1444,7 +1446,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
       function beginTurn(idx, forcedWind = null, fromInitOrNet = false, reconciled = false) {
         if (battleFinished()) { endGame(survivors()[0]); return; }
         if (idx <= state.activeIdx && !fromInitOrNet) state.round++;
-        state.activeIdx = idx;remoteControl=null;
+        state.activeIdx = idx;remoteControl=null;state.tanks.forEach(t=>t.friendlyFallSafe=false);
 
         const tank = state.tanks[state.activeIdx];
         if (!reconciled) {
@@ -1538,7 +1540,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
         if(w.type==='teleport'){const tx=Math.max(30,Math.min(WORLD_W-30,tank.teleportX??targetX??state.pointer.worldX)),ty=Math.max(30,Math.min(WORLD_H-40,tank.teleportY??state.pointer.worldY));if([[0,0],[-18,-10],[18,-10],[-18,10],[18,10]].some(([x,y])=>isSolid(tx+x,ty+y))){state.awaitingShot=false;if(fromNet){state.turnFired=true;finishShootingPhase(30);}showToast('اختر مكاناً فارغاً للانتقال');return;}tank.x=tx;tank.y=ty;tank.vx=tank.vy=0;tank.teleportSafe=true;tank.teleportX=tank.teleportY=undefined;tank.ammo.teleport--;state.turnFired=true;state.phase='settle';state.settleTimer=80;state.settleDeadline=state.time+240;return;}
         if (config.mode === 'p2p') checkpointLanShot();
-        state.turnFired = true;state.shotDamage={};haptic(12);
+        state.turnFired = true;state.shotDamage={};state.tanks.forEach(t=>t.friendlyFallSafe=!!friendlyTo(t,tank.idx));haptic(12);
         if (isFinite(tank.ammo[w.id])) tank.ammo[w.id]--;
         state.charging = false; state.chargePower = 0;
         updatePowerHUD(); updateWeaponHUD(); updateTurnStatus();
@@ -1643,7 +1645,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         let firstHit = null;
         let nearest = Infinity;
         for (const target of survivors()) {
-          if (target === tank) continue;
+          if (target === tank || friendlyTo(target,tank.idx)) continue;
           const x = target.x - path.x, y = target.y - 6 - path.y;
           const along = x * path.dx + y * path.dy;
           const across = Math.abs(x * path.dy - y * path.dx);
@@ -1714,7 +1716,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
       }
 
-      function explode(cx, cy, radius, maxDmg, color = '#f97316', isMega = false, withCracklers = false, directTarget = null, directBonus = 1) {
+      function explode(cx, cy, radius, maxDmg, color = '#f97316', isMega = false, withCracklers = false, directTarget = null, directBonus = 1, sourceIdx=state.activeIdx) {
         carveTerrain(cx, cy, radius, color);
         sfx.playExplosion(isMega ? 1.65 : radius / 52);
         state.hitStop = isMega ? 4 : (radius >= 48 ? 2 : 0);
@@ -1794,10 +1796,11 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         state.tanks.forEach(t => {
           if (t.hp <= 0) return;
           const dx = t.x - cx, dy = (t.y - 8) - cy, dist = Math.hypot(dx, dy);
+          if(friendlyTo(t,sourceIdx)){if(dist<blastRange+40)t.friendlyFallSafe=true;return;}
           if (dist < blastRange) {
             const factor = Math.pow(1 - dist / blastRange, 0.8);
             const dmg = maxDmg>0?Math.max(1, Math.round(maxDmg * (t===directTarget?directBonus:factor))):0;
-            applyTankDamage(t, dmg);
+            applyTankDamage(t, dmg,null,sourceIdx);
             const knock = (isMega ? 11 : 7) * factor;
             const ang = Math.atan2(dy - 14, dx || 0.01);
             t.vx += Math.cos(ang) * knock; t.vy += Math.sin(ang) * knock - 2.4 * factor;
@@ -1805,7 +1808,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         });
       }
 
-      function applyTankDamage(tank, rawDmg, customLabel = null) {
+      function friendlyTo(tank,sourceIdx=state.activeIdx){const source=state.tanks[sourceIdx];return config.format==='teams'&&source&&tank.idx!==source.idx&&tank.team===source.team;}
+      function applyTankDamage(tank, rawDmg, customLabel = null, sourceIdx=state.activeIdx) {
+        if(!customLabel&&friendlyTo(tank,sourceIdx))return;
+        if(customLabel&&tank.friendlyFallSafe&&(/سقوط|انقلاب/.test(customLabel)))return;
         if (tank.hp <= 0 || rawDmg<=0) return;
         let dmg = rawDmg;
         if (tank.shield > 0) dmg = Math.max(2, Math.round(rawDmg * 0.6));
@@ -1826,7 +1832,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           color: tank.shield > 0 ? '#7dd3fc' : '#fb7185', life: 68
         });
         if (tank.hp <= 0) {
-          explode(tank.x, tank.y, 70, 0, tank.color, true);
+          explode(tank.x, tank.y, 70, 0, tank.color, true,false,null,1,sourceIdx);
         }
         updateHUD();
       }
@@ -1984,7 +1990,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           bh.angle += 0.18;
           // Pull tanks & particles inward!
           state.tanks.forEach(t => {
-            if (t.hp <= 0) return;
+            if (t.hp <= 0 || friendlyTo(t,bh.ownerIdx)) return;
             const dx = bh.x - t.x, dy = bh.y - t.y, d = Math.hypot(dx, dy);
             if (d < 260 && d > 12) { t.vx += (dx / d) * 0.55; t.vy += (dy / d) * 0.55 - 0.15; }
           });
@@ -1993,7 +1999,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             state.particles.push({ type: 'spark', x: bh.x + Math.cos(a) * d, y: bh.y + Math.sin(a) * d, vx: -Math.cos(a) * 4.5, vy: -Math.sin(a) * 4.5, r: 3.5, life: 16, maxLife: 16, color: k === 0 ? '#e879f9' : '#8b5cf6' });
           }
           if (bh.life <= 0) {
-            explode(bh.x, bh.y, bh.weapon.radius, bh.weapon.dmg, '#a855f7', true);
+            explode(bh.x, bh.y, bh.weapon.radius, bh.weapon.dmg, '#a855f7', true,false,null,1,bh.ownerIdx);
             state.blackHoles.splice(i, 1);
           }
         }
@@ -2077,12 +2083,14 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
 
           const grounded = t.vy >= 0 && isSolid(t.x, t.y + 12);
           const crumbling = grounded && crumbleTankSupport(t);
+          const realFall=t.wasGrounded===false&&impactVy>=9&&(t.airFrames||0)>=12&&(t.airDrop||0)>=80;
+          const rollImpact=realFall&&Math.cos(t.slope)<-.3;
           if (crumbling) anyMoving=true;
           if (grounded && !crumbling) {
             let lift = 0;
             while (isSolid(t.x, t.y + 11) && lift < 24) { t.y -= 1; lift++; }
-            if (impactVy > 7.8 && !t.teleportSafe) {
-              const fallDmg = Math.min(28, Math.round((impactVy - 7.2) * 3.2));
+            if (realFall && !t.teleportSafe && !rollImpact) {
+              const fallDmg = Math.max(2,Math.min(12,Math.round((impactVy-8)*.9)));
               if (t.hp > 0) {
                 applyTankDamage(t, fallDmg, '💥 سقوط!');
               }
@@ -2092,15 +2100,15 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
                 state.particles.push({ type: 'smoke', x: t.x + (Math.random() - 0.5) * 26, y: t.y + 8, vx: (Math.random() - 0.5) * 3, vy: -0.6 - Math.random(), r: 6 + Math.random() * 5, life: 22, maxLife: 22, color: 'rgba(148,163,184,0.55)' });
               }
             }
-            t.vy = impactVy > 4.2 ? -impactVy * 0.18 : 0;
+            t.vy = realFall&&impactVy>12 ? -impactVy*.08 : 0;
             t.vx *= 0.74;
             if (Math.abs(t.vx) < 0.12) t.vx = 0;
             // Smooth slope angle
             const leftY = findLocalY(t.x - 12, t.y), rightY = findLocalY(t.x + 12, t.y);
             const normal=getSurfaceNormal(t.x,t.y+12,10);const targetSlope=Math.atan2(normal.x,-normal.y);
-            if(t.wasGrounded===false && Math.cos(t.slope)<0 && !t.teleportSafe){applyTankDamage(t,Math.min(24,8+Math.round(impactVy*1.5)),'↻ انقلاب');t.toppledFrames=50;}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
+            if(rollImpact && !t.teleportSafe && !t.friendlyFallSafe){applyTankDamage(t,Math.max(3,Math.min(14,Math.round((impactVy-8)*1.1))),'💥 انقلاب مع سقوط');t.toppledFrames=50;state.particles.push({type:'shockwave',x:t.x,y:t.y,r:5,maxR:48,life:24,maxLife:24,color:t.color});}t.slope += Math.atan2(Math.sin(targetSlope-t.slope),Math.cos(targetSlope-t.slope))*.25;
           }
-          if(!grounded){if(t.wasGrounded && Math.abs(t.slope)>1.05)t.angularV=Math.sign(t.slope)*.09;t.slope+=(t.angularV||0);}else t.angularV=0;t.wasGrounded=grounded;if(grounded)t.teleportSafe=false;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
+          if(!grounded){if(t.wasGrounded||!Number.isFinite(t.airStartY)){t.airStartY=t.y;t.airFrames=0;}t.airFrames=(t.airFrames||0)+1;t.airDrop=Math.max(t.airDrop||0,t.y-t.airStartY);if(!t.angularV&&t.airFrames>=6&&Math.abs(t.slope)>1.3&&Math.abs(t.vx)>.7)t.angularV=Math.sign(t.slope)*.06;t.slope+=(t.angularV||0);}else{t.angularV=0;t.airFrames=t.airDrop=0;t.airStartY=NaN;}t.wasGrounded=grounded;if(grounded)t.teleportSafe=false;if(t.toppledFrames>0)t.toppledFrames--;if (Math.abs(t.vx) > 0.35 || Math.abs(t.vy) > 0.45) anyMoving = true;
 
           // Smoke when heavily damaged (< 40% HP)
           if (t.hp < t.maxHp * 0.4 && state.time % 8 === 0) {
@@ -2182,7 +2190,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
             if (p.age > 5) {
               let directTank = null;
               for (const t of state.tanks) {
-                if (t.hp > 0 && Math.hypot(t.x - nx, (t.y - 6) - ny) < 22) { directTank = t; break; }
+                if (t.hp > 0 && !friendlyTo(t,p.ownerIdx) && Math.hypot(t.x - nx, (t.y - 6) - ny) < 22) { directTank = t; break; }
               }
               if (directTank) {
                 p.x = nx; p.y = ny;
@@ -2308,10 +2316,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           state.particles.push({type:'shockwave', x:p.x, y:p.y, r:6, maxR:w.radius, life:23, maxLife:23, color:w.color});
           for (const tank of state.tanks) {
             const dx = tank.x - p.x, distance = Math.hypot(dx, tank.y - 6 - p.y);
-            if (tank.hp <= 0 || distance >= w.radius) continue;
+            if (tank.hp <= 0 || distance >= w.radius || friendlyTo(tank,p.ownerIdx)) continue;
             const factor = Math.pow(1 - Math.max(0,distance-24) / w.radius,.65);
             const damage = Math.round(w.dmg * factor);
-            if (damage > 0) applyTankDamage(tank, damage);
+            if (damage > 0) applyTankDamage(tank, damage,null,p.ownerIdx);
             tank.vx += (Math.sign(dx) || Math.sign(p.vx)) * factor * 24;
             tank.vy -= factor * 9;
           }
@@ -2319,7 +2327,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         }
         if (w.type === 'blackhole') {
           sfx.playAnimeCharge();
-          state.blackHoles.push({ x: p.x, y: p.y - 12, angle: 0, life: 75, weapon: w });
+          state.blackHoles.push({ x: p.x, y: p.y - 12, angle: 0, life: 75, weapon: w,ownerIdx:p.ownerIdx });
           return;
         }
         if (w.type === 'volcano') {
@@ -2622,10 +2630,10 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           }
           ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
         }
-        if(active){ctx.save();ctx.shadowColor=t.color;ctx.shadowBlur=economicQuality()?8:24;ctx.strokeStyle=t.glow;ctx.lineWidth=3;ctx.globalAlpha=.7+.2*Math.sin(state.time*.08);ctx.beginPath();ctx.ellipse(t.x,t.y,37,28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}paintedTank(ctx,t,state.time);
-        if(config.format==='teams'){
-          ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.team===0?'#ffd29a':'#99eee3';ctx.strokeStyle='#09151c';ctx.lineWidth=3;
-          const label='ف'+(t.team+1);ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
+const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ctx.save();ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y-10,34,0,Math.PI*2);ctx.moveTo(t.x-43,t.y-10);ctx.lineTo(t.x+43,t.y-10);ctx.moveTo(t.x,t.y-52);ctx.lineTo(t.x,t.y+32);ctx.stroke();ctx.restore();}ctx.save();if(active){ctx.globalAlpha=reducedMotion.matches?1:.9+.1*Math.sin(state.time*.08);ctx.shadowColor=t.color;ctx.shadowBlur=economicQuality()?4:9;}paintedTank(ctx,t,state.time);ctx.restore();
+        if(t.name){
+          ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle=t.glow;ctx.strokeStyle='#09151c';ctx.lineWidth=3;
+          const label=t.name+(config.format==='teams'?' · ف'+(t.team+1):'');ctx.strokeText(label,t.x,t.y-47);ctx.fillText(label,t.x,t.y-47);ctx.restore();
         }
         if (!active) return;
         const y = t.y - 36 + (reducedMotion.matches ? 0 : Math.sin(state.time * .09) * 2.5);
@@ -2877,6 +2885,8 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         document.getElementById('btnFire').disabled = !isLocalTurn() || state.phase !== 'aim' || state.turnFired;
       }
 
+      let alertedTurnKey='';
+      function notifyLocalTurn(){if(!state.running||state.gameOver||state.phase!=='aim'||state.turnFired||!isLocalTurn())return;const match=config.mode==='p2p'?net.lastMatchId:matchSeed+':'+state.localMatchSerial;const key=match+':'+state.turnSeq+':'+state.activeIdx;if(key===alertedTurnKey)return;alertedTurnKey=key;haptic([45,70,45]);sfx.playTurnCue();}
       function updateHUD() {
         updateTurnStatus();
         const t1 = state.tanks[0], t2 = state.tanks[1];
@@ -2885,9 +2895,14 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         el('multiHealth').hidden = false;
         el('duelHealth').hidden = true;
         if (true) {
-          const panel=el('multiHealth');panel.style.setProperty('--players',state.tanks.length);
-          if(panel.children.length!==state.tanks.length)panel.replaceChildren(...state.tanks.map(()=>document.createElement('span')));
-          state.tanks.forEach((t,i)=>{const chip=panel.children[i];chip.style.color=t.glow;chip.classList.toggle('active-player',t.idx===state.activeIdx);chip.style.setProperty('--neon',t.color);chip.replaceChildren();const name=document.createElement('b'),bar=document.createElement('progress'),value=document.createElement('span');name.textContent=(t.idx===state.activeIdx?'▸ ':'')+t.name;bar.max=t.maxHp;bar.value=t.hp;bar.style.accentColor=t.color;value.textContent=displayHp(t)+'٪';chip.replaceChildren(name,bar,value);chip.title=t.name;});
+          const panel=el('multiHealth');panel.replaceChildren();
+          const teams=config.format==='teams'?[...new Set(state.tanks.map(t=>t.team))].sort((a,b)=>a-b):[-1];
+          for(const team of teams){const group=document.createElement('section');group.className='health-team';group.dataset.team=team<0?'':'فريق '+(team+1);
+            for(const t of state.tanks.filter(t=>team<0||t.team===team)){const chip=document.createElement('span'),name=document.createElement('b'),meter=document.createElement('div'),fill=document.createElement('div'),value=document.createElement('span');
+              chip.className='health-chip';chip.classList.toggle('active-player',t.idx===state.activeIdx);chip.style.color=t.color;chip.style.setProperty('--neon',t.color);chip.title=t.name;
+              name.textContent=(t.idx===state.activeIdx?'▸ ':'')+t.name;value.textContent=displayHp(t)+'٪';meter.className='health-meter';fill.style.width=Math.max(0,t.hp/t.maxHp*100)+'%';fill.style.background=t.color;meter.appendChild(fill);chip.replaceChildren(name,value,meter);group.appendChild(chip);}
+            panel.appendChild(group);}
+
         }
         document.getElementById('p1HpFill').style.width = `${(t1.hp / t1.maxHp) * 100}%`;
         document.getElementById('p1HpText').textContent = displayHp(t1)+'%';
@@ -2902,7 +2917,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
         if (state.wind >= 0) { fill.style.left = '50%'; fill.style.width = `${pct}%`; fill.style.background = '#38bdf8'; val.textContent = `→${Math.round(state.wind * 100)}`; }
         else { fill.style.left = `${50 - pct}%`; fill.style.width = `${pct}%`; fill.style.background = '#818cf8'; val.textContent = `${Math.round(Math.abs(state.wind) * 100)}←`; }
 
-        updateWeaponHUD();
+        updateWeaponHUD();notifyLocalTurn();
       }
 
       function updatePowerHUD() {
@@ -3288,7 +3303,7 @@ body.swap-controls .hud-bottom{flex-direction:row-reverse}#rotateNotice{display:
           mine.y=Math.min(WORLD_H-8,mine.y+3);if(isSolid(mine.x,mine.y))mine.y-=3;
           const prey=state.tanks.filter(t=>t.hp>0&&t.team!==mine.team).sort((a,b)=>Math.abs(a.x-mine.x)-Math.abs(b.x-mine.x))[0];if(prey){const distance=Math.hypot(prey.x-mine.x,prey.y-mine.y);if(distance<145&&distance>38)prey.vx+=Math.sign(mine.x-prey.x)*.16*(1-distance/145);}
           if(prey&&Math.hypot(prey.x-mine.x,prey.y-mine.y)<38){
-            state.mines.splice(i,1);const w=getWeapon('mine');explode(mine.x,mine.y,w.radius,w.dmg,w.color);finishShootingPhase(45);
+            state.mines.splice(i,1);const w=getWeapon('mine');explode(mine.x,mine.y,w.radius,w.dmg,w.color,false,false,null,1,mine.owner);finishShootingPhase(45);
             break;
 
           }

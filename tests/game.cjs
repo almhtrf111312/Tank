@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const elements = JSON.parse(readFileSync(__dirname+'/dom.json','utf8'));
 let src = readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8').split('<script>')[1].split('</script>')[0];
 src = src.replace('      window.onload = () => {', `      window.testing = {
-  updateHUD,updateWeaponHUD,clampCamera,moveTank,terrain:()=>solidMask, WORLD_W, isSolid, crumbleTankSupport, net, state, config, render, resizeCanvas, enterRoom,roomCommand,pollNow:()=>poll(session),sent:()=>Promise.all([session.out,session.poseOut,session.checkpointReady]),session:()=>session, stepPhysics, fireWeapon,
+  sfx,notifyLocalTurn,explode,friendlyTo,updateHUD,updateWeaponHUD,clampCamera,moveTank,terrain:()=>solidMask, WORLD_W, isSolid, crumbleTankSupport, net, state, config, render, resizeCanvas, enterRoom,roomCommand,pollNow:()=>poll(session),sent:()=>Promise.all([session.out,session.poseOut,session.checkpointReady]),session:()=>session, stepPhysics, fireWeapon,
   selectWeapon, aimAtWorld, toggleOverview, finishLanTurn, applyTankDamage, carveTerrain, startNewGame, getWeapon, shotSpeed, traceBeam, fireBeam, onProjectileImpact, chooseComputerShot, traceShot,
   collapseTerrain,prefs,applyControls,battleFinished,upgradeStep,endGame,survivors,prepareAITurn,refreshRooms,receiveLanAction,sendNet,recoverSession,publishHostState,handleRoomFailure,netMetrics,worldState,encodeTerrain,timeoutWinner,expireMatch,observeFrame,renderScale,economicQuality,effectCount,
   mask: () => {
@@ -93,9 +93,9 @@ async function test(){
  await drain();
  for(const p of pages){assert.equal(p.api.state.tanks.length,4);assert.equal(p.api.config.format,'teams');assert.equal(p.api.config.seriesLength,3);assert.equal(p.api.state.tanks[0].healthLabel,100);assert.equal(p.api.state.tanks[1].team,0);assert.equal(p.api.state.tanks[2].team,1);assert.equal(p.api.state.tanks[1].name,'Guest 1');}
  // Health and floating damage arrive before the turn changes, and are never computed by guests.
- const victim=host.api.state.tanks[1],hpBefore=victim.hp;
+ const victim=host.api.state.tanks[2],hpBefore=victim.hp;
  host.api.applyTankDamage(victim,17);await drain();
- for(const p of pages.slice(1)){assert.equal(p.api.state.tanks[1].hp,hpBefore-17);assert.equal(p.api.state.turnSeq,0);assert.ok(p.api.state.floatingTexts.some(t=>t.text==='-17'));}
+ for(const p of pages.slice(1)){assert.equal(p.api.state.tanks[2].hp,hpBefore-17);assert.equal(p.api.state.turnSeq,0);assert.ok(p.api.state.floatingTexts.some(t=>t.text==='-17'));}
  // Complete host turn, let delayed guests reconcile exactly to host outcome.
  host.api.selectWeapon('shield');host.api.fireWeapon(.5);await drain();frames([host],300);await drain();frames(pages.slice(1),350);await drain();
  for(const p of pages){assert.equal(p.api.state.activeIdx,1);assert.equal(p.api.state.turnSeq,1);}

@@ -1,7 +1,7 @@
 name: LAN recovery debug APK
 on:
   push:
-    branches: ['fix/player-hud-meteors', 'feat/balance-bots-home-rooms', 'feat/six-player-targeting']
+    branches: ['fix/player-hud-meteors', 'feat/balance-bots-home-rooms', 'feat/six-player-targeting', 'fix/team-hud-friendly-fire']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,8 @@ jobs:
           set -euo pipefail
           npm ci --prefix tests --ignore-scripts
           python3 tests/run-game.py | tee game-test-results.txt
+          TANK_GAME_TEST=team-protection.cjs python3 tests/run-game.py
+          TANK_GAME_TEST=fall-turn-cue.cjs python3 tests/run-game.py
           TANK_GAME_TEST=bot-smoke.cjs python3 tests/run-game.py
           TANK_GAME_TEST=six-features.cjs python3 tests/run-game.py
           TANK_GAME_TEST=shared-seats.cjs python3 tests/run-game.py
