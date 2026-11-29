@@ -1,0 +1,31 @@
+name: Setup layout check
+on:
+  push:
+    branches: ['fix/setup-options']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci --prefix tests --ignore-scripts
+      - run: node tests/node_modules/playwright/cli.js install --with-deps chromium
+      - run: TANK_GAME_TEST=visual-layout.cjs python3 tests/run-game.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-layout-preview
+          path: visual-results/*
+          if-no-files-found: warn

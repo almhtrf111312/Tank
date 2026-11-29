@@ -2825,6 +2825,22 @@ body.swap-controls #quickWeaponsBar {
 #aiAlliesWrap { display: flex; flex-direction: column; gap: 4px; }
 #aiAlliesWrap[hidden] { display: none !important; }
 @media(orientation:landscape){ #setupModal .setup-content { grid-template-areas: "mode theme theme" "name count allies" "opponent rules rules" "start start start" !important; } #sameCount { grid-area: count !important; } #aiAlliesWrap { grid-area: allies !important; } #aiOptions { grid-area: opponent !important; } }
+
+/* Keep every expanded match setting in its own visible grid cell. */
+@media (orientation: landscape) {
+  #setupModal .setup-content {
+    grid-template-areas: "mode theme theme" "name count allies" "opponent duration health" "toggle rules rules" "start start start" !important;
+    gap: 4px 8px; padding: 8px; align-content: center;
+  }
+  #setupModal .setup-duration { grid-area: duration; }
+  #setupModal .setup-health { grid-area: health; }
+  #setupModal #btnToggleAdvanced { grid-area: toggle; align-self: center; width: 100%; }
+  #setupModal .compact-options { grid-area: rules; min-width: 0; }
+  #setupModal #btnStartGame { grid-area: start; }
+  #setupModal #btnResume { position: absolute; top: 4px; inset-inline-end: 4px; z-index: 3; }
+  #setupModal .setup-content label { min-width: 0; }
+  #setupModal .setup-content select { margin: 0; }
+}
 </style></head>
 <body>
   <div id="app">
