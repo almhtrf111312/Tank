@@ -27,7 +27,9 @@ function domNode(tag='div',attrs={},text='') {
     tagName:tag.toUpperCase(), id:attrs.id, textContent:text, style:{setProperty(k,v){this[k]=v}}, disabled:attrs.disabled!==undefined,
     hidden:attrs.hidden!==undefined, value:'', dataset:{mode:attrs['data-mode'],theme:attrs['data-theme']},
     classList:new Classes(attrs.class||[]), setAttribute(k,v){this[k]=v}, addEventListener(k,f){listeners[k]=f},
-    children:[],replaceChildren(...items){this.children=items;}, appendChild(item){this.children.push(item);}, setPointerCapture(){}, getBoundingClientRect(){return {left:0,top:0}},
+    children:[],options:[],replaceChildren(...items){this.children=items;}, appendChild(item){this.children.push(item);}, append(...items){this.children.push(...items)},
+    querySelector(selector){const all=this.children.flatMap(function walk(n){return [n,...(n.children||[]).flatMap(walk)]});if(selector.startsWith('.'))return all.find(n=>(n.className||'').split(' ').includes(selector.slice(1)))||null;return null},
+    contains(other){return !!other&&(this===other||this.children.some(child=>child.contains?.(other)))}, setPointerCapture(){}, getBoundingClientRect(){return {left:0,top:0}},
     click(){if(!this.disabled)return listeners.click?.({})},
     dispatch(k,e){return listeners[k]?.(e)}
   });

@@ -85,7 +85,7 @@ final class Discovery implements AutoCloseable {
             }
             Endpoint endpoint = found.get("Worta-" + code);
             if (endpoint == null) throw new IOException("أُغلق البحث عن الغرف");
-            if(endpoint.protocol!=Protocol.VERSION)throw new IOException("إصدار اللعبة غير متوافق؛ حدّث جميع الأجهزة إلى بروتوكول الشبكة 5");
+            if(endpoint.protocol!=Protocol.VERSION)throw new IOException("إصدار اللعبة غير متوافق؛ حدّث جميع الأجهزة إلى بروتوكول الشبكة 6");
             return endpoint;
         }
     }
