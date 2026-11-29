@@ -82,6 +82,11 @@ public final class MainActivity extends Activity {
                                             byte[] body, boolean local) throws Exception {
         if (method.equals("GET") && path.equals("/") && local)
             return new LocalHttpServer.Response(200, "text/html; charset=utf-8", page);
+        if (method.equals("GET") && local && path.matches("/sprites/(red|blue|green|gold|purple|orange|shell|rocket)\\.png")) {
+            try(java.io.InputStream asset=getAssets().open(path.substring(1))) {
+                return new LocalHttpServer.Response(200,"image/png",read(asset));
+            }
+        }
         if (!method.equals("POST") || !path.matches("/room/(create|join|poll|ready|start|packet|leave|discover|team|decision|bot|seat|configure|heartbeat|snapshot|checkpoint|info|local|diagnostics)"))
             return LocalHttpServer.Response.json(404, Json.object("error", "طلب غير موجود"));
         String origin = headers.get("origin");

@@ -1111,7 +1111,7 @@ button,select,input{font:inherit}button:focus-visible,select:focus-visible,input
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
-        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=[];state.pendingBeam=null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
@@ -2312,7 +2312,8 @@ button,select,input{font:inherit}button:focus-visible,select:focus-visible,input
 
       function onProjectileImpact(p, target = null) {
         const w = p.weapon;
-        state.netImpacts ||= [];state.netImpacts.push({id:++state.impactSerial,x:p.x,y:p.y,radius:w.radius,color:w.color,kind:w.type,time:state.time});state.netImpacts=state.netImpacts.slice(-16);
+        if(w.id==='shell'||w.type==='itano')state.particles.push({type:'spriteExplosion',sprite:w.type==='itano'?'rocket':'shell',x:p.x,y:p.y,vx:0,vy:0,r:w.radius,life:24,maxLife:24,color:w.color});
+        state.netImpacts ||= [];state.netImpacts.push({id:++state.impactSerial,x:p.x,y:p.y,radius:w.radius,color:w.color,kind:w.type,weaponId:w.id,time:state.time});state.netImpacts=state.netImpacts.slice(-16);
         const shooter=state.tanks[p.ownerIdx],enemy=shooter&&nearestEnemy(shooter);
         if(shooter?.isAI && enemy)shooter.aiMemory={error:enemy.x-p.x,targetX:enemy.x,originX:shooter.x,wind:state.wind};
         if(w.type==='mine'){state.mines.push({x:p.x,y:p.y,owner:p.ownerIdx,team:state.tanks[p.ownerIdx].team,armedTurn:state.turnSeq+1});return;}
@@ -2554,7 +2555,24 @@ button,select,input{font:inherit}button:focus-visible,select:focus-visible,input
         }
       }
 
+      const artworkSpecs=[
+        ['red',[215,20,865,685],[1380,235,465,150]],['blue',[160,5,835,665],[1455,260,490,155]],
+        ['green',[105,8,880,700],[1460,225,490,160]],['gold',[130,10,865,690],[1320,270,485,145]],
+        ['purple',[170,10,880,690],[1390,230,435,165]],['orange',[195,15,800,670],[1425,280,395,150]]
+      ];
+      const artwork=typeof Image==='function'?artworkSpecs.map(([name,body,barrel])=>{const image=new Image();image.src='/sprites/'+name+'.png';return {image,body,barrel};}):[];
+      const projectileArt=typeof Image==='function'?Object.fromEntries(['shell','rocket'].map(name=>{const image=new Image();image.src='/sprites/'+name+'.png';return [name,image];})):{};
+      function spritePart(ctx,image,rect,x,y,w,h){ctx.drawImage(image,rect[0],rect[1],rect[2],rect[3],x,y,w,h);}
       function paintedTank(ctx, t, tick) {
+        const art=artwork[t.idx%artwork.length];
+        if(art&&art.image.complete&&art.image.naturalWidth){
+          const face=Math.cos(t.aimAngle)>=0?1:-1;
+          ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.slope);ctx.scale(face,1);
+          const bob=Math.abs(t.vx||0)>.25?Math.sin(tick*.24)*.8:0;
+          spritePart(ctx,art.image,art.body,-31,-42+bob,62,56);ctx.restore();
+          ctx.save();ctx.translate(t.x,t.y-10);ctx.rotate(t.aimAngle);spritePart(ctx,art.image,art.barrel,-4,-5,34,10);ctx.restore();
+          return;
+        }
         const red = t.idx === 0;
         const face = red ? 1 : -1;
         function plate(points, fill, line = '#0a161b', weight = 1.35) {
@@ -2734,6 +2752,8 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
         }
 
         ctx.translate(p.x, p.y);
+        const spriteName=p.weapon.id==='shell'?'shell':p.weapon.type==='itano'?'rocket':null, sprite=spriteName&&projectileArt[spriteName];
+        if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.rotate(Math.atan2(p.vy,p.vx));spritePart(ctx,sprite,[620,230,430,270],-22,-11,44,22);ctx.restore();return;}
         if (p.isMeteor) {
           ctx.globalCompositeOperation = 'lighter';
           const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 32);
@@ -2810,6 +2830,7 @@ const aimer=state.tanks[state.activeIdx];if(aimer?.targetIdx===t.idx&&t.hp>0){ct
       }
 
       function drawParticle(pt) {
+        if(pt.type==='spriteExplosion'){const im=projectileArt[pt.sprite];if(im&&im.complete&&im.naturalWidth){const stage=pt.life>14?[1080,180,500,420]:[1580,70,570,560];ctx.save();ctx.globalAlpha=Math.min(1,pt.life/7);spritePart(ctx,im,stage,pt.x-pt.r*1.2,pt.y-pt.r*1.7,pt.r*2.4,pt.r*2);ctx.restore();return;}}
         if(economicQuality()){
           const alpha=Math.max(0,Math.min(1,pt.life/(pt.maxLife||30)));ctx.save();ctx.globalAlpha=alpha*.6;ctx.fillStyle=pt.color;ctx.strokeStyle=pt.color;
           if(pt.type==='shockwave'){ctx.lineWidth=2;ctx.beginPath();ctx.arc(pt.x,pt.y,Math.max(1,pt.r),0,Math.PI*2);ctx.stroke();}
