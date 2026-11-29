@@ -1,7 +1,7 @@
 name: Setup layout check
 on:
   push:
-    branches: ['fix/setup-options']
+    branches: ['fix/guest-vfx-replay']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
           cache-dependency-path: tests/package-lock.json
       - run: npm ci --prefix tests --ignore-scripts
       - run: node tests/node_modules/playwright/cli.js install --with-deps chromium
+      - run: python3 tests/run-game.py
       - run: TANK_GAME_TEST=visual-layout.cjs python3 tests/run-game.py
       - uses: actions/upload-artifact@v4
         if: always()

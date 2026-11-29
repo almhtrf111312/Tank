@@ -2841,6 +2841,21 @@ body.swap-controls #quickWeaponsBar {
   #setupModal .setup-content label { min-width: 0; }
   #setupModal .setup-content select { margin: 0; }
 }
+
+/* Keep replay and settings visible while the result board scrolls independently. */
+@media (orientation:landscape) {
+  #gameOverModal .modal-card { height:min(96dvh, 540px); max-height:96dvh; padding:8px 12px !important; display:flex; }
+  #gameOverModal .go-inner { display:flex; flex-direction:column; min-height:0; width:100%; }
+  #gameOverModal .go-inner > div:first-child { display:none; }
+  #gameOverModal #winnerTitle { font-size:16px !important; margin:0 !important; }
+  #gameOverModal #winnerStats { margin:2px 0 !important; line-height:1.2 !important; }
+  #gameOverModal .teams-board { flex:1 1 auto; min-height:0; overflow:auto; margin:3px 0; gap:6px; }
+  #gameOverModal .team-col { padding:5px 7px; gap:3px; }
+  #gameOverModal .team-player-row { padding:3px 5px; }
+  #gameOverModal .mvp-strip { flex:0 0 auto; margin:2px 0; }
+  #gameOverModal .game-over-actions { flex:0 0 auto; padding-top:4px; }
+  #gameOverModal .game-over-actions button { min-height:44px; }
+}
 </style></head>
 <body>
   <div id="app">
@@ -3054,7 +3069,7 @@ body.swap-controls #quickWeaponsBar {
           <p id="winnerStats" style="font-size: 12px; color: #cbd5e1; margin-bottom: 8px; line-height: 1.45;"></p>
           <div class="teams-board" id="teamsVictoryBoard"></div>
           <div class="mvp-strip" id="mvpStatsStrip"></div>
-          <div style="display:flex; gap:8px; justify-content:center;">
+          <div class="game-over-actions" style="display:flex; gap:8px; justify-content:center;">
             <button class="primary-cta" id="btnPlayAgain" style="margin-top:0; flex:1;">🔄 جولة جديدة</button>
             <button class="pill-btn" id="btnBackMenu" style="height:44px; padding:0 16px; border-radius:12px;">⚙️ الإعدادات</button>
           </div>
@@ -5759,7 +5774,7 @@ const sfx = new SoundFX();
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
       let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
       identityFields.forEach(id=>{el(id).value=savedName;el(id).addEventListener('input',()=>{const name=el(id).value.slice(0,32);identityFields.filter(other=>other!==id).forEach(other=>el(other).value=name);try{if(window.TankPreferences?.savePlayerName)TankPreferences.savePlayerName(name);else localStorage.setItem('worta.playerName',name);}catch{}});});
-      function worldState(fullAmmo=false){return {impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
+      function worldState(fullAmmo=false){return {impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),blackHoles:state.blackHoles.map(({weapon,...p})=>p),pendingBeam:state.pendingBeam?{tankIdx:state.pendingBeam.tank.idx,angle:state.pendingBeam.angle,timer:state.pendingBeam.timer,maxTimer:state.pendingBeam.maxTimer}:null,projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
       async function checkpointHost(s){if(session!==s||!state.running)return;const reply=await api('checkpoint',{...s.auth,matchId:net.lastMatchId,revision:s.revision||0,terrainRle:encodeTerrain(),cutCount:terrainHistory.length,rectCount:terrainRects.length,world:worldState(true)},{attempts:2,timeout:8000});s.ackCuts=reply.cutCount;s.ackRects=reply.rectCount;}
       function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players,durationMs:msg.durationMs??600000});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
       function remoteDeath(tank){state.particles.push({type:'shockwave',x:tank.x,y:tank.y,r:6,maxR:65,life:28,maxLife:28,color:tank.color});for(let i=0;i<14;i++)state.particles.push({type:i%2?'smoke':'spark',x:tank.x,y:tank.y-5,vx:(Math.random()-.5)*5,vy:-Math.random()*4,r:5,life:30,maxLife:30,color:tank.color});sfx.playExplosion(.8);}
@@ -5772,9 +5787,9 @@ const sfx = new SoundFX();
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
-        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
-        state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=[];state.pendingBeam=null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
+        state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
         else {state.gameOver=false;el('gameOverModal').classList.add('hidden');if(oldPhase!==state.phase||final)focusCameraOn(state.tanks[state.activeIdx].x,state.tanks[state.activeIdx].y);}
       }
@@ -5797,7 +5812,7 @@ const sfx = new SoundFX();
         if(msg.type==='HEALTH_EVENT'){
           if(msg.turnSeq<state.turnSeq)return;const t=state.tanks[msg.idx];if(!t)return;const alive=t.hp>0;if((msg.revision??Infinity)>=(state.lastRevision||0)){t.hp=msg.hp;t.shield=msg.shield;state.lastRevision=msg.revision??state.lastRevision;}t.hurtTimer=24;if(alive&&t.hp<=0)remoteDeath(t);state.floatingTexts.push({x:msg.x,y:msg.y-38,text:msg.label,color:msg.delta<=0?'#4ade80':'#fb7185',life:68});updateSpectator();updateHUD();return;
         }
-        if(msg.type==='FIRE'){if(msg.turnSeq<state.turnSeq)return;state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;t.recoil=10;sfx.playCannon();spawnMuzzleFlash(msg.x,msg.y-10,msg.aimAngle,getWeapon(msg.weaponId).color);return;}
+        if(msg.type==='FIRE'){if(msg.turnSeq<state.turnSeq)return;state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;t.recoil=10;t.smokeTimer=95;sfx.playCannon();spawnMuzzleFlash(msg.x,msg.y-10,msg.aimAngle,getWeapon(msg.weaponId).color);return;}
         if(msg.type==='HOST_STATE'){if(msg.turnSeq<state.turnSeq)return;restoreTerrainDelta(msg);applyWorld(msg);return;}
         if(msg.type==='LAN_RESULT'){if(msg.turnSeq<state.turnSeq-1)return;restoreTerrainDelta(msg);applyWorld({...msg,turnSeq:msg.turnSeq+1,activeIdx:msg.nextIdx,phase:msg.done?'gameover':'aim',projectiles:[],beams:[]},true);}
       }
@@ -5827,16 +5842,16 @@ const sfx = new SoundFX();
         if(net.role==='guest')return;
         const done=battleFinished(),nextIdx=nextAlive(),sequence=state.turnSeq,winner=done?survivors()[0]:null;
         if(done){state.turnSeq=sequence+1;endGame(winner);}else beginTurn(nextIdx);
-        sendNet({type:'LAN_RESULT',turnSeq:sequence,nextIdx,done,winnerIdx:done?(winner?.idx??-1):undefined,wind:state.wind,round:state.round,...terrainDelta(),mines:state.mines,tournament,tanks:state.tanks.map(t=>tankPose(t))});lanCuts=[];
+        sendNet({type:'LAN_RESULT',impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:sequence,nextIdx,done,winnerIdx:done?(winner?.idx??-1):undefined,wind:state.wind,round:state.round,...terrainDelta(),mines:state.mines,tournament,tanks:state.tanks.map(t=>tankPose(t))});lanCuts=[];
       }
       function syncLanTank(tank){if(net.role!=='guest'||!session)return;const key=JSON.stringify([tank.aimAngle,tank.selectedWeapon,tank.targetIdx,state.keys]),pressed=Object.values(state.keys).some(Boolean);if(key===session.lastControlKey&&!pressed)return;if(sendNet({type:'CONTROL',idx:tank.idx,turnSeq:state.turnSeq,aimAngle:tank.aimAngle,weaponId:tank.selectedWeapon,targetIdx:tank.targetIdx??-1,keys:{...state.keys}}))session.lastControlKey=key;}
       function isLocalTurn(){const t=state.tanks[state.activeIdx];if(!t||t.isAI||t.hp<=0)return false;if(config.mode==='p2p')return net.connected&&!state.awaitingShot&&(t.ownerIdx??t.idx)===net.localTankIdx;return true;}
       function publishHostState(){const s=session;if(!s||net.role!=='host'||!state.running||state.gameOver||!s.checkpointReady)return;const now=performance.now();if(now-lastHostState<100)return;const world=worldState(false),key=JSON.stringify(world)+':'+terrainHistory.length+':'+terrainRects.length;if(key===lastWorldKey&&now-lastHostState<600)return;if(sendNet({type:'HOST_STATE',...world,...terrainDelta()})){lastHostState=now;lastWorldKey=key;}}
       function guestVisualStep(){
         if(state.flashAlpha>0)state.flashAlpha=Math.max(0,state.flashAlpha-.04);if(state.shakeTime>0)state.shakeTime--;
-        for(const t of state.tanks){if(Number.isFinite(t.targetX)){t.x+=(t.targetX-t.x)*.4;t.y+=(t.targetY-t.y)*.4;}if(t.recoil>0)t.recoil*=.82;if(t.hurtTimer>0)t.hurtTimer--;}
+        for(const t of state.tanks){if(Number.isFinite(t.targetX)){t.x+=(t.targetX-t.x)*.4;t.y+=(t.targetY-t.y)*.4;}if(t.recoil>0)t.recoil*=.82;if(t.hurtTimer>0)t.hurtTimer--;if(t.smokeTimer>0)t.smokeTimer--;}
         for(let i=state.particles.length-1;i>=0;i--){const p=state.particles[i];if(--p.life<=0){state.particles.splice(i,1);continue;}p.x+=(p.vx||0);p.y+=(p.vy||0);if(p.maxR)p.r+=(p.maxR-p.r)*.15;}
-        for(const p of state.projectiles){p.x+=(p.targetX-p.x)*.45;p.y+=(p.targetY-p.y)*.45;p.trail.push({x:p.x,y:p.y});if(p.trail.length>10)p.trail.shift();}
+        for(const p of state.projectiles){p.x+=(p.targetX-p.x)*.45;p.y+=(p.targetY-p.y)*.45;p.trail.push({x:p.x,y:p.y});if(p.trail.length>10)p.trail.shift();if(window.V7Vfx?.spawnProjectileTrailVfx)window.V7Vfx.spawnProjectileTrailVfx(state,p,state.time,economicQuality());}
         for(let i=state.floatingTexts.length-1;i>=0;i--){const f=state.floatingTexts[i];f.y-=.8;if(--f.life<=0)state.floatingTexts.splice(i,1);}
         if(!state.camera.manualPan){const projectile=state.projectiles[0],tank=state.tanks[state.activeIdx];if(projectile)focusCameraOn(projectile.x,projectile.y);else if(tank)focusCameraOn(tank.x,tank.y);}
         state.camera.x+=(state.camera.targetX-state.camera.x)*.12;state.camera.y+=(state.camera.targetY-state.camera.y)*.12;state.camera.zoom+=(state.camera.targetZoom-state.camera.zoom)*.14;clampCamera();
@@ -6483,6 +6498,16 @@ const sfx = new SoundFX();
       }
 
       function explode(cx, cy, radius, maxDmg, color = '#f97316', isMega = false, withCracklers = false, directTarget = null, directBonus = 1, sourceIdx=state.activeIdx) {
+        // Send only a small impact description. Guests create their own cosmetic particles.
+        if (config.mode==='p2p' && net.role==='host') {
+          state.netImpacts ||= [];
+          const last=state.netImpacts[state.netImpacts.length-1];
+          if(!last || last.time!==state.time || Math.hypot(last.x-cx,last.y-cy)>2){
+            const weapon=getWeapon(state.tanks[sourceIdx]?.selectedWeapon);
+            state.netImpacts.push({id:++state.impactSerial,x:cx,y:cy,radius,color,kind:weapon.type,weaponId:weapon.id,time:state.time});
+            state.netImpacts=state.netImpacts.slice(-16);
+          }
+        }
         carveTerrain(cx, cy, radius, color);
         sfx.playExplosion(isMega ? 1.65 : radius / 52);
         state.hitStop = isMega ? 4 : (radius >= 48 ? 2 : 0);
@@ -6825,17 +6850,16 @@ const sfx = new SoundFX();
       function stepPhysics() {
         state.time++;
         upgradeStep();
-        if(config.mode==='p2p'&&net.role==='guest'){guestVisualStep();return;}
-        if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - 0.035);
-        if (state.shakeTime > 0) state.shakeTime--;
-        if (state.hitStop > 0) { state.hitStop--; return; }
-
-        // Ambient weather
+        // Weather is cosmetic and moves independently on every device.
         for (const w of (economicQuality()?state.weather.slice(0,18):state.weather)) {
           if (config.theme === 'canyon') { w.y -= w.speed; w.x += state.wind * 1.4; if (w.y < 0) { w.y = WORLD_H; w.x = Math.random() * WORLD_W; } }
           else { w.y += w.speed; w.x += state.wind * 1.8; if (w.y > WORLD_H) { w.y = 0; w.x = Math.random() * WORLD_W; } }
           if (w.x < 0) w.x += WORLD_W; if (w.x > WORLD_W) w.x -= WORLD_W;
         }
+        if(config.mode==='p2p'&&net.role==='guest'){guestVisualStep();return;}
+        if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - 0.035);
+        if (state.shakeTime > 0) state.shakeTime--;
+        if (state.hitStop > 0) { state.hitStop--; return; }
 
         if (!state.running || state.gameOver || (config.mode === 'p2p' && !net.connected)) return;
 
