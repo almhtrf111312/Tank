@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dark blue rounded badge background -->
+    <path
+        android:fillColor="#0B1426"
+        android:pathData="M24,6 L84,6 C93.94,6 102,14.06 102,24 L102,84 C102,93.94 93.94,102 84,102 L24,102 C14.06,102 6,93.94 6,84 L6,24 C6,14.06 14.06,6 24,6 Z" />
+
+    <!-- Subtle inner border glow -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="2.5"
+        android:pathData="M24,8.5 L84,8.5 C92.56,8.5 99.5,15.44 99.5,24 L99.5,84 C99.5,92.56 92.56,99.5 84,99.5 L24,99.5 C15.44,99.5 8.5,92.56 8.5,84 L8.5,24 C8.5,15.44 15.44,8.5 24,8.5 Z" />
+
+    <!-- Subtle horizon hill silhouette -->
+    <path
+        android:fillColor="#16263F"
+        android:pathData="M8.5,76 Q32,66 56,73 T99.5,71 L99.5,84 C99.5,92.56 92.56,99.5 84,99.5 L24,99.5 C15.44,99.5 8.5,92.56 8.5,84 Z" />
+
+    <!-- Tank cannon barrel (angled up-right) -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M56,42 L86,29 L88.5,34.5 L58.5,47.5 Z" />
+    <!-- Muzzle brake -->
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M84.5,27.5 L91,24.8 L94,32 L87.5,34.8 Z" />
+
+    <!-- Turret dome -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M34,53 C34,43 42,37 52,37 L58,37 C66,37 72,43 72,53 Z" />
+    <!-- Turret highlight -->
+    <path
+        android:fillColor="#FCA5A5"
+        android:fillAlpha="0.65"
+        android:pathData="M42,41 L57,41 C61,41 64,43 66,46 L39,46 C40,43 41,41 42,41 Z" />
+
+    <!-- Main armored hull -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M24,52 L82,52 L88,61 L82,66 L24,66 L19,60 Z" />
+    <!-- Hull bevel accent -->
+    <path
+        android:fillColor="#B91C1C"
+        android:pathData="M24,59 L86,59 L82,66 L24,66 L21,62 Z" />
+
+    <!-- Armored treads / tracks -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2"
+        android:pathData="M27,64 L79,64 C85,64 89,68.5 89,73.5 C89,78.5 85,83 79,83 L27,83 C21,83 17,78.5 17,73.5 C17,68.5 21,64 27,64 Z" />
+
+    <!-- Road wheels -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M29,73.5 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M45.5,73.5 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M62,73.5 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M78,73.5 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+
+    <!-- Wheel hubs -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M29,73.5 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M45.5,73.5 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M62,73.5 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M78,73.5 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+</vector>
