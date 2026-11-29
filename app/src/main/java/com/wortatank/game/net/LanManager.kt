@@ -488,7 +488,7 @@ class LanManager {
                     ioPool.execute {
                         try {
                             BufferedReader(InputStreamReader(client.getInputStream(), Charsets.UTF_8)).use { reader ->
-                                var line: String?
+                                var line: String? = null
                                 while (isActiveSession(gen) && reader.readLine().also { line = it } != null) {
                                     val msg = line ?: continue
                                     session.lastSeenMs.set(System.currentTimeMillis())
@@ -660,7 +660,7 @@ class LanManager {
                 onConnected()
 
                 BufferedReader(InputStreamReader(activeSock.getInputStream(), Charsets.UTF_8)).use { reader ->
-                    var line: String?
+                    var line: String? = null
                     while (isActiveSession(gen) && reader.readLine().also { line = it } != null) {
                         val msg = line ?: continue
                         guestLastSeenMs.set(System.currentTimeMillis())
