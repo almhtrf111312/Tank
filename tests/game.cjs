@@ -94,6 +94,15 @@ async function test(){
  async function drain(){for(const p of pages)await p.api.sent();for(const p of pages)await p.api.pollNow();for(const p of pages)await p.api.sent();}
  await drain();
  for(const p of pages){assert.equal(p.api.state.tanks.length,4);assert.equal(p.api.config.format,'teams');assert.equal(p.api.config.seriesLength,3);assert.equal(p.api.state.tanks[0].healthLabel,100);assert.equal(p.api.state.tanks[1].team,0);assert.equal(p.api.state.tanks[2].team,1);assert.equal(p.api.state.tanks[1].name,'Guest 1');}
+ // Guests animate weather locally and render host impact cosmetics without deciding damage.
+ const weatherGuest=pages[1];assert.ok(weatherGuest.api.state.weather.length>0);
+ const snowY=weatherGuest.api.state.weather[0].y;frames([weatherGuest],2);
+ assert.notEqual(weatherGuest.api.state.weather[0].y,snowY,'guest weather moves');
+ const hpBeforeEffect=weatherGuest.api.state.tanks.map(t=>t.hp);
+ host.api.onProjectileImpact({weapon:host.api.getWeapon('shell'),x:800,y:120,vx:1,ownerIdx:0});
+ frames([host],8);await drain();
+ assert.ok(weatherGuest.api.state.particles.some(p=>p.type==='flare'||p.type==='core'),'guest sees impact fire');
+ assert.deepEqual(Array.from(weatherGuest.api.state.tanks,t=>t.hp),Array.from(hpBeforeEffect),'visual effects do not change health');
  // Health and floating damage arrive before the turn changes, and are never computed by guests.
  const victim=host.api.state.tanks[2],hpBefore=victim.hp;
  host.api.applyTankDamage(victim,17);await drain();
