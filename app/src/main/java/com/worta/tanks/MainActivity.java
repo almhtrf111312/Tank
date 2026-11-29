@@ -126,7 +126,7 @@ public final class MainActivity extends Activity {
                 host=new Discovery.Endpoint(endpoint.address,endpoint.port);host.protocol=Protocol.VERSION;
                 LocalHttpServer.Response info=forward(host,"/room/info",Json.stringify(Json.object("protocol",Protocol.VERSION)).getBytes(StandardCharsets.UTF_8));
                 Map<String,Object> metadata=Json.map(Json.parse(new String(info.body,StandardCharsets.UTF_8)));
-                if(info.status!=200)throw new IllegalArgumentException("إصدار اللعبة غير متوافق أو العنوان لا يشغّل غرفة بروتوكول 4");Protocol.requireVersion(metadata);if(Json.text(metadata,"code").isEmpty())throw new IllegalArgumentException("لا توجد غرفة على هذا العنوان");data.put("code",Json.text(metadata,"code"));body=Json.stringify(data).getBytes(StandardCharsets.UTF_8);
+                if(info.status!=200)throw new IllegalArgumentException("إصدار اللعبة غير متوافق أو العنوان لا يشغّل غرفة بروتوكول 5");Protocol.requireVersion(metadata);if(Json.text(metadata,"code").isEmpty())throw new IllegalArgumentException("لا توجد غرفة على هذا العنوان");data.put("code",Json.text(metadata,"code"));body=Json.stringify(data).getBytes(StandardCharsets.UTF_8);
             }else if(!engine.code().equals(Json.text(data,"code"))){host=discovery.find(Json.text(data,"code"));}
         }
         Discovery.Endpoint target = host;
