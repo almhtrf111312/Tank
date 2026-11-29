@@ -1,7 +1,7 @@
 name: LAN recovery debug APK
 on:
   push:
-    branches: ['fix/player-hud-meteors', 'feat/balance-bots-home-rooms', 'feat/six-player-targeting', 'fix/team-hud-friendly-fire', 'refactor/compact-lobby-camera']
+    branches: ['fix/player-hud-meteors', 'feat/balance-bots-home-rooms', 'feat/six-player-targeting', 'fix/team-hud-friendly-fire', 'refactor/compact-lobby-camera', 'feat/tank-sprites']
   workflow_dispatch:
 permissions:
   contents: read
