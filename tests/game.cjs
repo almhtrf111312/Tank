@@ -103,6 +103,10 @@ async function test(){
  frames([host],8);await drain();
  assert.ok(weatherGuest.api.state.particles.some(p=>p.type==='flare'||p.type==='core'),'guest sees impact fire');
  assert.deepEqual(Array.from(weatherGuest.api.state.tanks,t=>t.hp),Array.from(hpBeforeEffect),'visual effects do not change health');
+ host.api.state.blackHoles.push({x:800,y:100,life:30,angle:1,ownerIdx:0,weapon:host.api.getWeapon('blackhole')});
+ frames([host],8);await drain();assert.equal(weatherGuest.api.state.blackHoles.length,1,'guest sees host vortex');
+ host.api.state.blackHoles=[];frames([host],8);await drain();
+
  // Health and floating damage arrive before the turn changes, and are never computed by guests.
  const victim=host.api.state.tanks[2],hpBefore=victim.hp;
  host.api.applyTankDamage(victim,17);await drain();
