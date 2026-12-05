@@ -592,6 +592,21 @@
 #homeRooms{position:relative;z-index:2;width:100%;padding:8px;background:#101b2188;border-radius:10px}#homeRoomList{max-height:23vh;overflow:auto;font-size:12px}#homeRoomList button{display:block;width:100%;margin-top:5px}#setupModal .game-logo{flex-wrap:wrap}#homeRooms strong{font-size:13px}.exit-card{text-align:center;max-width:420px!important;border:1px solid #75b9c566;background:linear-gradient(145deg,#203843,#101e29);box-shadow:0 20px 80px #0009}.exit-symbol{font-size:40px;color:#7dd3fc}.exit-actions{display:flex;gap:12px;align-items:center}.exit-actions button{flex:1;margin:0;min-height:48px}.exit-card p{color:#bdd1da;line-height:1.7}
 @media(orientation:landscape){#setupModal,#p2pModal{padding:8px}#setupModal>.modal-card,#p2pModal>.modal-card{height:calc(100dvh - 16px);max-height:none;overflow:hidden}#setupModal>.modal-card{width:min(1200px,98vw);display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr)}#setupModal .game-logo{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px}#setupModal .game-logo h1{font-size:18px}#setupModal #heroCanvas{display:none}#setupModal .setup-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:8px;padding:10px;min-width:0}#setupModal .setup-section{margin:0}#setupModal .option-grid{gap:4px}#setupModal .opt-btn{min-height:34px;padding:5px;font-size:11px}#setupModal .opt-emoji,#setupModal .controls-hint{display:none}#setupModal label{font-size:12px;margin:0}#setupModal input,#setupModal select{max-width:100%;min-width:0}#setupModal .compact-options{display:grid;gap:4px;grid-column:2/4}#setupModal .primary-cta{grid-column:1;grid-row:auto;padding:8px;min-height:40px}#p2pModal>.modal-card{width:min(1100px,98vw);max-width:none!important;display:flex;flex-direction:column}#p2pModal #roomEntry{min-height:0;flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px 12px;align-items:center}#p2pModal #roomEntry[hidden]{display:none}#roomEntry>label{grid-column:2}#availableRooms{grid-column:1;grid-row:2/5;max-height:none;height:100%;overflow:auto}#createRoom{grid-column:1;grid-row:1}#refreshRooms{grid-column:3;grid-row:1}#roomEntry>details{grid-column:3;max-height:100%;overflow:auto}#roomEntry>details:first-of-type{grid-row:2}#roomEntry>details:last-of-type{grid-row:3/5}#roomEntry button{margin:0;padding:7px;min-height:36px}#roomEntry input{padding:5px}#p2pModal .p2p-status{margin:4px;font-size:12px}#p2pModal .drawer-header{margin:0!important}#p2pModal #lobby{min-height:0;overflow:auto}#homeRoomList{max-height:35vh}}
 #multiHealth{width:calc(100vw - 300px);max-width:1000px;background:transparent;gap:5px}#multiHealth>span{border:1px solid #6d899455;border-radius:999px;padding:5px 9px;background:#10212bd9;min-width:0;transition:box-shadow .2s,border-color .2s}#multiHealth>span.active-player{border-color:var(--neon);box-shadow:0 0 9px var(--neon),inset 0 0 9px color-mix(in srgb,var(--neon) 20%,transparent)}#multiHealth progress{border-radius:99px;height:5px}#btnWeapons[hidden]{display:none!important}@media(max-width:740px){#multiHealth{width:calc(100vw - 210px)}#multiHealth>span{padding:4px;font-size:10px}}#multiHealth{display:flex;direction:rtl;gap:clamp(14px,3vw,42px);align-items:stretch;padding:9px 4px 3px;background:transparent}#multiHealth .health-team{position:relative;display:flex;flex:1;min-width:0;gap:5px;direction:rtl}#multiHealth .health-team:before{content:attr(data-team);position:absolute;top:-11px;right:8px;font-size:9px;color:#dce8eea0}#multiHealth .health-chip{display:grid;flex:1;min-width:0;grid-template-columns:minmax(0,1fr) auto;gap:3px 5px;align-content:center;border:1px solid #8ca4b64d;border-radius:18px;padding:5px 7px;background:#0c1a2459;font-size:clamp(10px,.9vw,14px)}#multiHealth .health-chip b{color:inherit;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.12}#multiHealth .health-chip.active-player{border-color:var(--neon);box-shadow:0 0 8px var(--neon),inset 0 0 6px #ffffff18}#multiHealth .health-meter{grid-column:1/-1;height:5px;background:#dbeafe22;border-radius:99px;overflow:hidden}#multiHealth .health-meter>div{height:100%;border-radius:99px}#weaponDrawer{width:min(450px,calc(100vw - 24px))!important;right:max(8px,env(safe-area-inset-right));left:auto;top:max(8px,env(safe-area-inset-top));bottom:max(8px,env(safe-area-inset-bottom));max-height:none!important;overflow:hidden!important;box-sizing:border-box}#weaponDrawer.open{display:flex;flex-direction:column}#weaponDrawer .drawer-header{flex:0 0 auto;position:sticky;top:0;z-index:2;background:#14202ff2;margin:0;padding:4px 0 8px}#weaponDrawer .weapon-grid{min-height:0;flex:1;overflow:auto;max-height:none!important}#weaponDrawer .drawer-title{min-width:0;flex:1;white-space:normal}#btnCloseDrawer{min-width:44px;min-height:44px;flex-shrink:0}
+/* Wind change announcement: centred, lightweight and never blocks touch. */
+#windNotice {
+  position: fixed; z-index: 35; left: 50%; top: 42%;
+  transform: translate(-50%, -44%) scale(.88); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; direction: ltr;
+  padding: 8px 18px; border: 1px solid rgba(125,211,252,.8); border-radius: 18px;
+  background: linear-gradient(135deg,rgba(8,25,47,.94),rgba(15,48,64,.9));
+  color: #e6fbff; box-shadow: 0 0 22px rgba(56,189,248,.24), inset 0 1px rgba(255,255,255,.12);
+  text-shadow: 0 2px 5px #020617; transition: opacity .24s ease, transform .24s ease;
+}
+#windNotice.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.wind-notice-icon { color: #7dd3fc; font: 900 42px/1 Arial,sans-serif; text-shadow: 0 0 14px #38bdf8; }
+.wind-notice-text { direction: rtl; display: grid; gap: 2px; font-size: 14px; }
+.wind-notice-text strong { color: #fff; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { #windNotice { transition: none; } }
 </style>
 <style>
 .compact-options{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.compact-options label,#controlSettings label{display:block;font-size:13px;margin:9px 0;color:#d6e9ed}select{background:#172c34;color:white;border:1px solid #567780;border-radius:7px;padding:6px}
@@ -2909,6 +2924,12 @@ body.swap-controls #quickWeaponsBar {
       <button class="menu-item" id="btnControls"><span>التحكم</span><span>الأزرار والاهتزاز</span></button><button class="menu-item" id="btnPerformance"><span>الأداء</span><span>الجودة والمؤثرات</span></button>
     </div>
 
+    <!-- Temporary, non-interactive wind announcement for each new turn. -->
+    <div id="windNotice" role="status" aria-live="polite" aria-atomic="true">
+      <span class="wind-notice-icon" id="windNoticeArrow" aria-hidden="true">→</span>
+      <span class="wind-notice-text"><strong>اتجاه الرياح</strong><span id="windNoticeValue"></span></span>
+    </div>
+
     <!-- ANIME ATTACK CALLOUT BANNER -->
     <div id="animeBanner">⚡ شعاع كاميهاميها!</div>
 
@@ -2988,7 +3009,7 @@ body.swap-controls #quickWeaponsBar {
           <label id="sameCount">عدد الدبابات <select id="seatCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label id="aiAlliesWrap" hidden>كمبيوتر معك في فريقك <select id="aiAllies"><option value="0">0 (الكل ضدك)</option><option value="1">1 كمبيوتر معك</option><option value="2">2 كمبيوتر معك</option></select></label>
           <label id="aiOptions">مستوى الخصم
             <select id="aiLevel">
-              <option value="normal">عادي</option>
+              <option value="normal">سهل جداً</option>
               <option value="medium">متوسط</option>
               <option value="hard">صعب</option>
             </select>
@@ -3092,6 +3113,7 @@ body.swap-controls #quickWeaponsBar {
       const WORLD_H = 900;
       const GRAVITY = 0.32;
       const FIXED_STEP = 1000 / 60;
+      const CHARGE_STEP = 0.0128; // 20% slower than the previous 0.016 per tick.
       const HEALTH_SCALE = 250 / 300;
 
       let rngState = 123456;
@@ -5737,7 +5759,7 @@ const sfx = new SoundFX();
       };
       el('exitCancel').onclick=()=>el('exitModal').classList.add('hidden');
       document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();window.__tankBack();}});
-      function resetToMenu(){el('controlSettings').classList.add('hidden');el('performanceSettings').classList.add('hidden');el('btnResume').hidden=true;cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';if(window.TankPreferences)setTimeout(refreshRooms,100);}
+      function resetToMenu(){hideWindNotice();el('controlSettings').classList.add('hidden');el('performanceSettings').classList.add('hidden');el('btnResume').hidden=true;cancelInput();closeP2PConnection();state.running=false;state.gameOver=false;state.awaitingShot=false;state.projectiles=[];state.portals=[];state.beams=[];remoteControl=null;net.lastMatchId=null;tournament=null;el('p2pModal').classList.add('hidden');el('gameOverModal').classList.add('hidden');el('createRoom').disabled=el('joinRoom').disabled=false;el('roomCode').value='';el('manualAddress').value='';if(window.TankPreferences)setTimeout(refreshRooms,100);}
       function failRoom(s,error){if(session!==s)return;closeP2PConnection();cancelInput();state.running=false;el('gameOverModal').classList.add('hidden');el('p2pModal').classList.remove('hidden');statusRoom(error.message);}
       function handleRoomFailure(s,error){
         if(session!==s)return false;
@@ -5780,7 +5802,7 @@ const sfx = new SoundFX();
       function applyWorld(msg,final=false,full=false){
         if(!full&&(msg.turnSeq<state.turnSeq||(msg.revision??Infinity)<(state.lastRevision||0)))return;
         if(Number.isFinite(msg.revision))state.lastRevision=msg.revision;
-        const oldPhase=state.phase;state.turnSeq=msg.turnSeq;state.activeIdx=msg.activeIdx;state.wind=msg.wind;state.round=msg.round;state.phase=msg.phase;state.turnFired=msg.phase==='firing'||msg.phase==='settle';state.awaitingShot=false;
+        const oldPhase=state.phase,oldTurnSeq=state.turnSeq;state.turnSeq=msg.turnSeq;state.activeIdx=msg.activeIdx;state.wind=msg.wind;state.round=msg.round;state.phase=msg.phase;state.turnFired=msg.phase==='firing'||msg.phase==='settle';state.awaitingShot=false;
         msg.tanks.forEach((pose,i)=>{const tank=state.tanks[i];if(!tank)return;const wasAlive=tank.hp>0;const {x,y,ammo,...rest}=pose;
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
@@ -5788,6 +5810,7 @@ const sfx = new SoundFX();
         for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
+        if(!msg.done && state.phase==='aim' && (full || state.turnSeq!==oldTurnSeq))showWindNotice(state.wind);
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
         else {state.gameOver=false;el('gameOverModal').classList.add('hidden');if(oldPhase!==state.phase||final)focusCameraOn(state.tanks[state.activeIdx].x,state.tanks[state.activeIdx].y);}
       }
@@ -5895,7 +5918,7 @@ const sfx = new SoundFX();
         }
         if(isLocalTurn()&&state.phase==='aim'){
           const t=state.tanks[state.activeIdx];if(state.keys.up||state.keys.down)adjustButtonAim(t,state.keys);
-          if(performance.now()-net.lastSyncSend>75){net.lastSyncSend=performance.now();syncLanTank(t);}if(state.charging){state.chargePower+=.016*state.chargeDir;if(state.chargePower>=1){state.chargePower=1;state.chargeDir=-1;}else if(state.chargePower<=.08){state.chargePower=.08;state.chargeDir=1;}sfx.updateChargeTone(state.chargePower);updatePowerHUD();}
+          if(performance.now()-net.lastSyncSend>75){net.lastSyncSend=performance.now();syncLanTank(t);}if(state.charging){state.chargePower+=CHARGE_STEP*state.chargeDir;if(state.chargePower>=1){state.chargePower=1;state.chargeDir=-1;}else if(state.chargePower<=.08){state.chargePower=.08;state.chargeDir=1;}sfx.updateChargeTone(state.chargePower);updatePowerHUD();}
         }
       }
 
@@ -6250,6 +6273,18 @@ const sfx = new SoundFX();
       function nearestEnemy(tank) {
         return survivors().filter(t=>t.team!==tank.team).sort((a,b)=>Math.abs(a.x-tank.x)-Math.abs(b.x-tank.x))[0];
       }
+      let windNoticeTimer=null;
+      function showWindNotice(wind) {
+        const strength=Math.round(Math.abs(wind)*100);
+        const arrow=strength===0?'•':wind>0?'→':'←';
+        el('windNoticeArrow').textContent=arrow;
+        el('windNoticeValue').textContent=strength===0?'هادئة · القوة 0':(wind>0?'يمين':'يسار')+' · القوة '+strength;
+        const notice=el('windNotice');notice.classList.add('visible');
+        clearTimeout(windNoticeTimer);
+        windNoticeTimer=setTimeout(()=>notice.classList.remove('visible'),2000);
+      }
+      function hideWindNotice(){clearTimeout(windNoticeTimer);el('windNotice').classList.remove('visible');}
+
       function beginTurn(idx, forcedWind = null, fromInitOrNet = false, reconciled = false) {
         if (battleFinished()) { endGame(survivors()[0]); return; }
         if (idx <= state.activeIdx && !fromInitOrNet) state.round++;
@@ -6268,6 +6303,7 @@ const sfx = new SoundFX();
         state.wind = forcedWind !== null ? forcedWind : (Math.random() * 2 - 1);
 
         if (!fromInitOrNet) state.turnSeq++;
+        showWindNotice(state.wind);
 
         updateHUD();
         focusCameraOn(tank.x, tank.y);
@@ -6283,6 +6319,7 @@ const sfx = new SoundFX();
 
       function endGame(winner,recorded=false) {
         if(state.gameOver)return;
+        hideWindNotice();
         state.winnerIdx=winner?.idx??-1;state.gameOver = true; state.phase = 'gameover'; updateTurnStatus(); sfx.playVictory();
         const title = document.getElementById('winnerTitle');
         const stats = document.getElementById('winnerStats');
@@ -6687,6 +6724,7 @@ const sfx = new SoundFX();
           const used=state.shotDamage[tank.idx]||0;dmg=Math.min(dmg,Math.max(0,cap-used));
           if(dmg<=0)return;state.shotDamage[tank.idx]=used+dmg;
         }
+        tank.wallGrip=0; // A hit breaks the tracks' hold; ordinary gravity and fall damage resume.
         tank.hp = Math.max(0, tank.hp - dmg);
         if(tank.idx===net.localTankIdx || config.mode!=='p2p')haptic(18);
         tank.hurtTimer = 24;
@@ -6862,9 +6900,9 @@ const sfx = new SoundFX();
           const c2 = {...best};
           for (let a = -2; a <= 2; a++) for (let p = -2; p <= 2; p++) evaluate(c2.angle + a * 0.0055, c2.power + p * 0.0055);
         }
-        // Calibrated human-like jitter: Easy (slightly tighter), Medium (challenging), Hard (razor-sharp)
-        const angJitter = hard ? 0.004 : (med ? 0.028 : 0.068);
-        const pwrJitter = hard ? 0.004 : (med ? 0.024 : 0.055);
+        // Deliberately distinct aiming errors: easy misses often; hard aims precisely.
+        const angJitter = hard ? 0.006 : (med ? 0.065 : 0.42);
+        const pwrJitter = hard ? 0.006 : (med ? 0.05 : 0.24);
         const angle = best.angle + (Math.random() - 0.5) * angJitter;
         const power = Math.max(0.16, Math.min(1, best.power + (Math.random() - 0.5) * pwrJitter));
         const useShield = tank.hp < tank.maxHp * (hard ? 0.48 : 0.4) && tank.ammo.shield > 0 && best.score < (hard ? -15 : -65);
@@ -6877,8 +6915,9 @@ const sfx = new SoundFX();
         const level=state.tanks[state.activeIdx].aiLevel||config.aiLevel,hard=level==='hard',med=level==='medium';
         const plan=chooseComputerShot(ai,target,level);
         let weapon='shell',best=-Infinity;
-        {
-          for(const id of WEAPONS.filter(w=>!['shield','heal','teleport'].includes(w.id)).map(w=>w.id)){
+        if(med || hard){
+          const mediumWeapons=['shell','triple','sticky','mirv','drill','plasma','pulse','kame'];
+          for(const id of WEAPONS.filter(w=>!['shield','heal','teleport'].includes(w.id) && (hard || mediumWeapons.includes(w.id))).map(w=>w.id)){
             if(!(ai.ammo[id]>0))continue;
             const w=getWeapon(id),point=traceShot(ai,w,plan.targetAngle,plan.power,target);
             const miss=Math.hypot(target.x-point.x,target.y-6-point.y);
@@ -6896,9 +6935,9 @@ const sfx = new SoundFX();
             plan.power=Math.max(.15,Math.min(1,plan.power+ai.aiMemory.error*Math.sign(target.x-ai.x)*(hard?.00012:.00008)));
           }
         }
-        if(ai.ammo.teleport>0&&ai.hp<ai.maxHp*.35&&!(ai.ammo.shield>0)){const tx=Math.max(70,Math.min(WORLD_W-70,ai.x+(ai.x<target.x?-220:220)));ai.teleportX=tx;ai.teleportY=Math.max(45,findSurfaceY(tx)-180);weapon='teleport';}
+        if(hard&&ai.ammo.teleport>0&&ai.hp<ai.maxHp*.35&&!(ai.ammo.shield>0)){const tx=Math.max(70,Math.min(WORLD_W-70,ai.x+(ai.x<target.x?-220:220)));ai.teleportX=tx;ai.teleportY=Math.max(45,findSurfaceY(tx)-180);weapon='teleport';}
         if(weapon==='kame')plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);
-        else if(!['shield','heal','teleport','meteor','itano'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,level,getWeapon(weapon)));}
+        else if(!['shell','shield','heal','teleport','meteor','itano'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,level,getWeapon(weapon)));}
         ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?38:(med?48:60)};updateWeaponHUD();
       }
 
@@ -7008,7 +7047,7 @@ const sfx = new SoundFX();
             }
           }
           if (state.charging) {
-            state.chargePower += 0.016 * state.chargeDir;
+            state.chargePower += CHARGE_STEP * state.chargeDir;
             if (state.chargePower >= 1) { state.chargePower = 1; state.chargeDir = -1; }
             else if (state.chargePower <= 0.08) { state.chargePower = 0.08; state.chargeDir = 1; }
             sfx.updateChargeTone(state.chargePower);
@@ -7045,6 +7084,15 @@ const sfx = new SoundFX();
             continue;
           }
           t.wheelPhase+=t.vx*.18;
+          if(t.wallGrip && (Math.abs(t.vx)>1 || Math.abs(t.vy)>1 || !wallContact(t,t.wallGrip)))t.wallGrip=0;
+          if(t.wallGrip){
+            t.vx=0;t.vy=0;t.wasGrounded=true;t.airFrames=0;t.airDrop=0;t.airStartY=NaN;
+            const normal=getSurfaceNormal(t.x+t.wallGrip*16,t.y+10,10);
+            const desired=normal.x*t.wallGrip < -.08 ? Math.atan2(normal.x,-normal.y) : -t.wallGrip*Math.PI/2;
+            t.slope+=Math.atan2(Math.sin(desired-t.slope),Math.cos(desired-t.slope))*.3;
+            if(t.toppledFrames>0)t.toppledFrames--;
+            continue;
+          }
 
           t.vy += GRAVITY;
           const nextX = Math.max(28, Math.min(WORLD_W - 28, t.x + t.vx));
@@ -7057,7 +7105,7 @@ const sfx = new SoundFX();
           t.y += t.vy;
 
           const grounded = t.vy >= 0 && isSolid(t.x, t.y + 12);
-          const crumbling = grounded && crumbleTankSupport(t);
+          const crumbling = grounded && (state.phase!=='aim' || (t.hurtTimer||0)>0) && crumbleTankSupport(t);
           const realFall=t.wasGrounded===false&&impactVy>=9&&(t.airFrames||0)>=12&&(t.airDrop||0)>=80;
           const rollImpact=realFall&&Math.cos(t.slope)<-.3;
           if (crumbling) anyMoving=true;
@@ -7316,19 +7364,69 @@ const sfx = new SoundFX();
         return approxY + 12;
       }
 
-      function moveTank(t, dx) {if(t.toppledFrames>0)return;
-        const nx = t.x + dx;
-        if (nx < 28 || nx > WORLD_W - 28) return;
-        for (let climb = 0; climb <= 42; climb++) {
-          if (!isSolid(nx, t.y + 8 - climb) && !isSolid(nx, t.y - 4 - climb)&&!isSolid(nx+Math.sign(dx)*17,t.y+6-climb)) {
-            t.x = nx; t.y -= climb; t.fuel = Math.max(0, t.fuel - 0.85); t.wheelPhase += dx * 0.25; t.visualVx = dx;
-            document.getElementById('fuelFill').style.width = `${t.fuel}%`;
-            if (state.time % 5 === 0) {
-              state.particles.push({ type: 'smoke', x: t.x - Math.sign(dx) * 18, y: t.y + 4, vx: -dx * 0.4, vy: -0.6, r: 5, life: 16, maxLife: 16, color: 'rgba(203,213,225,0.45)' });
+      // Tracks can grip a near-vertical side, but never attach in mid-air.
+      function wallContact(t, direction) {
+        for (const d of [3,8,14,18,22]) {
+          const x=t.x+direction*d;
+          if(isSolid(x,t.y-4)||isSolid(x,t.y+4)||isSolid(x,t.y+14))return true;
+        }
+        return false;
+      }
+      function moveTank(t, dx) {
+        if(t.toppledFrames>0 || !dx)return;
+        const dir=Math.sign(dx),speed=Math.abs(dx),nx=t.x+dx;
+        if(nx<28||nx>WORLD_W-28)return;
+        let moved=false;
+        if(t.wallGrip && !wallContact(t,t.wallGrip))t.wallGrip=0;
+        // Gripping a wall: toward it climbs, away from it descends. At the lip,
+        // move across until the centre of the tracks has solid ground beneath it.
+        if(t.wallGrip){
+          const wall=t.wallGrip;
+          if(dir===wall){
+            if(isSolid(t.x+wall*17,t.y+5)){
+              if(!isSolid(t.x,t.y-28-speed)){t.y-=speed;moved=true;}
+            }else if(!isSolid(nx,t.y-6) && !isSolid(nx,t.y+5)){
+              t.x=nx;moved=true;
+              if(isSolid(t.x,t.y+13))t.wallGrip=0;
             }
-            return;
+          }else if(isSolid(t.x,t.y+13)){
+            t.wallGrip=0;
+          }else if(!isSolid(t.x,t.y+11+speed)){
+            t.y+=speed;moved=true;
+          }else{
+            t.wallGrip=0;
           }
         }
+        if(!t.wallGrip && !moved){
+          const onGround=isSolid(t.x,t.y+13) && Math.abs(t.vy)<1.5;
+          const front=nx+dir*17;
+          if(onGround && isSolid(front,t.y+6)){
+            t.wallGrip=dir;
+            if(!isSolid(t.x,t.y-28-speed)){t.y-=speed;moved=true;}
+          }else{
+            for(let climb=0;climb<=4;climb++){
+              if(!isSolid(nx,t.y+8-climb)&&!isSolid(nx,t.y-4-climb)&&!isSolid(front,t.y+6-climb)){
+                const foot=t.y-climb+12;
+                // Follow small downward steps; on a sharp edge, grip the side rather than falling.
+                let drop=0;while(drop<=6&&!isSolid(nx,foot+drop))drop++;
+                const oldX=t.x,oldY=t.y;
+                t.x=nx;t.y-=climb;
+                if(onGround && drop<=6)t.y+=Math.max(0,drop-1);
+                else if(onGround){
+                  if(wallContact(t,-dir))t.wallGrip=-dir;
+                  else {t.x=oldX;t.y=oldY;break;} // No surface to grip: stop at the edge.
+                }
+                moved=true;break;
+              }
+            }
+          }
+        }
+        if(!moved)return;
+        t.vy=t.wallGrip?0:t.vy;
+        // Vertical travel is slower but economical enough for tall walls.
+        t.fuel=Math.max(0,t.fuel-(t.wallGrip ? .2 : .85));t.wheelPhase+=dx*.25;t.visualVx=dx;
+        document.getElementById('fuelFill').style.width=`${t.fuel}%`;
+        if(state.time%5===0)state.particles.push({type:'smoke',x:t.x-dir*18,y:t.y+4,vx:-dx*.4,vy:-.6,r:5,life:16,maxLife:16,color:'rgba(203,213,225,.45)'});
       }
 
       function focusCameraOn(wx, wy) { state.camera.targetX = wx; state.camera.targetY = wy+Math.min(60,canvas.clientHeight/(state.camera.zoom||1)*.1); }
@@ -9809,7 +9907,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         }
 
         const teamOptions = [[0, 'الفريق 1'], [1, 'الفريق 2'], [2, 'الفريق 3']];
-        const levels = [['normal', 'عادي'], ['medium', 'متوسط'], ['hard', 'صعب']];
+        const levels = [['normal', 'سهل جداً'], ['medium', 'متوسط'], ['hard', 'صعب']];
         const devicesList = data.players.filter(p => p.approved && !p.bot && (p.ownerIdx ?? p.idx) === p.idx).map(p => [p.idx, 'جهاز ' + p.name]);
         const devicesKey = JSON.stringify(devicesList);
 

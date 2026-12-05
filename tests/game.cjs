@@ -114,10 +114,10 @@ async function test(){
  // Complete host turn, let delayed guests reconcile exactly to host outcome.
  host.api.selectWeapon('shield');host.api.fireWeapon(.5);await drain();frames([host],300);await drain();frames(pages.slice(1),350);await drain();
  for(const p of pages){assert.equal(p.api.state.activeIdx,1);assert.equal(p.api.state.turnSeq,1);}
- const guest=pages[1],before=host.api.state.tanks[1].x;
+ const guest=pages[1],before=host.api.state.tanks[1].x,beforeY=host.api.state.tanks[1].y;
  guest.el('btnLeft').dispatch('pointerdown',{pointerType:'touch',button:-1,pointerId:14,preventDefault(){}});
  frames([guest],8);assert.ok(Math.abs(guest.api.state.tanks[1].x-before)<.01,'guest does not decide its own position; wire poses have 0.01 precision');await drain();
- frames([host],10);await drain();assert.ok(host.api.state.tanks[1].x<before,'host executes guest input');
+ frames([host],10);await drain();assert.ok(host.api.state.tanks[1].x<before || host.api.state.tanks[1].y<beforeY-1,'host executes guest input, including a vertical climb');
  guest.el('btnLeft').dispatch('pointerup',{pointerId:14});await drain();frames([host],8);await drain();
  frames([guest],16);
  assert.ok(Math.abs(guest.api.state.tanks[1].x-host.api.state.tanks[1].x)<.02,'authoritative movement broadcast');
