@@ -4861,14 +4861,12 @@ const sfx = new SoundFX();
    * @param {object} tank - Firing tank ({ x, y, slope, aimAngle })
    * @param {number} [aimAngle] - Firing angle in radians (defaults to tank.aimAngle)
    */
-  function spawnShellCasing(state, tank, aimAngle) {
+  function spawnShellCasing(state, tank, aimAngle, economicMode) {
     if (!state || !tank) return;
 
     const vfx = ensureOverlayState(state);
-    const economic =
-      typeof globalScope.economicQuality === 'function'
-        ? !!globalScope.economicQuality()
-        : false;
+    const economic = typeof economicMode === 'boolean' ? economicMode :
+      (typeof globalScope.economicQuality === 'function' && !!globalScope.economicQuality());
     const cap = economic ? MAX_CASINGS_ECO : MAX_CASINGS_FULL;
     if (vfx.casings.length >= cap) {
       vfx.casings.shift();
@@ -5785,9 +5783,9 @@ const sfx = new SoundFX();
         const oldPhase=state.phase;state.turnSeq=msg.turnSeq;state.activeIdx=msg.activeIdx;state.wind=msg.wind;state.round=msg.round;state.phase=msg.phase;state.turnFired=msg.phase==='firing'||msg.phase==='settle';state.awaitingShot=false;
         msg.tanks.forEach((pose,i)=>{const tank=state.tanks[i];if(!tank)return;const wasAlive=tank.hp>0;const {x,y,ammo,...rest}=pose;
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
-          tank.wheelPhase+=(x-(tank.targetX??tank.x))*.25;Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
+          Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
-        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:effect.radius*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
@@ -5812,7 +5810,7 @@ const sfx = new SoundFX();
         if(msg.type==='HEALTH_EVENT'){
           if(msg.turnSeq<state.turnSeq)return;const t=state.tanks[msg.idx];if(!t)return;const alive=t.hp>0;if((msg.revision??Infinity)>=(state.lastRevision||0)){t.hp=msg.hp;t.shield=msg.shield;state.lastRevision=msg.revision??state.lastRevision;}t.hurtTimer=24;if(alive&&t.hp<=0)remoteDeath(t);state.floatingTexts.push({x:msg.x,y:msg.y-38,text:msg.label,color:msg.delta<=0?'#4ade80':'#fb7185',life:68});updateSpectator();updateHUD();return;
         }
-        if(msg.type==='FIRE'){if(msg.turnSeq<state.turnSeq)return;state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;t.recoil=10;t.smokeTimer=95;sfx.playCannon();spawnMuzzleFlash(msg.x,msg.y-10,msg.aimAngle,getWeapon(msg.weaponId).color);return;}
+        if(msg.type==='FIRE'){if(msg.turnSeq<state.turnSeq)return;state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;t.recoil=10;t.smokeTimer=95;sfx.playCannon();spawnMuzzleFlash(msg.x+Math.cos(msg.aimAngle)*30,msg.y-10+Math.sin(msg.aimAngle)*30,msg.aimAngle,getWeapon(msg.weaponId).color);if(getWeapon(msg.weaponId).type==='shell'&&window.V7Vfx?.spawnShellCasing)window.V7Vfx.spawnShellCasing(state,{...t,x:msg.x,y:msg.y},msg.aimAngle,economicQuality());return;}
         if(msg.type==='HOST_STATE'){if(msg.turnSeq<state.turnSeq)return;restoreTerrainDelta(msg);applyWorld(msg);return;}
         if(msg.type==='LAN_RESULT'){if(msg.turnSeq<state.turnSeq-1)return;restoreTerrainDelta(msg);applyWorld({...msg,turnSeq:msg.turnSeq+1,activeIdx:msg.nextIdx,phase:msg.done?'gameover':'aim',projectiles:[],beams:[]},true);}
       }
@@ -5847,10 +5845,31 @@ const sfx = new SoundFX();
       function syncLanTank(tank){if(net.role!=='guest'||!session)return;const key=JSON.stringify([tank.aimAngle,tank.selectedWeapon,tank.targetIdx,state.keys]),pressed=Object.values(state.keys).some(Boolean);if(key===session.lastControlKey&&!pressed)return;if(sendNet({type:'CONTROL',idx:tank.idx,turnSeq:state.turnSeq,aimAngle:tank.aimAngle,weaponId:tank.selectedWeapon,targetIdx:tank.targetIdx??-1,keys:{...state.keys}}))session.lastControlKey=key;}
       function isLocalTurn(){const t=state.tanks[state.activeIdx];if(!t||t.isAI||t.hp<=0)return false;if(config.mode==='p2p')return net.connected&&!state.awaitingShot&&(t.ownerIdx??t.idx)===net.localTankIdx;return true;}
       function publishHostState(){const s=session;if(!s||net.role!=='host'||!state.running||state.gameOver||!s.checkpointReady)return;const now=performance.now();if(now-lastHostState<100)return;const world=worldState(false),key=JSON.stringify(world)+':'+terrainHistory.length+':'+terrainRects.length;if(key===lastWorldKey&&now-lastHostState<600)return;if(sendNet({type:'HOST_STATE',...world,...terrainDelta()})){lastHostState=now;lastWorldKey=key;}}
+      function stepVisualParticles() {
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i]; pt.life--;
+          if (pt.life <= 0) { state.particles.splice(i, 1); continue; }
+          if (pt.type === 'shockwave' || pt.type === 'core' || pt.type === 'groundRing') pt.r += (pt.maxR - pt.r) * 0.22;
+          else if (pt.type === 'flare') { pt.r *= 0.91; }
+          else {
+            pt.x += pt.vx || 0; pt.y += pt.vy || 0;
+            if (pt.rot !== undefined && pt.vRot !== undefined) pt.rot += pt.vRot;
+            if (pt.type === 'casing' || pt.type === 'debris') {
+              pt.vy += 0.28;if(pt.type==='debris'&&pt.vy>0&&isSolid(pt.x,pt.y+pt.r)){pt.y-=pt.vy;pt.vy=0;pt.vx=0;pt.life=Math.min(pt.life,25);}
+              if (!economicQuality() && pt.type === 'debris' && pt.life % 4 === 0 && pt.life > 12) {
+                state.particles.push({ type: 'smoke', x: pt.x, y: pt.y, vx: state.wind * 0.3, vy: -0.4, r: pt.r * 0.85, life: 14, maxLife: 14, color: 'rgba(148,163,184,0.38)' });
+              }
+            }
+            if (pt.type === 'glitter') { pt.vy += 0.06; pt.vx *= 0.96; }
+            if (pt.type === 'fire' || pt.type === 'spark') { pt.vx *= 0.985; pt.r *= 0.96; }
+            if (pt.type === 'smoke') { pt.vx += state.wind * 0.025; pt.r *= 1.016; }
+          }
+        }
+      }
       function guestVisualStep(){
         if(state.flashAlpha>0)state.flashAlpha=Math.max(0,state.flashAlpha-.04);if(state.shakeTime>0)state.shakeTime--;
-        for(const t of state.tanks){if(Number.isFinite(t.targetX)){t.x+=(t.targetX-t.x)*.4;t.y+=(t.targetY-t.y)*.4;}if(t.recoil>0)t.recoil*=.82;if(t.hurtTimer>0)t.hurtTimer--;if(t.smokeTimer>0)t.smokeTimer--;}
-        for(let i=state.particles.length-1;i>=0;i--){const p=state.particles[i];if(--p.life<=0){state.particles.splice(i,1);continue;}p.x+=(p.vx||0);p.y+=(p.vy||0);if(p.maxR)p.r+=(p.maxR-p.r)*.15;}
+        for(const t of state.tanks){if(Number.isFinite(t.targetX)){const dx=(t.targetX-t.x)*.4;t.x+=dx;t.y+=(t.targetY-t.y)*.4;t.wheelPhase+=dx*.25;t.visualVx=dx;}if(t.recoil>0)t.recoil*=.82;if(t.hurtTimer>0)t.hurtTimer--;if(t.smokeTimer>0)t.smokeTimer--;}
+        stepVisualParticles();
         for(const p of state.projectiles){p.x+=(p.targetX-p.x)*.45;p.y+=(p.targetY-p.y)*.45;p.trail.push({x:p.x,y:p.y});if(p.trail.length>10)p.trail.shift();if(window.V7Vfx?.spawnProjectileTrailVfx)window.V7Vfx.spawnProjectileTrailVfx(state,p,state.time,economicQuality());}
         for(let i=state.floatingTexts.length-1;i>=0;i--){const f=state.floatingTexts[i];f.y-=.8;if(--f.life<=0)state.floatingTexts.splice(i,1);}
         if(!state.camera.manualPan){const projectile=state.projectiles[0],tank=state.tanks[state.activeIdx];if(projectile)focusCameraOn(projectile.x,projectile.y);else if(tank)focusCameraOn(tank.x,tank.y);}
@@ -6369,7 +6388,7 @@ const sfx = new SoundFX();
         tank.recoil = 10; tank.smokeTimer = 95;
         if (w.type === 'itano' && sfx.playRocket) sfx.playRocket(); else { sfx.playCannon(); if ((w.id === 'shell' || w.type === 'meteor') && sfx.playShellWhistle) sfx.playShellWhistle(); }
         spawnMuzzleFlash(muzzleX, muzzleY, tank.aimAngle, w.color);
-        if (w.type === 'shell' && window.V7Vfx && window.V7Vfx.spawnShellCasing) window.V7Vfx.spawnShellCasing(state, tank, tank.aimAngle);
+        if (w.type === 'shell' && window.V7Vfx && window.V7Vfx.spawnShellCasing) window.V7Vfx.spawnShellCasing(state, tank, tank.aimAngle, economicQuality());
 
         // 4. ITANO CIRCUS ANIME MISSILE BARRAGE (7 curving homing micro-missiles!)
         if (w.type === 'itano') {
@@ -6448,7 +6467,7 @@ const sfx = new SoundFX();
         // Expanding muzzle blast ring & anime flare
         state.particles.push({ type: 'shockwave', x, y, r: 4, maxR: 28, life: 11, maxLife: 11, color: '#ffffff' });
         state.particles.push({ type: 'flare', x, y, r: 22, life: 9, maxLife: 9, color: '#ffffff', accent: color });
-        for (let i = 0; i < 20; i++) {
+        for (let i = 0; i < effectCount(20); i++) {
           const a = ang + (Math.random() - 0.5) * 0.75;
           const s = 2.8 + Math.random() * 7.5;
           state.particles.push({
@@ -6460,7 +6479,7 @@ const sfx = new SoundFX();
           });
         }
         // Gunpowder smoke puff from barrel
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < effectCount(6); i++) {
           const a = ang + (Math.random() - 0.5) * 0.6;
           const s = 0.8 + Math.random() * 2.2;
           state.particles.push({
@@ -6470,13 +6489,22 @@ const sfx = new SoundFX();
             color: 'rgba(203, 213, 225, 0.55)'
           });
         }
-        // Eject spinning glowing brass shell casing
-        state.particles.push({
-          type: 'casing', x: x - Math.cos(ang) * 14, y: y - 4,
-          vx: -Math.cos(ang) * 2.8 + (Math.random() - 0.5) * 1.4, vy: -5.2,
-          r: 3.2, rot: Math.random() * 3, vRot: (Math.random() - 0.5) * 0.45,
-          life: 48, maxLife: 48, color: '#fde047'
-        });
+
+      }
+
+      // Cosmetic only: a low, expanding dust skirt gives impacts a sense of weight.
+      // The same bounded effect is created locally on every LAN client.
+      function spawnImpactDust(x, y, radius, color) {
+        const count = effectCount(12);
+        for (let i = 0; i < count; i++) {
+          const side = i % 2 ? 1 : -1;
+          const speed = 1.2 + Math.random() * Math.min(4, radius / 16);
+          state.particles.push({type:'smoke', x, y, vx:side * speed,
+            vy:-0.35-Math.random()*1.2, r:4+Math.random()*radius*.09,
+            life:30+Math.random()*15, maxLife:45, color:'rgba(120, 113, 108, 0.48)'});
+        }
+        state.particles.push({type:'groundRing', x, y, r:3, maxR:radius*1.5,
+          life:22, maxLife:22, color});
       }
 
       function spawnFireworkCracklers(cx, cy, baseColor, count = 6) {
@@ -6518,6 +6546,8 @@ const sfx = new SoundFX();
 
         // Lock camera on exact impact point for ~1.35 seconds so player sees where strike landed!
         state.impactFocus = { x: cx, y: cy, timer: isMega ? 92 : 76 }; state.lastImpact = { x: cx, y: cy };
+
+        spawnImpactDust(cx, cy, radius, color);
 
         // 1. Anime 4-point Star Flare + Glowing Plasma Core + Impact Dome
         state.particles.push({ type: 'flare', x: cx, y: cy, r: radius * (isMega ? 1.9 : 1.35), life: 18, maxLife: 18, color: '#ffffff', accent: color });
@@ -6849,6 +6879,7 @@ const sfx = new SoundFX();
       // ============================================================
       function stepPhysics() {
         state.time++;
+        for (const t of state.tanks) t.visualVx = (t.visualVx || 0) * .7;
         upgradeStep();
         // Weather is cosmetic and moves independently on every device.
         for (const w of (economicQuality()?state.weather.slice(0,18):state.weather)) {
@@ -7174,26 +7205,8 @@ const sfx = new SoundFX();
           }
         }
 
-        // Particles & Floating texts
-        for (let i = state.particles.length - 1; i >= 0; i--) {
-          const pt = state.particles[i]; pt.life--;
-          if (pt.life <= 0) { state.particles.splice(i, 1); continue; }
-          if (pt.type === 'shockwave' || pt.type === 'core') pt.r += (pt.maxR - pt.r) * 0.22;
-          else if (pt.type === 'flare') { pt.r *= 0.91; }
-          else {
-            pt.x += pt.vx; pt.y += pt.vy;
-            if (pt.rot !== undefined && pt.vRot !== undefined) pt.rot += pt.vRot;
-            if (pt.type === 'casing' || pt.type === 'debris') {
-              pt.vy += 0.28;if(pt.type==='debris'&&pt.vy>0&&isSolid(pt.x,pt.y+pt.r)){pt.y-=pt.vy;pt.vy=0;pt.vx=0;pt.life=Math.min(pt.life,25);}
-              if (pt.type === 'debris' && pt.life % 4 === 0 && pt.life > 12) {
-                state.particles.push({ type: 'smoke', x: pt.x, y: pt.y, vx: state.wind * 0.3, vy: -0.4, r: pt.r * 0.85, life: 14, maxLife: 14, color: 'rgba(148,163,184,0.38)' });
-              }
-            }
-            if (pt.type === 'glitter') { pt.vy += 0.06; pt.vx *= 0.96; }
-            if (pt.type === 'fire' || pt.type === 'spark') { pt.vx *= 0.985; pt.r *= 0.96; }
-            if (pt.type === 'smoke') { pt.vx += state.wind * 0.025; pt.r *= 1.016; }
-          }
-        }
+        // Cosmetic particles use identical animation on the host and guests.
+        stepVisualParticles();
         for (let i = state.floatingTexts.length - 1; i >= 0; i--) { state.floatingTexts[i].y -= 0.8; state.floatingTexts[i].life--; if (state.floatingTexts[i].life <= 0) state.floatingTexts.splice(i, 1); }
 
         if (state.impactFocus.timer > 0) state.impactFocus.timer--;
@@ -7276,7 +7289,7 @@ const sfx = new SoundFX();
         if (nx < 28 || nx > WORLD_W - 28) return;
         for (let climb = 0; climb <= 42; climb++) {
           if (!isSolid(nx, t.y + 8 - climb) && !isSolid(nx, t.y - 4 - climb)&&!isSolid(nx+Math.sign(dx)*17,t.y+6-climb)) {
-            t.x = nx; t.y -= climb; t.fuel = Math.max(0, t.fuel - 0.85); t.wheelPhase += dx * 0.25;
+            t.x = nx; t.y -= climb; t.fuel = Math.max(0, t.fuel - 0.85); t.wheelPhase += dx * 0.25; t.visualVx = dx;
             document.getElementById('fuelFill').style.width = `${t.fuel}%`;
             if (state.time % 5 === 0) {
               state.particles.push({ type: 'smoke', x: t.x - Math.sign(dx) * 18, y: t.y + 4, vx: -dx * 0.4, vy: -0.6, r: 5, life: 16, maxLife: 16, color: 'rgba(203,213,225,0.45)' });
@@ -8311,7 +8324,8 @@ function spawnUpgradedExplosionExtras(state, cx, cy, radius, color = '#f97316', 
         const st = TANK_STYLES[(t.idx || 0) % TANK_STYLES.length];
         const INK = '#0d1117';
         const destroyed = t.hp !== undefined && t.hp <= 0;
-        const moving = !destroyed && Math.abs(t.vx || 0) > 0.2;
+        const visualVx = Math.abs(t.visualVx || 0) > 0.2 ? t.visualVx : (t.vx || 0);
+        const moving = !destroyed && Math.abs(visualVx) > 0.2;
         const face = Math.cos(t.aimAngle) >= 0 ? 1 : -1;
         const localAim = face === 1 ? (t.aimAngle - (t.slope || 0)) : (Math.PI - t.aimAngle + (t.slope || 0));
         const hurt = (t.hurtTimer || 0) > 0;
@@ -8549,11 +8563,11 @@ function spawnUpgradedExplosionExtras(state, cx, cy, radius, color = '#f97316', 
               const prog = ((tick * 0.04 + i * 0.2) % 1);
               ctx.globalAlpha = Math.sin(prog * Math.PI) * 0.65;
               ctx.fillStyle = '#c4a987';
-              ctx.beginPath(); ctx.arc(16 - prog * 82, -5 - Math.sin(prog * Math.PI) * 12, 7 + prog * 10, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(-Math.sign(visualVx * face) * (16 + prog * 66), -5 - Math.sin(prog * Math.PI) * 12, 7 + prog * 10, 0, Math.PI * 2); ctx.fill();
             }
             ctx.globalAlpha = 1;
           }
-          const bob = moving ? Math.sin(tick * 0.38) * 1.4 : Math.sin(tick * 0.08) * 0.3;
+          const bob = reducedMotion.matches ? 0 : (moving ? Math.sin(tick * 0.38) * 1.4 : Math.sin(tick * 0.08) * 0.3);
           drawTreads(t.wheelPhase || 0);
           ctx.save();
           ctx.translate(0, bob);
@@ -9226,11 +9240,13 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         // Glowing anime ribbon trail
         if (p.trail.length > 1) {
           ctx.globalCompositeOperation = 'lighter';
-          for (let i = 1; i < p.trail.length; i++) {
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          const trailStep = economicQuality() ? 2 : 1;
+          for (let i = 1; i < p.trail.length; i += trailStep) {
             ctx.strokeStyle = p.color;
             ctx.globalAlpha = (i / p.trail.length) * 0.85;
             ctx.lineWidth = (p.isMeteor ? 18 : 5) * (i / p.trail.length);
-            ctx.beginPath(); ctx.moveTo(p.trail[i - 1].x, p.trail[i - 1].y); ctx.lineTo(p.trail[i].x, p.trail[i].y); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(p.trail[Math.max(0, i - trailStep)].x, p.trail[Math.max(0, i - trailStep)].y); ctx.lineTo(p.trail[i].x, p.trail[i].y); ctx.stroke();
           }
           ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
         }
@@ -9369,11 +9385,14 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         if(pt.type==='spriteExplosion'){const im=projectileArt[pt.sprite];if(im&&im.complete&&im.naturalWidth){const stage=pt.life>14?[1080,180,500,420]:[1580,70,570,560];ctx.save();ctx.globalAlpha=Math.min(1,pt.life/7);spritePart(ctx,im,stage,pt.x-pt.r*1.2,pt.y-pt.r*1.7,pt.r*2.4,pt.r*2);ctx.restore();return;}}
         if(economicQuality()){
           const alpha=Math.max(0,Math.min(1,pt.life/(pt.maxLife||30)));ctx.save();ctx.globalAlpha=alpha*.6;ctx.fillStyle=pt.color;ctx.strokeStyle=pt.color;
-          if(pt.type==='shockwave'){ctx.lineWidth=2;ctx.beginPath();ctx.arc(pt.x,pt.y,Math.max(1,pt.r),0,Math.PI*2);ctx.stroke();}
+          if(pt.type==='shockwave'||pt.type==='groundRing'){ctx.lineWidth=2;ctx.beginPath();if(pt.type==='groundRing')ctx.ellipse(pt.x,pt.y,Math.max(1,pt.r),Math.max(1,pt.r*.24),0,0,Math.PI*2);else ctx.arc(pt.x,pt.y,Math.max(1,pt.r),0,Math.PI*2);ctx.stroke();}
           else {ctx.beginPath();ctx.arc(pt.x,pt.y,Math.max(1,Math.min(12,pt.r||3)),0,Math.PI*2);ctx.fill();}ctx.restore();return;
         }
         ctx.save(); const a = pt.life / pt.maxLife;
-        if (pt.type === 'shockwave') {
+        if (pt.type === 'groundRing') {
+          ctx.globalAlpha = a * 0.65; ctx.strokeStyle = pt.color; ctx.lineWidth = 2.5 * a;
+          ctx.beginPath(); ctx.ellipse(pt.x, pt.y, pt.r, Math.max(1, pt.r * .24), 0, 0, Math.PI * 2); ctx.stroke();
+        } else if (pt.type === 'shockwave') {
           ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = pt.color; ctx.globalAlpha = a; ctx.lineWidth = 4.5 * a;
           ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.stroke();
         } else if (pt.type === 'core') {

@@ -106,3 +106,12 @@ Automated feature checks: `TANK_GAME_TEST=six-features.cjs python3 tests/run-gam
 
 ## Version 1.4 — compact lobby and defensive tools
 Protocol 4 requires updating every LAN device. Options now contain Sound, Controls and Performance only. Empty seats default to Medium Computer with inline team/difficulty controls; the host can also edit an approved seat after adding it. Camera zoom-out and panning allow intentional space beyond world edges. Shield and Repair each have one use: Shield reduces damage without healing, expires at the start of the second owner turn after casting; Repair adds up to 35 HP without granting or refreshing Shield.
+
+## 1.6.1 — Battle effects polish
+
+- Muzzle sparks and smoke scale with the selected quality level. Cannon casings use the existing breech animation and its economic-mode budget rather than a second duplicate casing.
+- Impacts gain an expanding ground ring and drifting dust. LAN guests see these effects once per impact, along with a restrained flash and shake outside economic mode. Guest particles now animate with the same cosmetic rules as the host.
+- Guest tracks follow the interpolated tank movement instead of jumping on network updates; moving dust trails behind the direction of travel. Projectile ribbons have rounded joins, and reduced-motion mode suppresses hull bobbing.
+- These are cosmetic changes: weapon damage, collision, terrain and the network protocol are unchanged. Low quality still reduces effects; hardware performance and Android WebView should be checked on real devices.
+
+Run `TANK_GAME_TEST=visual-effects.cjs python3 tests/run-game.py` for the effects regression, in addition to the existing server and game tests.
