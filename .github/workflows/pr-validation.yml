@@ -26,7 +26,7 @@ jobs:
           npm ci --prefix tests --ignore-scripts
           bash tests/run.sh
           python3 tests/run-game.py
-          for test in climb-ai.cjs climb-network.cjs wind-charge.cjs battle-polish.cjs visual-effects.cjs utility-network.cjs team-protection.cjs fall-turn-cue.cjs six-features.cjs shared-seats.cjs navigation-terrain.cjs new-arenas-weapons.cjs; do
+          for test in climb-ai.cjs climb-network.cjs wind-charge.cjs battle-polish.cjs visual-effects.cjs utility-network.cjs team-protection.cjs fall-turn-cue.cjs six-features.cjs shared-seats.cjs navigation-terrain.cjs new-arenas-weapons.cjs timing-tracks-boundaries.cjs bot-smoke.cjs timing-boundary-network.cjs; do
             TANK_GAME_TEST="$test" python3 tests/run-game.py
           done
           TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py

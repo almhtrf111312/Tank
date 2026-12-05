@@ -5724,7 +5724,7 @@ const sfx = new SoundFX();
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=7;
+      const PROTOCOL=8;
       const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35,ricochet:28};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
@@ -5793,7 +5793,7 @@ const sfx = new SoundFX();
       }
       function encodeTerrain(){let bit=0,count=0;const runs=[];for(const pixel of solidMask){if(pixel!==bit){runs.push(count);count=0;bit=pixel;}count++;}runs.push(count);return runs;}
       function loadTerrain(runs){let offset=0,bit=0;for(const n of runs){if(!Number.isInteger(n)||n<0||offset+n>solidMask.length)throw Error('لقطة أرض غير صالحة');solidMask.fill(bit,offset,offset+n);offset+=n;bit^=1;}if(offset!==solidMask.length)throw Error('لقطة أرض غير مكتملة');const pixels=tCtx.getImageData(0,0,WORLD_W,WORLD_H);for(let i=0;i<solidMask.length;i++)if(!solidMask[i])pixels.data[i*4+3]=0;tCtx.putImageData(pixels,0,0);}
-      function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon,targetIdx:t.targetIdx??-1,teleportSafe:!!t.teleportSafe,friendlyFallSafe:!!t.friendlyFallSafe};if(ammo)pose.ammo={...t.ammo};return pose;}
+      function tankPose(t,ammo=true){const pose={x:+t.x.toFixed(2),y:+t.y.toFixed(2),vx:t.vx,vy:t.vy,hp:t.hp,shield:t.shield,slope:t.slope,fuel:t.fuel,isAI:!!t.isAI,aimAngle:t.aimAngle,weaponId:t.selectedWeapon,selectedWeapon:t.selectedWeapon,targetIdx:t.targetIdx??-1,teleportSafe:!!t.teleportSafe,friendlyFallSafe:!!t.friendlyFallSafe};if(ammo)pose.ammo={...t.ammo};return pose;}
       function decodeAmmo(ammo){return Object.fromEntries(Object.entries(ammo||{}).map(([k,v])=>[k,v===null?Infinity:v]));}
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
       let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
@@ -5814,7 +5814,7 @@ const sfx = new SoundFX();
         for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.kind==='ricochetBounce'){if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);spawnRicochetSparks(effect.x,effect.y);continue;}if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.smokeClouds=msg.smokeClouds||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
-        if(!msg.done && state.phase==='aim' && (full || state.turnSeq!==oldTurnSeq))showWindNotice(state.wind);
+        if(!msg.done && state.phase==='aim' && (full || state.turnSeq!==oldTurnSeq)){showWindNotice(state.wind);const tank=state.tanks[state.activeIdx];if(tank)showToast(isLocalTurn()?`🎯 دورك الآن! (${tank.name})`:`⏳ دور ${tank.name}${tank.isAI?' · كمبيوتر':''}`,tank.color);}
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
         else {state.gameOver=false;el('gameOverModal').classList.add('hidden');if(oldPhase!==state.phase||final)focusCameraOn(state.tanks[state.activeIdx].x,state.tanks[state.activeIdx].y);}
       }
@@ -5847,7 +5847,8 @@ const sfx = new SoundFX();
           else if(w.type!=='teleport'){
             t.recoil=10;t.smokeTimer=95;
             if(w.type==='itano')sfx.playRocket();else sfx.playCannon();
-            spawnMuzzleFlash(msg.x+Math.cos(msg.aimAngle)*30,msg.y-10+Math.sin(msg.aimAngle)*30,msg.aimAngle,w.color);
+            const origin=turretOrigin({...t,x:msg.x,y:msg.y,slope:msg.slope});
+            spawnMuzzleFlash(origin.x+Math.cos(msg.aimAngle)*30,origin.y+Math.sin(msg.aimAngle)*30,msg.aimAngle,w.color);
             if(w.type==='shell'&&window.V7Vfx?.spawnShellCasing)window.V7Vfx.spawnShellCasing(state,{...t,x:msg.x,y:msg.y},msg.aimAngle,economicQuality());
           }
           return;
@@ -6316,7 +6317,7 @@ const sfx = new SoundFX();
         focusCameraOn(tank.x, tank.y);
 
         if (config.mode === 'p2p' && net.active) {
-          showToast(isLocalTurn() ? `🎯 دورك الآن! (${tank.name})` : `⏳ دور الخصم...`, tank.color);
+          showToast(isLocalTurn() ? `🎯 دورك الآن! (${tank.name})` : `⏳ دور ${tank.name}${tank.isAI?' · كمبيوتر':''}`, tank.color);
         } else {
           showToast(`🎯 دور ${tank.name}!`, tank.color);
         }
@@ -6382,6 +6383,9 @@ const sfx = new SoundFX();
         else if (id === 'shield'||id==='heal') showToast('اضغط إطلاق لتفعيل '+getWeapon(id).name);
       }
 
+      // Tank position is the hull centre; its turret is above the tracks in
+      // local coordinates, including while the tracks grip a ceiling.
+      function turretOrigin(tank){const a=tank.slope||0;return {x:tank.x+Math.sin(a)*10,y:tank.y-Math.cos(a)*10};}
       function fireWeapon(powerRatio, targetX = null, fromNet = false) {
         if (state.phase !== 'aim' || state.turnFired) return;
         const tank = state.tanks[state.activeIdx];
@@ -6400,7 +6404,7 @@ const sfx = new SoundFX();
           return;
         }
 
-        if(w.type==='teleport'){const tx=Math.max(30,Math.min(WORLD_W-30,tank.teleportX??targetX??state.pointer.worldX)),ty=Math.max(30,Math.min(WORLD_H-40,tank.teleportY??state.pointer.worldY));if([[0,0],[-18,-10],[18,-10],[-18,10],[18,10]].some(([x,y])=>isSolid(tx+x,ty+y))){state.awaitingShot=false;if(fromNet){state.turnFired=true;finishShootingPhase(30);}showToast('اختر مكاناً فارغاً للانتقال');return;}tank.x=tx;tank.y=ty;tank.vx=tank.vy=0;tank.teleportSafe=true;tank.teleportX=tank.teleportY=undefined;tank.ammo.teleport--;state.turnFired=true;state.phase='settle';state.settleTimer=80;state.settleDeadline=state.time+240;return;}
+        if(w.type==='teleport'){const tx=Math.max(30,Math.min(WORLD_W-30,tank.teleportX??targetX??state.pointer.worldX)),ty=Math.max(30,Math.min(WORLD_H-40,tank.teleportY??state.pointer.worldY));if([[0,0],[-18,-10],[18,-10],[-18,10],[18,10]].some(([x,y])=>isSolid(tx+x,ty+y))){state.awaitingShot=false;if(fromNet){state.turnFired=true;finishShootingPhase(30);}showToast('اختر مكاناً فارغاً للانتقال');return;}tank.x=tx;tank.y=ty;tank.vx=tank.vy=0;tank.teleportSafe=true;tank.teleportX=tank.teleportY=undefined;tank.ammo.teleport--;state.turnFired=true;state.phase='settle';state.settleTimer=tank.isAI?120:80;state.settleDeadline=state.time+state.settleTimer+180;return;}
         if (config.mode === 'p2p') checkpointLanShot();
         state.turnFired = true;state.shotDamage={};state.tanks.forEach(t=>t.friendlyFallSafe=!!friendlyTo(t,tank.idx));haptic(12);
         if (isFinite(tank.ammo[w.id])) tank.ammo[w.id]--;
@@ -6409,8 +6413,9 @@ const sfx = new SoundFX();
 
         if (w.callout) showAnimeCallout(w.callout, w.color);
 
-        const muzzleX = tank.x + Math.cos(tank.aimAngle) * 30;
-        const muzzleY = tank.y - 10 + Math.sin(tank.aimAngle) * 30;
+        const origin=turretOrigin(tank);
+        const muzzleX = origin.x + Math.cos(tank.aimAngle) * 30;
+        const muzzleY = origin.y + Math.sin(tank.aimAngle) * 30;
 
         // 1. SHIELD & NANO REPAIR
         if (w.type === 'shield'||w.type==='heal') {
@@ -6490,7 +6495,7 @@ const sfx = new SoundFX();
 
       function traceBeam(tank, angle, weapon) {
         const dx = Math.cos(angle), dy = Math.sin(angle);
-        const x = tank.x + dx * 28, y = tank.y - 10 + dy * 28;
+        const origin=turretOrigin(tank),x=origin.x+dx*28, y=origin.y+dy*28;
         let distance = weapon.range;
         if (dx > 0) distance = Math.min(distance, (WORLD_W - x) / dx);
         if (dx < 0) distance = Math.min(distance, -x / dx);
@@ -6731,7 +6736,7 @@ const sfx = new SoundFX();
           const used=state.shotDamage[tank.idx]||0;dmg=Math.min(dmg,Math.max(0,cap-used));
           if(dmg<=0)return;state.shotDamage[tank.idx]=used+dmg;
         }
-        tank.wallGrip=0; // A hit breaks the tracks' hold; ordinary gravity and fall damage resume.
+        tank.wallGrip=0; tank.surfaceGrip=false; tank.surfaceAngle=undefined; // A hit releases the tracks and allows a real fall.
         tank.hp = Math.max(0, tank.hp - dmg);
         if(tank.idx===net.localTankIdx || config.mode!=='p2p')haptic(18);
         tank.hurtTimer = 24;
@@ -6835,10 +6840,13 @@ const sfx = new SoundFX();
 
       function finishShootingPhase(frames = 68) {
         if(config.mode==='p2p' && net.role==='host' && state.phase==='aim' && !state.turnFired)sendNet({type:'ENVIRONMENT',turnSeq:state.turnSeq});
+        const hadImpact=!!state.lastImpact || state.impactFocus.timer>0;
         evaluateShotHighlights();
         state.phase = 'settle';
-        state.settleTimer = frames;
-        state.settleDeadline = state.time + frames + 180;
+        const hold = state.tanks[state.activeIdx]?.isAI ? Math.max(120, frames) : frames;
+        if(state.tanks[state.activeIdx]?.isAI && hadImpact) state.impactFocus={...state.impactFocus,timer:Math.max(125,state.impactFocus.timer)};
+        state.settleTimer = hold;
+        state.settleDeadline = state.time + hold + 180;
       }
 
       // ============================================================
@@ -6853,10 +6861,25 @@ const sfx = new SoundFX();
         return state.wind * 0.045 * ({drill:0.45, blackhole:0.45, plasma:0.65}[type] ?? 1);
       }
 
+      // The segmented rails mark an indestructible arena boundary. The invisible
+      // gaps are also reflective so a projectile cannot escape between the plates.
+      function reflectArenaStep(p, x, y) {
+        let hit=false;
+        if(x<0 || x>=WORLD_W){p.vx=(x<0?1:-1)*Math.abs(p.vx)*.9;x=Math.max(.1,Math.min(WORLD_W-.1,x));hit=true;}
+        if(y<0 || y>=WORLD_H){p.vy=(y<0?1:-1)*Math.abs(p.vy)*.9;y=Math.max(.1,Math.min(WORLD_H-.1,y));hit=true;}
+        p.x=x;p.y=y;return hit;
+      }
+      function recordArenaBounce(p){
+        spawnRicochetSparks(p.x,p.y);
+        if(config.mode==='p2p' && net.role==='host'){
+          state.netImpacts.push({id:++state.impactSerial,x:p.x,y:p.y,radius:12,color:p.color,kind:'ricochetBounce',weaponId:p.weapon.id,time:state.time});
+          state.netImpacts=state.netImpacts.slice(-16);
+        }
+      }
       function traceShot(tank, weapon, angle, power, target, drawDot = null) {
         const speed = shotSpeed(weapon, power), wind = shotWind(weapon.type);
         const dx = Math.cos(angle), dy = Math.sin(angle);
-        let x = tank.x + dx * 30, y = tank.y - 10 + dy * 30;
+        const origin=turretOrigin(tank);let x=origin.x+dx*30,y=origin.y+dy*30;
         let vx = dx * speed, vy = dy * speed;
         for (let age = 1; age <= (drawDot ? 54 : 220); age++) {
           vx += wind;
@@ -6864,8 +6887,12 @@ const sfx = new SoundFX();
           if (weapon.type === 'mirv' && age > 16 && vy > 0.6) break;
           const steps = Math.max(1, Math.ceil(Math.hypot(vx, vy) / 3.5));
           for (let i = 0; i < steps; i++) {
-            x += vx / steps;
-            y += vy / steps;
+            const nx=x+vx/steps,ny=y+vy/steps;
+            if(nx<0||nx>=WORLD_W||ny<0||ny>=WORLD_H){
+              const probe={x,y,vx,vy};reflectArenaStep(probe,nx,ny);
+              ({x,y,vx,vy}=probe);break;
+            }
+            x=nx;y=ny;
             if (age > 5 && target?.hp > 0 && Math.hypot(target.x - x, target.y - 6 - y) < 22)
               return {x, y, hit:true};
             if ((age > 5 && Math.hypot(tank.x - x, tank.y - 6 - y) < 22) || isSolid(x, y))
@@ -6948,7 +6975,7 @@ const sfx = new SoundFX();
         }
         if(weapon==='kame')plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);
         else if(!['shell','shield','heal','teleport','meteor','itano','smoke_screen'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,level,getWeapon(weapon)));}
-        ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?38:(med?48:60)};updateWeaponHUD();
+        ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:120};updateWeaponHUD();
       }
 
       // ============================================================
@@ -6985,7 +7012,7 @@ const sfx = new SoundFX();
         if (state.pendingBeam) {
           const pb = state.pendingBeam;
           pb.timer--;
-          const mx = pb.tank.x + Math.cos(pb.angle) * 28, my = pb.tank.y - 10 + Math.sin(pb.angle) * 28;
+          const origin=turretOrigin(pb.tank),mx=origin.x+Math.cos(pb.angle)*28, my=origin.y+Math.sin(pb.angle)*28;
           // Swirling energy sucked into the barrel
           for (let i = 0; i < 3; i++) {
             const a = Math.random() * Math.PI * 2, d = 35 + Math.random() * 55;
@@ -7069,7 +7096,7 @@ const sfx = new SoundFX();
         if (state.phase === 'aim' && !state.turnFired && activeTank && activeTank.isAI && state.aiState) {
           const ai = state.aiState;
           const delta = ai.targetAngle - activeTank.aimAngle;
-          activeTank.aimAngle += Math.atan2(Math.sin(delta), Math.cos(delta)) * 0.17;
+          activeTank.aimAngle += Math.atan2(Math.sin(delta), Math.cos(delta)) / Math.max(1, ai.timer);
           if (ai.timer === 1) activeTank.aimAngle = ai.targetAngle;
           ai.timer--;
           if (ai.timer <= 0) {
@@ -7094,11 +7121,15 @@ const sfx = new SoundFX();
             continue;
           }
           t.wheelPhase+=t.vx*.18;
-          if(t.wallGrip && (Math.abs(t.vx)>1 || Math.abs(t.vy)>1 || !wallContact(t,t.wallGrip)))t.wallGrip=0;
-          if(t.wallGrip){
+          if(t.surfaceGrip && (Math.abs(t.vx)>1 || Math.abs(t.vy)>1)){t.surfaceGrip=false;t.surfaceAngle=undefined;t.wallGrip=0;}
+          if(t.surfaceGrip){
+            const a=(t.surfaceAngle||0)+Math.PI/2;
+            let supported=false;for(let r=9;r<=19;r+=2)if(isSolid(t.x+Math.cos(a)*r,t.y+Math.sin(a)*r)){supported=true;break;}
+            if(!supported){t.surfaceGrip=false;t.surfaceAngle=undefined;t.wallGrip=0;}
+          }
+          if(t.surfaceGrip){
             t.vx=0;t.vy=0;t.wasGrounded=true;t.airFrames=0;t.airDrop=0;t.airStartY=NaN;
-            const normal=getSurfaceNormal(t.x+t.wallGrip*16,t.y+10,10);
-            const desired=normal.x*t.wallGrip < -.08 ? Math.atan2(normal.x,-normal.y) : -t.wallGrip*Math.PI/2;
+            const desired=t.surfaceAngle||0;
             t.slope+=Math.atan2(Math.sin(desired-t.slope),Math.cos(desired-t.slope))*.3;
             if(t.toppledFrames>0)t.toppledFrames--;
             continue;
@@ -7153,6 +7184,9 @@ const sfx = new SoundFX();
         for (let i = state.projectiles.length - 1; i >= 0; i--) {
           const p = state.projectiles[i];
           p.age++;
+          // Limit pathological homing loops while still keeping all shots in the arena.
+          if(p.age>900 && p.fuse===undefined){onProjectileImpact(p);state.projectiles.splice(i,1);continue;}
+          if((p.x<0||p.x>=WORLD_W||p.y<0||p.y>=WORLD_H) && reflectArenaStep(p,p.x,p.y))recordArenaBounce(p);
           p.trail.push({ x: p.x, y: p.y });
           if (p.trail.length > (economicQuality()?6:p.weapon.type === 'itano'?16:10)) p.trail.shift();
           if (window.V7Vfx && window.V7Vfx.spawnProjectileTrailVfx) window.V7Vfx.spawnProjectileTrailVfx(state, p, state.time, economicQuality());
@@ -7220,6 +7254,7 @@ const sfx = new SoundFX();
 
           for (let s = 0; s < steps; s++) {
             const nx = p.x + p.vx / steps, ny = p.y + p.vy / steps;
+            if(nx<0||nx>=WORLD_W||ny<0||ny>=WORLD_H){reflectArenaStep(p,nx,ny);recordArenaBounce(p);break;}
             // Direct tank hit
             if (p.age > 5) {
               let directTank = null;
@@ -7269,7 +7304,7 @@ const sfx = new SoundFX();
           }
 
           if (removed) { state.projectiles.splice(i, 1); continue; }
-          if (p.x < -160 || p.x > WORLD_W + 160 || p.y > WORLD_H + 80) state.projectiles.splice(i, 1);
+          // Boundary reflection above keeps every ballistic projectile inside the arena.
         }
 
         // Update Firework Cracklers (مفرقعات تنفجر بوميض ملون!)
@@ -7409,59 +7444,41 @@ const sfx = new SoundFX();
         }
         return false;
       }
+      // Follow the terrain contour in the direction of the tracks, even beyond vertical.
+      // A small circular clearance keeps the hull in empty space; support must remain
+      // within track reach so movement cannot bridge empty gaps.
       function moveTank(t, dx) {
-        if(t.toppledFrames>0 || !dx)return;
-        const dir=Math.sign(dx),speed=Math.abs(dx),nx=t.x+dx;
-        if(nx<28||nx>WORLD_W-28)return;
-        let moved=false;
-        if(t.wallGrip && !wallContact(t,t.wallGrip))t.wallGrip=0;
-        // Gripping a wall: toward it climbs, away from it descends. At the lip,
-        // move across until the centre of the tracks has solid ground beneath it.
-        if(t.wallGrip){
-          const wall=t.wallGrip;
-          if(dir===wall){
-            if(isSolid(t.x+wall*17,t.y+5)){
-              if(!isSolid(t.x,t.y-28-speed)){t.y-=speed;moved=true;}
-            }else if(!isSolid(nx,t.y-6) && !isSolid(nx,t.y+5)){
-              t.x=nx;moved=true;
-              if(isSolid(t.x,t.y+13))t.wallGrip=0;
-            }
-          }else if(isSolid(t.x,t.y+13)){
-            t.wallGrip=0;
-          }else if(!isSolid(t.x,t.y+11+speed)){
-            t.y+=speed;moved=true;
-          }else{
-            t.wallGrip=0;
+        if(t.toppledFrames>0 || !dx || t.fuel<=0)return;
+        const grounded=isSolid(t.x,t.y+13) && Math.abs(t.vy)<1.5;
+        if(!t.surfaceGrip && !t.wallGrip && !grounded)return;
+        const speed=Math.min(Math.abs(dx),t.fuel*2),dir=Math.sign(dx);
+        let angle=Number.isFinite(t.surfaceAngle)?t.surfaceAngle:(t.wallGrip?-t.wallGrip*Math.PI/2:Math.max(-1.4,Math.min(1.4,t.slope||0)));
+        const wrap=v=>Math.atan2(Math.sin(v),Math.cos(v));
+        let best=null,baseline=0;
+        for(let k=0;k<12;k++){const a=k*Math.PI/6;if(isSolid(t.x+Math.cos(a)*9,t.y+Math.sin(a)*9))baseline++;}
+        for(let i=-12;i<=12;i++){
+          const travel=angle+i*Math.PI/24;
+          const x=t.x+dir*speed*Math.cos(travel),y=t.y+dir*speed*Math.sin(travel);
+          if(x<28||x>WORLD_W-28||y<12||y>WORLD_H-12)continue;
+          let blocked=0;
+          for(let k=0;k<12;k++){const a=k*Math.PI/6;if(isSolid(x+Math.cos(a)*9,y+Math.sin(a)*9))blocked++;}
+          // Spawn and landing may slightly overlap a steep surface; allow only
+          // moves that maintain or reduce that overlap, never deeper into rock.
+          if(blocked>baseline)continue;
+          // Search nearby contact directions. Prefer a continuous track orientation.
+          for(let j=-8;j<=8;j++){
+            const surface=travel+j*Math.PI/36, down=surface+Math.PI/2;
+            let distance=0;
+            for(let r=10;r<=17;r+=1){if(isSolid(x+Math.cos(down)*r,y+Math.sin(down)*r)){distance=r;break;}}
+            if(!distance)continue;
+            const score=blocked*2+Math.abs(i)*.18+Math.abs(j)*.055+Math.abs(distance-12)*.08;
+            if(!best||score<best.score)best={x,y,angle:surface,score};
           }
         }
-        if(!t.wallGrip && !moved){
-          const onGround=isSolid(t.x,t.y+13) && Math.abs(t.vy)<1.5;
-          const front=nx+dir*17;
-          if(onGround && isSolid(front,t.y+6)){
-            t.wallGrip=dir;
-            if(!isSolid(t.x,t.y-28-speed)){t.y-=speed;moved=true;}
-          }else{
-            for(let climb=0;climb<=4;climb++){
-              if(!isSolid(nx,t.y+8-climb)&&!isSolid(nx,t.y-4-climb)&&!isSolid(front,t.y+6-climb)){
-                const foot=t.y-climb+12;
-                // Follow small downward steps; on a sharp edge, grip the side rather than falling.
-                let drop=0;while(drop<=6&&!isSolid(nx,foot+drop))drop++;
-                const oldX=t.x,oldY=t.y;
-                t.x=nx;t.y-=climb;
-                if(onGround && drop<=6)t.y+=Math.max(0,drop-1);
-                else if(onGround){
-                  if(wallContact(t,-dir))t.wallGrip=-dir;
-                  else {t.x=oldX;t.y=oldY;break;} // No surface to grip: stop at the edge.
-                }
-                moved=true;break;
-              }
-            }
-          }
-        }
-        if(!moved)return;
-        t.vy=t.wallGrip?0:t.vy;
-        // Vertical travel is slower but economical enough for tall walls.
-        t.fuel=Math.max(0,t.fuel-(t.wallGrip ? .2 : .85));t.wheelPhase+=dx*.25;t.visualVx=dx;
+        if(!best)return;
+        t.x=best.x;t.y=best.y;t.surfaceGrip=true;t.surfaceAngle=wrap(best.angle);
+        t.wallGrip=Math.abs(Math.sin(t.surfaceAngle))>.45?(Math.sin(t.surfaceAngle)<0?1:-1):0;
+        t.vx=t.vy=0;t.fuel=Math.max(0,t.fuel-speed*.5);t.wheelPhase+=dx*.25;t.visualVx=dx;
         document.getElementById('fuelFill').style.width=`${t.fuel}%`;
         if(state.time%5===0)state.particles.push({type:'smoke',x:t.x-dir*18,y:t.y+4,vx:-dx*.4,vy:-.6,r:5,life:16,maxLife:16,color:'rgba(203,213,225,.45)'});
       }
@@ -7519,6 +7536,7 @@ const sfx = new SoundFX();
           ctx.fillRect(0,WORLD_H - 1,WORLD_W,Math.max(WORLD_H,vh / state.camera.zoom));
         }
         ctx.drawImage(terrainCanvas, 0, 0);
+        drawArenaRails();
 
         // Sky Portals (Anime Magic Circle)
         for (const pt of state.portals) drawPortal(pt);
@@ -7532,7 +7550,7 @@ const sfx = new SoundFX();
         // Laser charge glow
         if (state.pendingBeam) {
           const pb = state.pendingBeam, ratio = 1 - pb.timer / pb.maxTimer;
-          const mx = pb.tank.x + Math.cos(pb.angle) * 28, my = pb.tank.y - 10 + Math.sin(pb.angle) * 28;
+          const origin=turretOrigin(pb.tank),mx=origin.x+Math.cos(pb.angle)*28, my=origin.y+Math.sin(pb.angle)*28;
           ctx.save(); ctx.globalCompositeOperation = 'lighter';
           const g = ctx.createRadialGradient(mx, my, 2, mx, my, 7 + ratio * 8);
           g.addColorStop(0, '#ffffff'); g.addColorStop(0.4, '#38bdf8'); g.addColorStop(1, 'rgba(56,189,248,0)');
@@ -8731,7 +8749,7 @@ function spawnUpgradedExplosionExtras(state, cx, cy, radius, color = '#f97316', 
         }
 
         ctx.save();
-        ctx.translate(t.x, t.y + 13);
+        ctx.translate(t.x-Math.sin(t.slope||0)*13, t.y+Math.cos(t.slope||0)*13);
         ctx.rotate(t.slope || 0);
         ctx.scale(scale * face, scale);
 
@@ -9321,7 +9339,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         // Upgraded Hexagonal Energy Shield Dome matched to tank color
         if (t.shield > 0) {
           ctx.save();
-          ctx.translate(t.x, t.y + 13);
+          ctx.translate(t.x-Math.sin(t.slope||0)*13, t.y+Math.cos(t.slope||0)*13);
           ctx.rotate(t.slope || 0);
           ctx.scale(0.56, 0.56);
           const cx0 = 2, cy0 = -1, rx = 92, ry = 104;
@@ -9425,7 +9443,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         }
         if (w.type === 'shield') return;
 
-        const cx = t.x + Math.cos(t.aimAngle) * 60, cy = t.y - 10 + Math.sin(t.aimAngle) * 60;
+        const origin=turretOrigin(t),cx=origin.x+Math.cos(t.aimAngle)*60,cy=origin.y+Math.sin(t.aimAngle)*60;
         ctx.save();
         ctx.strokeStyle = w.color; ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.stroke();
@@ -9443,6 +9461,20 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
             ctx.beginPath(); ctx.arc(x, y, Math.max(1.35, 3.1 - age * 0.035), 0, Math.PI * 2); ctx.fill();
           });
         }
+        ctx.restore();
+      }
+
+      function drawArenaRails(){
+        ctx.save();ctx.lineCap='round';
+        // Distinct anchored plates, not a continuous wall; their gaps retain an
+        // invisible safety boundary for projectile reflection.
+        function plate(x1,y1,x2,y2){
+          ctx.strokeStyle='#263647';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+          ctx.strokeStyle='#91bac8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+          ctx.fillStyle='#f6ca76';for(const [x,y] of [[x1,y1],[x2,y2]]){ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();}
+        }
+        for(let x=45;x<WORLD_W-50;x+=185)plate(x,5,Math.min(x+105,WORLD_W-45),5);
+        for(let y=55;y<WORLD_H-40;y+=165){plate(5,y,5,Math.min(y+95,WORLD_H-40));plate(WORLD_W-5,y,WORLD_W-5,Math.min(y+95,WORLD_H-40));}
         ctx.restore();
       }
 
@@ -9690,7 +9722,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
           : state.gameOver ? 'انتهت المعركة'
           : state.awaitingShot ? 'جارٍ مزامنة الإطلاق'
           : state.phase !== 'aim' || state.turnFired ? 'جارٍ تنفيذ الهجمة'
-          : tank.isAI ? 'دور الكمبيوتر'
+          : tank.isAI ? 'دور الكمبيوتر · '+tank.name
           : config.mode === 'p2p' ? (isLocalTurn() ? 'دورك' : 'دور الخصم')
           : ('دور '+tank.name);
         const statusEl = document.getElementById('turnStatus');
@@ -9803,7 +9835,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         if (sfx && sfx.playAimTick) sfx.playAimTick();
         const t = state.tanks[state.activeIdx];
         const picked=state.tanks.filter(other=>other.hp>0&&other.team!==t.team).sort((a,b)=>Math.hypot(a.x-wx,a.y-wy)-Math.hypot(b.x-wx,b.y-wy))[0];if(picked&&Math.hypot(picked.x-wx,picked.y-wy)<65)t.targetIdx=picked.idx;
-        t.aimAngle = Math.atan2(wy - (t.y - 10), wx - t.x);
+        const origin=turretOrigin(t);t.aimAngle = Math.atan2(wy-origin.y,wx-origin.x);
         if (config.mode === 'p2p' && net.connected) {
           const now = performance.now();
           const syncGap = 75;
