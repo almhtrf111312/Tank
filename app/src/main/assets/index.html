@@ -6873,7 +6873,7 @@ const sfx = new SoundFX();
         return {left,right,top,plates};
       })();
       // Returns bounce/escape only when crossing the outer rail plane. A gap
-      // ends the shot without damage; there is no invisible reflective wall.
+      // lets the shot leave without damage; there is no invisible reflective wall.
       function arenaProjectileStep(p,x,y){
         let crossing=null;
         const check=(axis,at,from,to,otherFrom,otherTo)=>{
@@ -7219,6 +7219,13 @@ const sfx = new SoundFX();
           if (p.trail.length > (economicQuality()?6:p.weapon.type === 'itano'?16:10)) p.trail.shift();
           if (window.V7Vfx && window.V7Vfx.spawnProjectileTrailVfx) window.V7Vfx.spawnProjectileTrailVfx(state, p, state.time, economicQuality());
 
+          // Once a shot escapes through a gap, show it travelling outward briefly;
+          // disable homing and collision so it cannot turn back or deal damage.
+          if(p.escapedArena){
+            p.x+=p.vx;p.y+=p.vy;p.escapeAge=(p.escapeAge||0)+1;
+            if(p.x<ARENA_RAILS.left-80||p.x>ARENA_RAILS.right+80||p.y<ARENA_RAILS.top-80||p.y>WORLD_H+80||p.escapeAge>=60)state.projectiles.splice(i,1);
+            continue;
+          }
           if (p.fuse !== undefined) {
             if (p.attachedTank) {
               p.x = p.attachedTank.x + p.offsetX;
@@ -7284,7 +7291,7 @@ const sfx = new SoundFX();
             const nx = p.x + p.vx / steps, ny = p.y + p.vy / steps;
             if(nx<ARENA_RAILS.left||nx>ARENA_RAILS.right||ny<ARENA_RAILS.top){
               const crossing=arenaProjectileStep(p,nx,ny);
-              if(crossing==='escape'){removed=true;break;}
+              if(crossing==='escape'){p.x=nx;p.y=ny;p.escapedArena=true;break;}
               if(crossing==='bounce'){recordArenaBounce(p);break;}
             }
             // Direct tank hit

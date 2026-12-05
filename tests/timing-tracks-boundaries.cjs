@@ -58,13 +58,19 @@ for(const type of ['shell','itano','drill','ricochet','smoke_screen'])for(const 
   flat();a.terrain().fill(0);a.state.tanks.forEach((tank,i)=>{tank.x=500+i*300;tank.y=500;});
   const shot={weapon:a.getWeapon(type),x:side==='left'?-79:side==='right'?1679:(hit?80:190),y:side==='top'?-239:(hit?200:120),vx:side==='left'?-8:side==='right'?8:0,vy:side==='top'?-8:0,ownerIdx:0,age:10,trail:[],bouncesLeft:1,homingDelay:999,color:'#fff'};
   a.state.phase='firing';a.state.turnFired=true;a.state.projectiles=[shot];const hp=a.state.tanks.map(t=>t.hp),mask=a.mask();a.stepPhysics();
-  assert.equal(a.state.projectiles.length,hit?1:0,`${type} ${side} ${hit?'plate reflects':'gap escapes'}`);
+  assert.equal(a.state.projectiles.length,1,`${type} ${side} remains visible immediately after crossing`);
   assert.deepEqual(a.state.tanks.map(t=>t.hp),hp);assert.equal(a.mask(),mask);
   if(hit){
     if(side==='left')assert.ok(shot.vx>0);if(side==='right')assert.ok(shot.vx<0);if(side==='top')assert.ok(shot.vy>0);
     assert.equal(shot.bouncesLeft,1,'arena bounce does not consume terrain ricochet');
     if(side!=='top')assert.ok(Math.abs(Math.abs(shot.vx)-7.2)<1e-8,'normal component loses ten percent');
     else assert.ok(Math.abs(shot.vx)<1e-8,'tangential component remains unchanged');
+  }else{
+    assert.equal(shot.escapedArena,true,'gap crossing continues outward');
+    if(side==='left')assert.ok(shot.x<-80&&shot.vx<0);if(side==='right')assert.ok(shot.x>1680&&shot.vx>0);if(side==='top')assert.ok(shot.y<-240&&shot.vy<0);
+    for(let i=0;i<61&&a.state.projectiles.length;i++)a.stepPhysics();
+    assert.equal(a.state.projectiles.length,0,'escaped shot is cleaned up');
+    assert.deepEqual(a.state.tanks.map(t=>t.hp),hp);assert.equal(a.mask(),mask);
   }
 }
 // The former world edges are now well inside the rail planes.
