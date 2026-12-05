@@ -21,7 +21,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - uses: android-actions/setup-android@v3
       - name: Run server and game tests
         run: |
           npm ci --prefix tests --ignore-scripts
@@ -33,5 +32,5 @@ jobs:
           TANK_FAKE_CLOCK=1 TANK_GAME_TEST=lan-recovery.cjs python3 tests/run-game.py
       - name: Build and lint unsigned debug APK
         run: |
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
           gradle --no-daemon :app:assembleDebug :app:lintDebug
