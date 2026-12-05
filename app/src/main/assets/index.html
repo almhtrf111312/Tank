@@ -2865,7 +2865,7 @@ body.swap-controls #quickWeaponsBar {
     <div class="hud-top">
       <div class="hud-group">
         <button class="pill-btn" id="btnMenuDropdown">☰ خيارات</button>
-        <span class="net-badge" id="netBadge">🟢 متصل</span>
+        <span class="net-badge" id="netBadge" role="status" aria-live="polite">🟢 متصل</span>
       </div>
 
       <!-- Compact 1v1 Tank Health Bar -->
@@ -5706,7 +5706,7 @@ const sfx = new SoundFX();
       window.tankNetworkMetrics=()=>JSON.parse(JSON.stringify(netMetrics));
       const netMetrics={requests:0,requestBytes:0,responseBytes:0,maxRequestBytes:0,maxResponseBytes:0,requestMs:[],urgentQueue:0,maxUrgentQueue:0,poseDrops:0,resyncs:0};
       function statusRoom(text){el('p2pStatus').textContent=text;}
-      function updateNetBadge(){el('netBadge').classList.toggle('visible',!!session);el('netBadge').textContent=session?(net.connected?(net.spectating?'متفرج · ':'')+session.name:'إعادة الاتصال…'):'';}
+      function updateNetBadge(){el('netBadge').classList.toggle('visible',!!session);el('netBadge').textContent=session?(net.connected?(net.spectating?'متفرج · ':'متصل · ')+session.name:'انقطع الاتصال · جارٍ الاستعادة…'):'';}
       function requestId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');}
       async function api(action,data={},options={}){
         const body=JSON.stringify({...data,protocol:PROTOCOL,requestId:data.requestId||requestId()});
@@ -5785,7 +5785,7 @@ const sfx = new SoundFX();
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
-        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
@@ -5810,7 +5810,21 @@ const sfx = new SoundFX();
         if(msg.type==='HEALTH_EVENT'){
           if(msg.turnSeq<state.turnSeq)return;const t=state.tanks[msg.idx];if(!t)return;const alive=t.hp>0;if((msg.revision??Infinity)>=(state.lastRevision||0)){t.hp=msg.hp;t.shield=msg.shield;state.lastRevision=msg.revision??state.lastRevision;}t.hurtTimer=24;if(alive&&t.hp<=0)remoteDeath(t);state.floatingTexts.push({x:msg.x,y:msg.y-38,text:msg.label,color:msg.delta<=0?'#4ade80':'#fb7185',life:68});updateSpectator();updateHUD();return;
         }
-        if(msg.type==='FIRE'){if(msg.turnSeq<state.turnSeq)return;state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;const t=state.tanks[msg.idx];t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;t.recoil=10;t.smokeTimer=95;sfx.playCannon();spawnMuzzleFlash(msg.x+Math.cos(msg.aimAngle)*30,msg.y-10+Math.sin(msg.aimAngle)*30,msg.aimAngle,getWeapon(msg.weaponId).color);if(getWeapon(msg.weaponId).type==='shell'&&window.V7Vfx?.spawnShellCasing)window.V7Vfx.spawnShellCasing(state,{...t,x:msg.x,y:msg.y},msg.aimAngle,economicQuality());return;}
+        if(msg.type==='FIRE'){
+          if(msg.turnSeq<state.turnSeq)return;
+          state.activeIdx=msg.idx;state.turnSeq=msg.turnSeq;state.phase='firing';state.turnFired=true;state.awaitingShot=false;
+          const t=state.tanks[msg.idx],w=getWeapon(msg.weaponId);t.aimAngle=msg.aimAngle;t.selectedWeapon=msg.weaponId;
+          // Match the host: utility weapons and portals do not fire a cannon.
+          if(w.type==='shield'||w.type==='heal')sfx.playShield();
+          else if(w.type==='meteor'||w.type==='beam')sfx.playAnimeCharge();
+          else if(w.type!=='teleport'){
+            t.recoil=10;t.smokeTimer=95;
+            if(w.type==='itano')sfx.playRocket();else sfx.playCannon();
+            spawnMuzzleFlash(msg.x+Math.cos(msg.aimAngle)*30,msg.y-10+Math.sin(msg.aimAngle)*30,msg.aimAngle,w.color);
+            if(w.type==='shell'&&window.V7Vfx?.spawnShellCasing)window.V7Vfx.spawnShellCasing(state,{...t,x:msg.x,y:msg.y},msg.aimAngle,economicQuality());
+          }
+          return;
+        }
         if(msg.type==='HOST_STATE'){if(msg.turnSeq<state.turnSeq)return;restoreTerrainDelta(msg);applyWorld(msg);return;}
         if(msg.type==='LAN_RESULT'){if(msg.turnSeq<state.turnSeq-1)return;restoreTerrainDelta(msg);applyWorld({...msg,turnSeq:msg.turnSeq+1,activeIdx:msg.nextIdx,phase:msg.done?'gameover':'aim',projectiles:[],beams:[]},true);}
       }
@@ -5872,11 +5886,16 @@ const sfx = new SoundFX();
         stepVisualParticles();
         for(const p of state.projectiles){p.x+=(p.targetX-p.x)*.45;p.y+=(p.targetY-p.y)*.45;p.trail.push({x:p.x,y:p.y});if(p.trail.length>10)p.trail.shift();if(window.V7Vfx?.spawnProjectileTrailVfx)window.V7Vfx.spawnProjectileTrailVfx(state,p,state.time,economicQuality());}
         for(let i=state.floatingTexts.length-1;i>=0;i--){const f=state.floatingTexts[i];f.y-=.8;if(--f.life<=0)state.floatingTexts.splice(i,1);}
-        if(!state.camera.manualPan){const projectile=state.projectiles[0],tank=state.tanks[state.activeIdx];if(projectile)focusCameraOn(projectile.x,projectile.y);else if(tank)focusCameraOn(tank.x,tank.y);}
-        state.camera.x+=(state.camera.targetX-state.camera.x)*.12;state.camera.y+=(state.camera.targetY-state.camera.y)*.12;state.camera.zoom+=(state.camera.targetZoom-state.camera.zoom)*.14;clampCamera();
+        if(state.impactFocus.timer>0)state.impactFocus.timer--;
+        if(window.V7Camera?.updateCinematicCamera){
+          window.V7Camera.updateCinematicCamera(state,canvas,WORLD_W,WORLD_H,getMinZoom,clampCamera,overview);
+        }else{
+          if(!state.camera.manualPan){const projectile=state.projectiles[0],tank=state.tanks[state.activeIdx];if(projectile)focusCameraOn(projectile.x,projectile.y);else if(tank)focusCameraOn(tank.x,tank.y);}
+          state.camera.x+=(state.camera.targetX-state.camera.x)*.12;state.camera.y+=(state.camera.targetY-state.camera.y)*.12;state.camera.zoom+=(state.camera.targetZoom-state.camera.zoom)*.14;clampCamera();
+        }
         if(isLocalTurn()&&state.phase==='aim'){
-          const t=state.tanks[state.activeIdx],side=Math.cos(t.aimAngle)<0?-1:1;if(state.keys.up||state.keys.down)t.aimAngle+=((state.keys.down?1:0)-(state.keys.up?1:0))*side*.028;
-          if(performance.now()-net.lastSyncSend>75){net.lastSyncSend=performance.now();syncLanTank(t);}if(state.charging){state.chargePower+=.016*state.chargeDir;if(state.chargePower>=1){state.chargePower=1;state.chargeDir=-1;}else if(state.chargePower<=.08){state.chargePower=.08;state.chargeDir=1;}updatePowerHUD();}
+          const t=state.tanks[state.activeIdx];if(state.keys.up||state.keys.down)adjustButtonAim(t,state.keys);
+          if(performance.now()-net.lastSyncSend>75){net.lastSyncSend=performance.now();syncLanTank(t);}if(state.charging){state.chargePower+=.016*state.chargeDir;if(state.chargePower>=1){state.chargePower=1;state.chargeDir=-1;}else if(state.chargePower<=.08){state.chargePower=.08;state.chargeDir=1;}sfx.updateChargeTone(state.chargePower);updatePowerHUD();}
         }
       }
 
@@ -6437,6 +6456,15 @@ const sfx = new SoundFX();
         return {x, y, ex:x + dx * distance, ey:y + dy * distance, dx, dy, distance};
       }
 
+      function canBeamReach(tank, target) {
+        const weapon=getWeapon('kame');
+        const angle=Math.atan2(target.y-6-(tank.y-10),target.x-tank.x);
+        const path=traceBeam(tank,angle,weapon);
+        const dx=target.x-path.x,dy=target.y-6-path.y;
+        const along=dx*path.dx+dy*path.dy;
+        return along>=0 && along<=path.distance && Math.abs(dx*path.dy-dy*path.dx)<weapon.hitRadius;
+      }
+
       function fireBeam({tank, angle, weapon}) {
         const path = traceBeam(tank, angle, weapon);
         tank.recoil = 10;
@@ -6861,7 +6889,7 @@ const sfx = new SoundFX();
             const score=w.dmg*Math.max(0,1-miss/(w.radius+24))*(id==='triple'?1.7:1)-Math.max(0,w.radius-own)*2.4+bonus;
             if(score>best){best=score;weapon=id;}
           }
-          if(!ai.usedWeapons?.includes('kame')&&ai.ammo.kame>0 && Math.abs(target.y-ai.y)<185 && ai.hp>ai.maxHp*.25){weapon='kame';plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);}
+          if(!ai.usedWeapons?.includes('kame')&&ai.ammo.kame>0 && Math.abs(target.y-ai.y)<185 && ai.hp>ai.maxHp*.25 && canBeamReach(ai,target)){weapon='kame';plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);}
           if(ai.hp<ai.maxHp*(hard?.48:.42)&&ai.ammo.shield>0&&ai.shield===0)weapon='shield';
           if(ai.hp<ai.maxHp*(hard?.62:.65)&&ai.ammo.heal>0)weapon='heal';
           if(ai.aiMemory && weapon==='shell' && Math.abs(ai.aiMemory.targetX-target.x)<45 && Math.abs(ai.aiMemory.originX-ai.x)<20 && Math.abs(ai.aiMemory.wind-state.wind)<.2){
@@ -6877,6 +6905,16 @@ const sfx = new SoundFX();
       // ============================================================
       // 8. PHYSICS & ANIMATION STEP
       // ============================================================
+      function adjustButtonAim(tank, keys) {
+        const side = Math.cos(tank.aimAngle) < 0 ? -1 : 1;
+        const shift = ((keys.down ? 1 : 0) - (keys.up ? 1 : 0)) * side * .028;
+        const angle = Math.atan2(Math.sin(tank.aimAngle),Math.cos(tank.aimAngle));
+        const normalized = side < 0 && angle > 0 ? angle - Math.PI*2 : angle;
+        tank.aimAngle = side < 0
+          ? Math.max(-Math.PI*1.35,Math.min(-Math.PI/2,normalized+shift))
+          : Math.max(-Math.PI/2,Math.min(Math.PI*.35,normalized+shift));
+      }
+
       function stepPhysics() {
         state.time++;
         for (const t of state.tanks) t.visualVx = (t.visualVx || 0) * .7;
@@ -6956,14 +6994,8 @@ const sfx = new SoundFX();
           let changed = false;
           if (driveKeys.left && canDrive && activeTank.fuel > 0) { moveTank(activeTank, -1.7); changed = true; }
           if (driveKeys.right && canDrive && activeTank.fuel > 0) { moveTank(activeTank, 1.7); changed = true; }
-          const aimSide = Math.cos(activeTank.aimAngle) < 0 ? -1 : 1;
           if ((driveKeys.up || driveKeys.down) && isLocalTurn()) {
-            const shift = ((driveKeys.down ? 1 : 0) - (driveKeys.up ? 1 : 0)) * aimSide * .028;
-            const angle = Math.atan2(Math.sin(activeTank.aimAngle),Math.cos(activeTank.aimAngle));
-            const normalized = aimSide < 0 && angle > 0 ? angle - Math.PI*2 : angle;
-            activeTank.aimAngle = aimSide < 0
-              ? Math.max(-Math.PI * 1.35, Math.min(-Math.PI / 2, normalized + shift))
-              : Math.max(-Math.PI / 2, Math.min(Math.PI * .35,normalized + shift));
+            adjustButtonAim(activeTank,driveKeys);
             changed = true;
           }
 
@@ -7321,6 +7353,11 @@ const sfx = new SoundFX();
       // ============================================================
       // 9. HIGH-CRAFT ANIME RENDERING
       // ============================================================
+      const MOUNTAIN_PALETTES = {
+        aurora:['#315963','#203e4b','#132b36'], sky:['#52758c','#34566e','#203e53'],
+        canyon:['#945947','#663f43','#462936'], caves:['#725342','#4a3735','#30272b'],
+        cyber:['#523777','#302451','#1a1736']
+      };
       function render() {
         const vw = canvas.clientWidth, vh = canvas.clientHeight;
         const theme = THEMES[config.theme] || THEMES.aurora;
@@ -7329,8 +7366,7 @@ const sfx = new SoundFX();
         sky.addColorStop(0, theme.skyTop); sky.addColorStop(0.55, theme.skyMid); sky.addColorStop(1, theme.skyBot);
         ctx.fillStyle = sky; ctx.fillRect(0, 0, vw, vh);
 
-        drawMountainLayers(ctx, vw, vh, state.camera.x, .65, config.theme === 'canyon'
-          ? ['#945947','#663f43','#462936'] : ['#315963','#203e4b','#132b36']);
+        drawMountainLayers(ctx, vw, vh, state.camera.x, .65, MOUNTAIN_PALETTES[config.theme] || MOUNTAIN_PALETTES.aurora);
 
         // Stars, aurora and distant skyline.
         drawBackdrop(vw, vh, theme);
@@ -9199,7 +9235,13 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         for (const t of state.tanks) {
           if (t.hp <= 0) continue;
           mapCtx.beginPath(); mapCtx.fillStyle=t.glow;
-          mapCtx.arc(t.x*w/WORLD_W,t.y*h/WORLD_H,4,0,Math.PI*2); mapCtx.fill();
+          const mx=t.x*w/WORLD_W,my=t.y*h/WORLD_H;
+          mapCtx.arc(mx,my,4,0,Math.PI*2); mapCtx.fill();
+          if(t.idx===state.activeIdx){mapCtx.strokeStyle='#fff';mapCtx.lineWidth=1.5;mapCtx.beginPath();mapCtx.arc(mx,my,6,0,Math.PI*2);mapCtx.stroke();}
+        }
+        for(const p of state.projectiles){
+          if(p.x<0||p.x>WORLD_W||p.y<0||p.y>WORLD_H)continue;
+          mapCtx.fillStyle='#fff';mapCtx.beginPath();mapCtx.arc(p.x*w/WORLD_W,p.y*h/WORLD_H,2.5,0,Math.PI*2);mapCtx.fill();
         }
       }
 
@@ -9507,7 +9549,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         document.getElementById('fireLabel').textContent = state.charging ? `${pct}%` : 'إطلاق';
       }
 
-      let weaponHudKey='';
+      let weaponHudKey='',quickWeaponKey='';
       let recentWeapons = ['shell', 'itano', 'meteor'];
       function renderQuickWeapons(tank) {
         const bar = el('quickWeaponsBar');
@@ -9524,6 +9566,8 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
           b.type = 'button';
           b.className = 'quick-w-btn' + (tank.selectedWeapon === id ? ' active' : '');
           b.title = item.name;
+          b.setAttribute('aria-label', item.name + (Number.isFinite(tank.ammo[id]) ? '، المتبقي ' + tank.ammo[id] : '، ذخيرة غير محدودة'));
+          b.setAttribute('aria-pressed', String(tank.selectedWeapon === id));
           b.textContent = item.icon;
           b.onclick = () => {
             recentWeapons = [id, ...recentWeapons.filter(x => x !== id)].slice(0, 4);
@@ -9536,9 +9580,10 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         const allowed=isLocalTurn()&&state.phase==='aim'&&!state.turnFired;
         el('btnWeapons').hidden=!allowed;
         if (el('quickWeaponsBar')) el('quickWeaponsBar').hidden=!allowed;
-        if(!allowed){el('weaponDrawer').classList.remove('open');el('weaponGrid').innerHTML='';weaponHudKey='';return;}
-        renderQuickWeapons(state.tanks[state.activeIdx]);
+        if(!allowed){el('weaponDrawer').classList.remove('open');el('weaponGrid').innerHTML='';weaponHudKey='';quickWeaponKey='';return;}
         const tank = state.tanks[state.activeIdx]; if (!tank) return;
+        const quickKey=tank.idx+'/'+tank.selectedWeapon+'/'+JSON.stringify(tank.ammo)+'/'+recentWeapons.join(',');
+        if(quickKey!==quickWeaponKey){quickWeaponKey=quickKey;renderQuickWeapons(tank);}
         const w = getWeapon(tank.selectedWeapon), ammo = tank.ammo[w.id];
         document.getElementById('curWeaponIcon').textContent = w.icon;
         document.getElementById('curWeaponName').textContent = w.name;
@@ -9550,6 +9595,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
           const count = tank.ammo[item.id] ?? 0;
           const btn = document.createElement('button');
           btn.className = 'weapon-item' + (tank.selectedWeapon === item.id ? ' selected' : '') + (count <= 0 ? ' disabled' : '');
+          btn.disabled = count <= 0; btn.setAttribute('aria-pressed', String(tank.selectedWeapon === item.id));
           btn.innerHTML = `<span class="weapon-emoji">${item.icon}</span><div class="weapon-info"><div class="weapon-name-row"><span>${item.name}</span><span class="weapon-ammo-pill">${isFinite(count) ? `x${count}` : '∞'}</span></div><div class="weapon-desc">${item.desc}</div></div>`;
           btn.addEventListener('click', () => { recentWeapons = [item.id, ...recentWeapons.filter(x => x !== item.id)].slice(0, 4); selectWeapon(item.id); });
           grid.appendChild(btn);
@@ -9562,8 +9608,8 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
       }
 
       function aimAtWorld(wx, wy) {
-        if (sfx && sfx.playAimTick) sfx.playAimTick();
         if (state.phase !== 'aim' || state.turnFired || !isLocalTurn()) return;
+        if (sfx && sfx.playAimTick) sfx.playAimTick();
         const t = state.tanks[state.activeIdx];
         const picked=state.tanks.filter(other=>other.hp>0&&other.team!==t.team).sort((a,b)=>Math.hypot(a.x-wx,a.y-wy)-Math.hypot(b.x-wx,b.y-wy))[0];if(picked&&Math.hypot(picked.x-wx,picked.y-wy)<65)t.targetIdx=picked.idx;
         t.aimAngle = Math.atan2(wy - (t.y - 10), wx - t.x);
@@ -9681,7 +9727,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
       document.getElementById('btnWeapons').addEventListener('click', () => { sfx.init();if(isLocalTurn())toggleDropdown('weaponDrawer'); });
       document.getElementById('btnCloseDrawer').addEventListener('click', () => document.getElementById('weaponDrawer').classList.remove('open'));
 
-      document.getElementById('btnMute').addEventListener('click', () => { sfx.muted = !sfx.muted; document.getElementById('muteStatus').textContent = sfx.muted ? 'مكتوم' : 'مفعّل'; });
+      document.getElementById('btnMute').addEventListener('click', () => { sfx.muted = !sfx.muted; if(sfx.muted)sfx.stopChargeTone();else if(state.charging)sfx.startChargeTone(); document.getElementById('muteStatus').textContent = sfx.muted ? 'مكتوم' : 'مفعّل'; });
       document.getElementById('btnResume').addEventListener('click',() => document.getElementById('setupModal').classList.add('hidden'));
       function openConnectionPanel() {
         closeAllDropdowns(); cancelInput();
@@ -10156,15 +10202,18 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
       el('roomReady').onclick = () => roomCommand('ready');
       el('roomStart').onclick = () => roomCommand('start');
 
+      const holdPointers = new Map();
       function bindHold(id, key) {
-        const el = document.getElementById(id);
+        const el = document.getElementById(id), pointers = new Set();
+        holdPointers.set(key,pointers);
         const s = e => {
           if ((e.pointerType === 'mouse' && e.button !== 0) || !isLocalTurn() || state.phase !== 'aim') return;
           e.preventDefault();
           try { el.setPointerCapture(e.pointerId); } catch (_) {}
-          sfx.init(); state.keys[key] = true; el.classList.add('pressed');
+          pointers.add(e.pointerId); sfx.init(); state.keys[key] = true; el.classList.add('pressed');
         };
-        const end = () => {
+        const end = e => {
+          if(!pointers.delete(e.pointerId) || pointers.size) return;
           const wasPressed=state.keys[key];
           state.keys[key]=false;
           el.classList.remove('pressed');
@@ -10177,14 +10226,22 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
       bindHold('btnLeft', 'left'); bindHold('btnRight', 'right'); bindHold('btnAimUp', 'up'); bindHold('btnAimDown', 'down');
 
       const btnFire = document.getElementById('btnFire');
-      btnFire.addEventListener('pointerdown', e => { e.preventDefault(); try { btnFire.setPointerCapture(e.pointerId); } catch (_) {} startFire(); });
-      btnFire.addEventListener('pointerup', releaseFire);
-      btnFire.addEventListener('pointercancel', cancelCharge);
-      btnFire.addEventListener('lostpointercapture', cancelCharge);
+      let firePointer = null;
+      btnFire.addEventListener('pointerdown', e => {
+        if(firePointer!==null || (e.pointerType==='mouse' && e.button!==0))return;
+        e.preventDefault(); try { btnFire.setPointerCapture(e.pointerId); } catch (_) {}
+        const wasCharging=state.charging; startFire();
+        if(!wasCharging && state.charging)firePointer=e.pointerId;
+      });
+      btnFire.addEventListener('pointerup', e => {if(e.pointerId!==firePointer)return;firePointer=null;releaseFire();});
+      const cancelFirePointer = e => {if(e.pointerId===firePointer){firePointer=null;cancelCharge();}};
+      btnFire.addEventListener('pointercancel', cancelFirePointer);
+      btnFire.addEventListener('lostpointercapture', cancelFirePointer);
       window.addEventListener('blur', cancelInput);
       document.addEventListener('visibilitychange',()=>{cancelInput();if(!document.hidden&&session&&net.matchStarted){session.needsSnapshot=true;}});
 
       function cancelInput() {
+        holdPointers.forEach(pointers => pointers.clear());
         Object.keys(state.keys).forEach(key => { state.keys[key] = false; });
         document.querySelectorAll('.ctrl-btn.pressed').forEach(btn => btn.classList.remove('pressed'));
         activePointers.clear(); gesture.mode = 'none';
@@ -10192,6 +10249,7 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
       }
 
       function cancelCharge() {
+        firePointer = null;
         state.charging = false; state.chargePower = 0;
         btnFire.classList.remove('charging');
         sfx.stopChargeTone(); updatePowerHUD();

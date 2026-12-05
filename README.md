@@ -115,3 +115,12 @@ Protocol 4 requires updating every LAN device. Options now contain Sound, Contro
 - These are cosmetic changes: weapon damage, collision, terrain and the network protocol are unchanged. Low quality still reduces effects; hardware performance and Android WebView should be checked on real devices.
 
 Run `TANK_GAME_TEST=visual-effects.cjs python3 tests/run-game.py` for the effects regression, in addition to the existing server and game tests.
+
+## 1.6.2 — Controls and multiplayer polish
+
+- Hold controls track each finger independently; charging is released only by the finger that started it. Guest aim buttons use the same angle limits as local controls.
+- LAN guests use cinematic projectile and impact framing, while respecting manual camera movement. They hear and see the correct kind of firing feedback for utility weapons and rockets. The connection badge distinguishes reconnection from an active room.
+- The AI checks actual laser range before choosing it. The minimap marks the active tank and projectiles, and mountain palettes vary by arena without changing terrain or spawning.
+- Quick weapon buttons are reused between unchanged HUD updates and have accessible labels; exhausted weapons are disabled. Muting stops an active charging tone.
+
+Automated coverage: `TANK_GAME_TEST=battle-polish.cjs python3 tests/run-game.py`, the existing LAN and gameplay regressions, and the Chromium layout test. Physical-device input, Wi-Fi and frame-rate testing are still required; no claim of measured mobile performance is made.
