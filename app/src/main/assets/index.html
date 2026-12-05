@@ -627,7 +627,7 @@ button,select,input{font:inherit}button:focus-visible,select:focus-visible,input
 @media(orientation:landscape) and (max-height:390px){#setupModal .setup-content{gap:6px;padding:10px}#setupModal .opt-btn{font-size:11px;padding:4px;min-height:40px}#setupModal .game-logo h1{font-size:16px}#p2pModal .modal-card{padding:10px}#roster .seat-row{padding:5px 7px;gap:6px}#p2pModal #lobby{grid-template-columns:minmax(0,1fr) 175px;gap:6px 10px}#multiHealth .health-chip{padding:2px 5px}.settings-note{font-size:12px}}
 @media(max-width:600px){#controlSettings .modal-card{grid-template-columns:1fr}#p2pModal #lobby{grid-template-columns:minmax(0,1fr) 150px}#roster .seat-field{min-width:85px}#roster select{max-width:125px}}
 </style>
-<style>#p2pModal .lobby-actions{grid-column:2;grid-row:2/5;display:flex;flex-direction:column;gap:12px;min-height:0;padding:12px;background:#ffffff05;border:1px solid var(--ui-border);border-radius:12px}#p2pModal .lobby-actions [hidden]{display:none!important}#p2pModal #roomStart,#p2pModal #roomReady{margin-top:auto;width:100%;flex-shrink:0}#teamChoice select{display:block;width:100%;min-height:44px}#p2pModal #admissionActions{max-height:none;flex:1;min-height:0}#p2pModal #admissionActions:empty{display:none}@media(max-width:800px){#p2pModal #lobby{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:7px}#p2pModal #roomNumber{grid-column:1;grid-row:1}#p2pModal #manualHostInfo{display:none}#p2pModal #roster{grid-column:1;grid-row:2}#p2pModal .lobby-actions{grid-column:1;grid-row:3;display:flex;flex-direction:row;align-items:center;padding:6px;gap:8px}#p2pModal #teamChoice{display:flex;align-items:center;gap:5px;font-size:11px;flex:1}#teamChoice select{width:auto;min-width:115px}#p2pModal #roomStart,#p2pModal #roomReady{width:155px;margin:0}#p2pModal #admissionActions{max-height:64px}#p2pModal .lobby-actions #teamChoice[hidden]{display:none!important}}</style><style>@media(orientation:landscape){#setupModal .setup-content{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"mode theme theme" "name duration health" "opponent rules rules" "start start start";gap:8px;padding:12px}#modeSection{grid-area:mode}#themeSection{grid-area:theme}#themeOptions{grid-template-columns:repeat(5,minmax(0,1fr))}#modeOptions{grid-template-columns:repeat(3,minmax(0,1fr))}.setup-name{grid-area:name}.setup-duration{grid-area:duration}.setup-health{grid-area:health}#aiOptions,#sameCount{grid-area:opponent}#setupModal .compact-options{grid-area:rules;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#setupModal .compact-options label{font-size:11px;margin:0;line-height:1.2}#setupModal .setup-name,#setupModal .setup-duration,#setupModal .setup-health,#aiOptions,#sameCount{display:flex;flex-direction:column;gap:4px}#setupModal select,#setupModal input:not([type=checkbox]){width:100%;min-height:40px;max-width:100%;padding:5px;font-size:12px}#setupModal #btnStartGame{grid-area:start;min-height:44px}#setupModal .setup-label{margin-bottom:4px}#setupModal .opt-btn{min-height:44px}.setup-content .compact-options input[type=checkbox]{vertical-align:middle}#setupModal .controls-hint{display:none}}@media(max-width:800px){#p2pModal #manualHostInfo{display:block;grid-column:1;grid-row:1;justify-self:end;max-width:55%;font-size:9px!important;line-height:1.2;text-align:left}#p2pModal #roomNumber{max-width:42%;font-size:14px}}</style><style>.modal-backdrop{z-index:100}#controlSettings,#performanceSettings{z-index:110}#exitModal{z-index:120}#controlSettings label{display:flex;flex-direction:column;gap:4px;color:#d4e6ec}#controlSettings .toggle-setting{flex-direction:row;align-items:center;min-height:44px;gap:8px}#controlSettings input[type=checkbox]{accent-color:var(--ui-accent);width:18px;height:18px}#settingsPlayerName{width:100%;min-height:40px;padding:7px 10px;background:#152b36;color:var(--ui-text);border:1px solid var(--ui-border);border-radius:9px}#controlSettings input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:transparent;margin:0;cursor:pointer}#controlSettings input[type=range]::-webkit-slider-runnable-track{height:4px;background:#4b6471;border-radius:99px}#controlSettings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ui-accent);border:2px solid #c0f5ec;box-shadow:0 1px 4px #0008}#controlSettings input[type=range]::-moz-range-track{height:4px;background:#4b6471;border-radius:99px}#controlSettings input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #c0f5ec;border-radius:50%;background:var(--ui-accent)}@media(orientation:landscape){#setupModal>.modal-card{grid-template-columns:minmax(150px,.55fr) minmax(0,2.2fr)}}</style><style id="v2-ui-upgrade">
+<style>#p2pModal .lobby-actions{grid-column:2;grid-row:2/5;display:flex;flex-direction:column;gap:12px;min-height:0;padding:12px;background:#ffffff05;border:1px solid var(--ui-border);border-radius:12px}#p2pModal .lobby-actions [hidden]{display:none!important}#p2pModal #roomStart,#p2pModal #roomReady{margin-top:auto;width:100%;flex-shrink:0}#teamChoice select{display:block;width:100%;min-height:44px}#p2pModal #admissionActions{max-height:none;flex:1;min-height:0}#p2pModal #admissionActions:empty{display:none}@media(max-width:800px){#p2pModal #lobby{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:7px}#p2pModal #roomNumber{grid-column:1;grid-row:1}#p2pModal #manualHostInfo{display:none}#p2pModal #roster{grid-column:1;grid-row:2}#p2pModal .lobby-actions{grid-column:1;grid-row:3;display:flex;flex-direction:row;align-items:center;padding:6px;gap:8px}#p2pModal #teamChoice{display:flex;align-items:center;gap:5px;font-size:11px;flex:1}#teamChoice select{width:auto;min-width:115px}#p2pModal #roomStart,#p2pModal #roomReady{width:155px;margin:0}#p2pModal #admissionActions{max-height:64px}#p2pModal .lobby-actions #teamChoice[hidden]{display:none!important}}</style><style>@media(orientation:landscape){#setupModal .setup-content{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"mode theme theme" "name duration health" "opponent rules rules" "start start start";gap:8px;padding:12px}#modeSection{grid-area:mode}#themeSection{grid-area:theme}#themeOptions{grid-template-columns:repeat(7,minmax(0,1fr))}#themeOptions .opt-btn{padding:3px 1px;font-size:10px}#modeOptions{grid-template-columns:repeat(3,minmax(0,1fr))}.setup-name{grid-area:name}.setup-duration{grid-area:duration}.setup-health{grid-area:health}#aiOptions,#sameCount{grid-area:opponent}#setupModal .compact-options{grid-area:rules;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#setupModal .compact-options label{font-size:11px;margin:0;line-height:1.2}#setupModal .setup-name,#setupModal .setup-duration,#setupModal .setup-health,#aiOptions,#sameCount{display:flex;flex-direction:column;gap:4px}#setupModal select,#setupModal input:not([type=checkbox]){width:100%;min-height:40px;max-width:100%;padding:5px;font-size:12px}#setupModal #btnStartGame{grid-area:start;min-height:44px}#setupModal .setup-label{margin-bottom:4px}#setupModal .opt-btn{min-height:44px}.setup-content .compact-options input[type=checkbox]{vertical-align:middle}#setupModal .controls-hint{display:none}}@media(max-width:800px){#p2pModal #manualHostInfo{display:block;grid-column:1;grid-row:1;justify-self:end;max-width:55%;font-size:9px!important;line-height:1.2;text-align:left}#p2pModal #roomNumber{max-width:42%;font-size:14px}}</style><style>.modal-backdrop{z-index:100}#controlSettings,#performanceSettings{z-index:110}#exitModal{z-index:120}#controlSettings label{display:flex;flex-direction:column;gap:4px;color:#d4e6ec}#controlSettings .toggle-setting{flex-direction:row;align-items:center;min-height:44px;gap:8px}#controlSettings input[type=checkbox]{accent-color:var(--ui-accent);width:18px;height:18px}#settingsPlayerName{width:100%;min-height:40px;padding:7px 10px;background:#152b36;color:var(--ui-text);border:1px solid var(--ui-border);border-radius:9px}#controlSettings input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:transparent;margin:0;cursor:pointer}#controlSettings input[type=range]::-webkit-slider-runnable-track{height:4px;background:#4b6471;border-radius:99px}#controlSettings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ui-accent);border:2px solid #c0f5ec;box-shadow:0 1px 4px #0008}#controlSettings input[type=range]::-moz-range-track{height:4px;background:#4b6471;border-radius:99px}#controlSettings input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #c0f5ec;border-radius:50%;background:var(--ui-accent)}@media(orientation:landscape){#setupModal>.modal-card{grid-template-columns:minmax(150px,.55fr) minmax(0,2.2fr)}}</style><style id="v2-ui-upgrade">
 /* Upgraded Glassmorphic Tactical Command UI (Login, Lobby, LAN Pairing & HUD) */
 :root {
   --ui-surface: rgba(11, 20, 34, 0.92);
@@ -3001,7 +3001,7 @@ body.swap-controls #quickWeaponsBar {
             <div class="option-grid" id="themeOptions">
               <button class="opt-btn active" data-theme="aurora"><span class="opt-emoji">▴</span><span>قمم الشفق</span></button>
               <button class="opt-btn" data-theme="canyon"><span class="opt-emoji">◒</span><span>وادي الغروب</span></button>
-              <button class="opt-btn" data-theme="sky"><span>عقبات السماء</span></button><button class="opt-btn" data-theme="caves"><span>جحور الصخر</span></button><button class="opt-btn" data-theme="cyber"><span class="opt-emoji">▥</span><span>ساحة النيون</span></button>
+              <button class="opt-btn" data-theme="sky"><span>عقبات السماء</span></button><button class="opt-btn" data-theme="caves"><span>جحور الصخر</span></button><button class="opt-btn" data-theme="cyber"><span class="opt-emoji">▥</span><span>ساحة النيون</span></button><button class="opt-btn" data-theme="city"><span class="opt-emoji">▨</span><span>المدينة</span></button><button class="opt-btn" data-theme="winter"><span class="opt-emoji">❄</span><span>الثلوج</span></button>
             </div>
           </div>
 
@@ -3150,9 +3150,13 @@ body.swap-controls #quickWeaponsBar {
       };
 
       THEMES.sky={...THEMES.aurora,name:'عقبات السماء'};THEMES.caves={...THEMES.canyon,name:'جحور الصخر'};
+      THEMES.city={name:'المدينة المدمّرة',skyTop:'#111927',skyMid:'#55434b',skyBot:'#bd8064',topColor:'#c2b2a1',topGlow:'#fbbf83',soilColor:'#51494a',rockColor:'#242b35',rockSpec:'#a59080',aurora:false,weather:'embers'};
+      THEMES.winter={name:'القمم الجليدية',skyTop:'#112d4a',skyMid:'#3c7794',skyBot:'#c4e6ef',topColor:'#eafaff',topGlow:'#a5edff',soilColor:'#416578',rockColor:'#1d3b55',rockSpec:'#9bcdd9',aurora:false,weather:'snow'};
       const WEAPONS = [
         { id:'mine',name:'لغم أرضي',icon:'◈',ammo:3,dmg:35,radius:48,type:'mine',color:'#a3e635',desc:'يبقى عند نقطة الاصطدام ويُفعّل عند اقتراب دبابة في دور لاحق.' },
         {id:'teleport',name:'انتقال آمن',icon:'◇',ammo:3,dmg:0,radius:0,type:'teleport',color:'#c4b5fd',desc:'انقر على مكان فارغ؛ ثلاثة انتقالات مع حماية حتى أول هبوط.'},
+        {id:'smoke_screen',name:'ستار دخاني',icon:'☁',ammo:2,dmg:0,radius:105,type:'smoke_screen',color:'#94a3b8',desc:'يحجب منطقة الاصطدام بصرياً حتى نهاية الدور التالي، دون ضرر أو حفر.'},
+        {id:'ricochet',name:'قذيفة مرتدة',icon:'⬟',ammo:3,dmg:28,radius:45,type:'ricochet',color:'#fbbf24',desc:'ترتد مرة واحدة عن التضاريس ثم تنفجر؛ تصيب الهدف مباشرة عند ملامسته.'},
         { id: 'shell', name: 'قذيفة قياسية', icon: '💥', ammo: Infinity, dmg: 35, radius: 52, type: 'shell', color: '#fbbf24', desc: 'قذيفة مدفعية متوازنة بانفجار ناري' },
         { id: 'mirv', name: 'قذيفة انشطارية', icon: '🎆', ammo: 4, dmg: 12, radius: 42, type: 'mirv', color: '#f43f5e', desc: 'تنشطر في القمة إلى 4 رؤوس ملونة!' },
         { id: 'drill', name: 'خارقة الأرض', icon: '🔩', ammo: 3, dmg: 32, radius: 64, type: 'drill', color: '#f97316', desc: 'تخترق الجبال وتحفر نفقاً ثم تنفجر بالداخل!' },
@@ -5720,8 +5724,8 @@ const sfx = new SoundFX();
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=6;
-      const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35};
+      const PROTOCOL=7;
+      const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35,ricochet:28};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
       let guestCuts=0,guestRects=0,lastWorldKey='',tournament=null,matchSeed=0;
@@ -5794,7 +5798,7 @@ const sfx = new SoundFX();
       const identityFields=['savedPlayerName','playerName','settingsPlayerName'];
       let savedName='';try{savedName=(window.TankPreferences?.getPlayerName?TankPreferences.getPlayerName():localStorage.getItem('worta.playerName'))||'';}catch{}
       identityFields.forEach(id=>{el(id).value=savedName;el(id).addEventListener('input',()=>{const name=el(id).value.slice(0,32);identityFields.filter(other=>other!==id).forEach(other=>el(other).value=name);try{if(window.TankPreferences?.savePlayerName)TankPreferences.savePlayerName(name);else localStorage.setItem('worta.playerName',name);}catch{}});});
-      function worldState(fullAmmo=false){return {impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),blackHoles:state.blackHoles.map(({weapon,...p})=>p),pendingBeam:state.pendingBeam?{tankIdx:state.pendingBeam.tank.idx,angle:state.pendingBeam.angle,timer:state.pendingBeam.timer,maxTimer:state.pendingBeam.maxTimer}:null,projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
+      function worldState(fullAmmo=false){return {impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:state.turnSeq,activeIdx:state.activeIdx,phase:state.phase,wind:state.wind,round:state.round,done:state.gameOver,timedOut:!!state.timedOut,winnerIdx:state.winnerIdx??-1,tournament,tanks:state.tanks.map(t=>tankPose(t,fullAmmo||t.idx===state.activeIdx)),mines:state.mines.map(m=>({...m})),portals:state.portals.map(({weapon,...p})=>p),smokeClouds:state.smokeClouds.map(c=>({...c})),blackHoles:state.blackHoles.map(({weapon,...p})=>p),pendingBeam:state.pendingBeam?{tankIdx:state.pendingBeam.tank.idx,angle:state.pendingBeam.angle,timer:state.pendingBeam.timer,maxTimer:state.pendingBeam.maxTimer}:null,projectiles:state.projectiles.map(p=>({x:p.x,y:p.y,vx:p.vx,vy:p.vy,age:p.age,color:p.color,weaponId:p.weapon.id,weaponType:p.weapon.type,netId:p.netId||(p.netId=++state.projectileSerial),fuse:p.fuse,isMeteor:p.isMeteor})),beams:state.beams.map(b=>({...b}))};}
       async function checkpointHost(s){if(session!==s||!state.running)return;const reply=await api('checkpoint',{...s.auth,matchId:net.lastMatchId,revision:s.revision||0,terrainRle:encodeTerrain(),cutCount:terrainHistory.length,rectCount:terrainRects.length,world:worldState(true)},{attempts:2,timeout:8000});s.ackCuts=reply.cutCount;s.ackRects=reply.rectCount;}
       function startFromServer(msg){Object.assign(net,{matchStarted:true,connected:true,lastMatchId:msg.matchId});config.mode='p2p';config.theme=msg.theme;Object.assign(config,{format:msg.format||'free',seriesLength:msg.seriesLength||1,trajectory:msg.trajectory!==false,players:msg.players,durationMs:msg.durationMs??600000});if(msg.seriesRound===1)tournament=null;else if(tournament)tournament.round=msg.seriesRound;startNewGame(msg.seed,msg.wind);if(net.role==='host'){const s=session;s.checkpointReady=checkpointHost(s);s.out=s.checkpointReady.catch(e=>handleRoomFailure(s,e));}}
       function remoteDeath(tank){state.particles.push({type:'shockwave',x:tank.x,y:tank.y,r:6,maxR:65,life:28,maxLife:28,color:tank.color});for(let i=0;i<14;i++)state.particles.push({type:i%2?'smoke':'spark',x:tank.x,y:tank.y-5,vx:(Math.random()-.5)*5,vy:-Math.random()*4,r:5,life:30,maxLife:30,color:tank.color});sfx.playExplosion(.8);}
@@ -5807,9 +5811,9 @@ const sfx = new SoundFX();
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
-        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.kind==='ricochetBounce'){if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);spawnRicochetSparks(effect.x,effect.y);continue;}if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
-        state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
+        state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.smokeClouds=msg.smokeClouds||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(!msg.done && state.phase==='aim' && (full || state.turnSeq!==oldTurnSeq))showWindNotice(state.wind);
         if(msg.done||msg.phase==='gameover'){state.timedOut=!!msg.timedOut;endGame(msg.winnerIdx>=0?state.tanks[msg.winnerIdx]:(msg.winnerIdx===-1?null:survivors()[0]??null),!!msg.tournament);}
         else {state.gameOver=false;el('gameOverModal').classList.add('hidden');if(oldPhase!==state.phase||final)focusCameraOn(state.tanks[state.activeIdx].x,state.tanks[state.activeIdx].y);}
@@ -5877,7 +5881,7 @@ const sfx = new SoundFX();
         if(net.role==='guest')return;
         const done=battleFinished(),nextIdx=nextAlive(),sequence=state.turnSeq,winner=done?survivors()[0]:null;
         if(done){state.turnSeq=sequence+1;endGame(winner);}else beginTurn(nextIdx);
-        sendNet({type:'LAN_RESULT',impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:sequence,nextIdx,done,winnerIdx:done?(winner?.idx??-1):undefined,wind:state.wind,round:state.round,...terrainDelta(),mines:state.mines,tournament,tanks:state.tanks.map(t=>tankPose(t))});lanCuts=[];
+        sendNet({type:'LAN_RESULT',impacts:(state.netImpacts||[]).filter(e=>state.time-e.time<90),turnSeq:sequence,nextIdx,done,winnerIdx:done?(winner?.idx??-1):undefined,wind:state.wind,round:state.round,...terrainDelta(),mines:state.mines,smokeClouds:state.smokeClouds,tournament,tanks:state.tanks.map(t=>tankPose(t))});lanCuts=[];
       }
       function syncLanTank(tank){if(net.role!=='guest'||!session)return;const key=JSON.stringify([tank.aimAngle,tank.selectedWeapon,tank.targetIdx,state.keys]),pressed=Object.values(state.keys).some(Boolean);if(key===session.lastControlKey&&!pressed)return;if(sendNet({type:'CONTROL',idx:tank.idx,turnSeq:state.turnSeq,aimAngle:tank.aimAngle,weaponId:tank.selectedWeapon,targetIdx:tank.targetIdx??-1,keys:{...state.keys}}))session.lastControlKey=key;}
       function isLocalTurn(){const t=state.tanks[state.activeIdx];if(!t||t.isAI||t.hp<=0)return false;if(config.mode==='p2p')return net.connected&&!state.awaitingShot&&(t.ownerIdx??t.idx)===net.localTankIdx;return true;}
@@ -5938,7 +5942,7 @@ const sfx = new SoundFX();
       const state = {
         running: false, gameOver: false, phase: 'aim', turnFired: false, awaitingShot:false, turnSeq: 0,
         tanks: [], activeIdx: 0, round: 1, wind: 0,
-        projectiles: [], particles: [], cracklers: [], beams: [], portals: [], blackHoles: [], floatingTexts: [], stars: [], weather: [],
+        projectiles: [], particles: [], cracklers: [], beams: [], portals: [], blackHoles: [], smokeClouds: [], floatingTexts: [], stars: [], weather: [],
         impactFocus: { x: WORLD_W / 2, y: WORLD_H / 2, timer: 0 },
         charging: false, chargePower: 0, chargeDir: 1, settleTimer: 0,
         shakeTime: 0, shakeMag: 0, flashAlpha: 0, flashColor: '#ffffff', hitStop: 0,
@@ -5966,6 +5970,8 @@ const sfx = new SoundFX();
           // Create dramatic central mountain ridge between the two tanks
           const centerPeak = Math.exp(-Math.pow((nx - 0.5) * 4.5, 2)) * 165;
           h -= centerPeak;
+          if(themeKey==='city') h=590-Math.sin(nx*Math.PI*3+s1)*85-Math.cos(nx*Math.PI*7+s2)*30-centerPeak*.28;
+          if(themeKey==='winter') h=585-Math.sin(nx*Math.PI*2.5+s1)*115-Math.cos(nx*Math.PI*5+s2)*44-centerPeak*.8;
           const clamped = Math.max(250, Math.min(760, h));
           heights[x] = clamped;
           const hy = Math.floor(clamped);
@@ -6211,7 +6217,7 @@ const sfx = new SoundFX();
         lanCuts=[];lanBackup=null;lanResult=null;terrainHistory=[];terrainRects=[];guestCuts=guestRects=0;terrainDirty=false;remoteControl=null;state.mines=[];lastWorldKey='';lastHostState=-Infinity;if(session){session.ackCuts=session.ackRects=0;session.lastControlKey='';}
         state.flashAlpha = 0; state.shakeTime = 0; state.hitStop = 0;
         state.round = 1; state.projectiles = []; state.particles = []; state.beams = [];
-        state.portals = []; state.blackHoles = []; state.cracklers = []; state.floatingTexts = []; state.pendingBeam = null;
+        state.portals = []; state.blackHoles = []; state.smokeClouds = []; state.cracklers = []; state.floatingTexts = []; state.pendingBeam = null;
         state.impactFocus = { x: WORLD_W / 2, y: WORLD_H / 2, timer: 0 };
         state.charging = false; state.chargePower = 0; state.aiState = null;
 
@@ -6303,6 +6309,7 @@ const sfx = new SoundFX();
         state.wind = forcedWind !== null ? forcedWind : (Math.random() * 2 - 1);
 
         if (!fromInitOrNet) state.turnSeq++;
+        state.smokeClouds = state.smokeClouds.filter(c=>c.expiresTurn>state.turnSeq);
         showWindNotice(state.wind);
 
         updateHUD();
@@ -6474,7 +6481,7 @@ const sfx = new SoundFX();
           state.projectiles.push({
             x: muzzleX, y: muzzleY, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
             weapon: w, ownerIdx: state.activeIdx, age: 0, trail: [],
-            drilling: false, drillLife: 48, bouncesLeft: w.type === 'plasma' ? 3 : 0,
+            drilling: false, drillLife: 48, bouncesLeft: w.type === 'plasma' ? 3 : (w.type === 'ricochet' ? 1 : 0),
             splitDone: false, color: w.color
           });
         }
@@ -6917,7 +6924,7 @@ const sfx = new SoundFX();
         let weapon='shell',best=-Infinity;
         if(med || hard){
           const mediumWeapons=['shell','triple','sticky','mirv','drill','plasma','pulse','kame'];
-          for(const id of WEAPONS.filter(w=>!['shield','heal','teleport'].includes(w.id) && (hard || mediumWeapons.includes(w.id))).map(w=>w.id)){
+          for(const id of WEAPONS.filter(w=>!['shield','heal','teleport','smoke_screen'].includes(w.id) && (hard || mediumWeapons.includes(w.id))).map(w=>w.id)){
             if(!(ai.ammo[id]>0))continue;
             const w=getWeapon(id),point=traceShot(ai,w,plan.targetAngle,plan.power,target);
             const miss=Math.hypot(target.x-point.x,target.y-6-point.y);
@@ -6936,8 +6943,11 @@ const sfx = new SoundFX();
           }
         }
         if(hard&&ai.ammo.teleport>0&&ai.hp<ai.maxHp*.35&&!(ai.ammo.shield>0)){const tx=Math.max(70,Math.min(WORLD_W-70,ai.x+(ai.x<target.x?-220:220)));ai.teleportX=tx;ai.teleportY=Math.max(45,findSurfaceY(tx)-180);weapon='teleport';}
+        if(hard && ai.hp<ai.maxHp*.5 && ai.ammo.smoke_screen>0 && !ai.ammo.shield && !ai.ammo.heal && !ai.ammo.teleport){
+          weapon='smoke_screen';plan.targetAngle=target.x<ai.x?-.35:-Math.PI+.35;plan.power=.18;
+        }
         if(weapon==='kame')plan.targetAngle=Math.atan2(target.y-6-(ai.y-10),target.x-ai.x);
-        else if(!['shell','shield','heal','teleport','meteor','itano'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,level,getWeapon(weapon)));}
+        else if(!['shell','shield','heal','teleport','meteor','itano','smoke_screen'].includes(weapon)){Object.assign(plan,chooseComputerShot(ai,target,level,getWeapon(weapon)));}
         ai.usedWeapons ||= [];ai.usedWeapons.push(weapon);if(ai.usedWeapons.length>8)ai.usedWeapons.shift();ai.targetIdx=target.idx;ai.selectedWeapon=weapon;state.aiState={...plan,weapon,targetX:target.x,timer:hard?38:(med?48:60)};updateWeaponHUD();
       }
 
@@ -6960,7 +6970,7 @@ const sfx = new SoundFX();
         upgradeStep();
         // Weather is cosmetic and moves independently on every device.
         for (const w of (economicQuality()?state.weather.slice(0,18):state.weather)) {
-          if (config.theme === 'canyon') { w.y -= w.speed; w.x += state.wind * 1.4; if (w.y < 0) { w.y = WORLD_H; w.x = Math.random() * WORLD_W; } }
+          if (config.theme === 'canyon' || config.theme === 'city') { w.y -= w.speed; w.x += state.wind * 1.4; if (w.y < 0) { w.y = WORLD_H; w.x = Math.random() * WORLD_W; } }
           else { w.y += w.speed; w.x += state.wind * 1.8; if (w.y > WORLD_H) { w.y = 0; w.x = Math.random() * WORLD_W; } }
           if (w.x < 0) w.x += WORLD_W; if (w.x > WORLD_W) w.x -= WORLD_W;
         }
@@ -7231,6 +7241,16 @@ const sfx = new SoundFX();
               } else if (p.drilling) {
                 p.x = nx; p.y = ny;
               } else if (p.bouncesLeft > 0) {
+                if(p.weapon.type==='ricochet'){
+                  p.bouncesLeft--;
+                  let norm=getSurfaceNormal(nx,ny,7);
+                  let dot=p.vx*norm.x+p.vy*norm.y;
+                  if(dot>=0){const speed=Math.hypot(p.vx,p.vy)||1;norm={x:-p.vx/speed,y:-p.vy/speed};dot=-speed;}
+                  p.vx=(p.vx-2*dot*norm.x)*.82;p.vy=(p.vy-2*dot*norm.y)*.82;
+                  spawnRicochetSparks(p.x,p.y);
+                  state.netImpacts ||= [];state.netImpacts.push({id:++state.impactSerial,x:p.x,y:p.y,radius:12,color:p.color,kind:'ricochetBounce',weaponId:'ricochet',time:state.time});state.netImpacts=state.netImpacts.slice(-16);
+                  break;
+                }
                 // Bouncing Plasma Orb explodes & ricochets!
                 p.bouncesLeft--;
                 const norm = getSurfaceNormal(nx, ny, 7);
@@ -7309,8 +7329,25 @@ const sfx = new SoundFX();
         }
       }
 
+      function spawnRicochetSparks(x,y) {
+        sfx.playAimTick();
+        state.particles.push({type:'shockwave',x,y,r:2,maxR:22,life:12,maxLife:12,color:'#fde68a'});
+        for(let i=0;i<effectCount(10);i++){
+          const a=(i/10)*Math.PI*2,v=2+Math.random()*3;
+          state.particles.push({type:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:2.5,life:16,maxLife:16,color:i%2?'#fff7d6':'#fbbf24'});
+        }
+      }
       function onProjectileImpact(p, target = null) {
         const w = p.weapon;
+        if(w.type==='smoke_screen'){
+          // The authoritative cloud lasts through the next player's turn, without damage or terrain changes.
+          state.smokeClouds.push({x:p.x,y:p.y,radius:w.radius,expiresTurn:state.turnSeq+2});
+          state.smokeClouds=state.smokeClouds.slice(-4);
+          state.impactFocus={x:p.x,y:p.y,timer:45};
+          sfx.playSplit();
+          for(let i=0;i<effectCount(12);i++)state.particles.push({type:'smoke',x:p.x,y:p.y,vx:(Math.random()-.5)*3,vy:-.5-Math.random(),r:8+Math.random()*8,life:35,maxLife:35,color:'rgba(148,163,184,.8)'});
+          return;
+        }
         if(w.id==='shell'||w.type==='itano')state.particles.push({type:'spriteExplosion',sprite:w.type==='itano'?'rocket':'shell',x:p.x,y:p.y,vx:0,vy:0,r:w.radius,life:24,maxLife:24,color:w.color});
         state.netImpacts ||= [];state.netImpacts.push({id:++state.impactSerial,x:p.x,y:p.y,radius:w.radius,color:w.color,kind:w.type,weaponId:w.id,time:state.time});state.netImpacts=state.netImpacts.slice(-16);
         const shooter=state.tanks[p.ownerIdx],enemy=shooter&&nearestEnemy(shooter);
@@ -7518,10 +7555,13 @@ const sfx = new SoundFX();
         // Particles
         for (const pt of state.particles) drawParticle(pt);
 
+        // Smoke is a visual screen only: health popups and HUD remain readable above it.
+        for(const cloud of state.smokeClouds) drawSmokeCloud(cloud);
+
         // Weather
         ctx.save();
         for (const w of (economicQuality()?state.weather.slice(0,18):state.weather)) {
-          ctx.fillStyle = config.theme === 'canyon' ? 'rgba(251,146,60,0.75)' : (config.theme === 'cyber' ? 'rgba(56,189,248,0.55)' : 'rgba(255,255,255,0.75)');
+          ctx.fillStyle = (config.theme === 'canyon' || config.theme === 'city') ? 'rgba(251,146,60,0.75)' : (config.theme === 'cyber' ? 'rgba(56,189,248,0.55)' : 'rgba(255,255,255,0.75)');
           ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
@@ -7759,7 +7799,38 @@ function drawUpgradedBackdrop(ctx, vw, vh, theme, themeKey, time, economic) {
     ctx.globalAlpha = 1;
   }
 
-  if (key === 'aurora') {
+  if (key === 'city') {
+    // Ruined city at sunset: layered broken silhouettes, windows and drifting haze.
+    const glow=ctx.createRadialGradient(vw*.72,vh*.27,1,vw*.72,vh*.27,vh*.48);
+    glow.addColorStop(0,'rgba(255,199,145,.55)');glow.addColorStop(1,'rgba(255,157,105,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,vw,vh*.8);
+    for(let layer=0;layer<2;layer++){
+      const count=isEcon?11:18,width=vw/count,base=vh*(layer?.72:.62);
+      for(let i=0;i<count;i++){
+        const x=i*width, height=vh*(.10+hash(i*13+layer*51)*(.26+layer*.1));
+        const top=base-height,bw=width*(.7+hash(i*5+layer)*.25);
+        ctx.fillStyle=layer?'#272b35':'#51454c';ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,top+height*.18);
+        ctx.lineTo(x+bw*.23,top+height*.18);ctx.lineTo(x+bw*.31,top);ctx.lineTo(x+bw*.49,top+height*.12);
+        ctx.lineTo(x+bw*.68,top-height*.04);ctx.lineTo(x+bw,top+height*.17);ctx.lineTo(x+bw,base);ctx.closePath();ctx.fill();
+        if(!isEcon && layer){ctx.fillStyle='rgba(255,198,127,.35)';for(let wy=top+height*.28;wy<base-6;wy+=15)for(let wx=x+5;wx<x+bw-4;wx+=12)if(hash(wx+wy+i)>.58)ctx.fillRect(wx,wy,3,5);}
+      }
+    }
+    ctx.fillStyle='rgba(45,38,42,.25)';
+    for(let i=0;i<(isEcon?3:6);i++){const x=vw*(.1+i*.17)+Math.sin(t*.008+i)*5;ctx.beginPath();ctx.ellipse(x,vh*(.23+i%2*.04),vw*.04,vh*.12,0,0,Math.PI*2);ctx.fill();}
+  } else if (key === 'winter') {
+    // Frosted sky, layered snow peaks and dark evergreen forest.
+    const sun=ctx.createRadialGradient(vw*.76,vh*.2,1,vw*.76,vh*.2,vh*.32);
+    sun.addColorStop(0,'rgba(244,253,255,.8)');sun.addColorStop(.3,'rgba(204,239,255,.28)');sun.addColorStop(1,'rgba(200,235,255,0)');
+    ctx.fillStyle=sun;ctx.fillRect(0,0,vw,vh*.65);
+    const count=isEcon?6:10, step=vw/count;
+    for(let i=0;i<count+1;i++){
+      const x=i*step,peak=vh*(.27+hash(i*9)*.18),base=vh*.7;
+      ctx.fillStyle=i%2?'#6d9bad':'#7eacbc';ctx.beginPath();ctx.moveTo(x-step*.7,base);ctx.lineTo(x,peak);ctx.lineTo(x+step*.75,base);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(233,249,252,.82)';ctx.beginPath();ctx.moveTo(x-step*.22,peak+(base-peak)*.31);ctx.lineTo(x,peak);ctx.lineTo(x+step*.25,peak+(base-peak)*.32);ctx.lineTo(x+step*.05,peak+(base-peak)*.21);ctx.lineTo(x-step*.08,peak+(base-peak)*.26);ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle='rgba(19,48,62,.72)';
+    for(let i=0;i<(isEcon?12:24);i++){const x=vw*i/(isEcon?11:23),h=vh*(.035+hash(i*17)*.055),base=vh*.75;ctx.beginPath();ctx.moveTo(x-h*.45,base);ctx.lineTo(x,base-h);ctx.lineTo(x+h*.45,base);ctx.closePath();ctx.fill();}
+  } else if (key === 'aurora') {
     // --- AURORA: Starfield + Shimmering Multi-Band Northern Lights + Pine Silhouettes ---
     drawStars(58, 0.58, '#e2f1ff');
 
@@ -9375,6 +9446,21 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         ctx.restore();
       }
 
+      function drawSmokeCloud(cloud) {
+        const r=cloud.radius||105, tick=reducedMotion.matches?0:state.time;
+        ctx.save();
+        const drift=Math.sin(tick*.025+cloud.x*.02)*3;
+        // Overlapping soft lobes produce a screen without frame-by-frame random flicker.
+        const lobes=[[-.45,.05,.62],[.42,.02,.65],[0,-.22,.74],[0,.12,.72]];
+        for(const [ox,oy,size] of lobes){
+          const x=cloud.x+ox*r+drift,y=cloud.y+oy*r,rad=r*size;
+          const grad=ctx.createRadialGradient(x,y,0,x,y,rad);
+          grad.addColorStop(0,'rgba(36,49,65,0.96)');grad.addColorStop(.68,'rgba(63,78,94,0.91)');grad.addColorStop(1,'rgba(95,111,126,0)');
+          ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();
+        }
+        ctx.restore();
+      }
+
       function drawProjectile(p) {
         ctx.save();
         // Glowing anime ribbon trail
@@ -9437,6 +9523,13 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
           mg.addColorStop(0, '#ffffff'); mg.addColorStop(0.5, '#cbd5e1'); mg.addColorStop(1, '#475569');
           ctx.fillStyle = mg; ctx.beginPath(); ctx.moveTo(-10, -3.4); ctx.lineTo(7, -3.4); ctx.lineTo(15, 0); ctx.lineTo(7, 3.4); ctx.lineTo(-10, 3.4); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(7, -3.2); ctx.lineTo(15, 0); ctx.lineTo(7, 3.2); ctx.closePath(); ctx.fill();
+        } else if (p.weapon.type === 'ricochet') {
+          ctx.rotate(ang);
+          const metal=ctx.createLinearGradient(0,-5,0,5);
+          metal.addColorStop(0,'#fff7d6');metal.addColorStop(.4,'#d9a83a');metal.addColorStop(1,'#704514');
+          ctx.fillStyle=metal;ctx.strokeStyle='#241b13';ctx.lineWidth=1.5;
+          ctx.beginPath();ctx.moveTo(-9,-4);ctx.lineTo(4,-4);ctx.lineTo(13,0);ctx.lineTo(4,4);ctx.lineTo(-9,4);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#fff4b1';ctx.beginPath();ctx.moveTo(-4,-3);ctx.lineTo(3,-3);ctx.stroke();
         } else if (p.weapon.type === 'blackhole') {
           // Gravitational Singularity Orb
           const bhg = ctx.createRadialGradient(0, 0, 3, 0, 0, 14);

@@ -1,10 +1,12 @@
 # Worta Tank Multiplayer
 
-لعبة دبابات أندرويد باسم الحزمة `com.worta.tanks`. الإصدار `1.0.1`، ورقم البناء `2`. تدعم أندرويد 8.0 أو أحدث، والوضعين الطولي والعرضي.
+لعبة دبابات أندرويد باسم الحزمة `com.worta.tanks`، تتطلب أندرويد 8.0 أو أحدث وتعمل بالوضع العرضي.
+
+**[تنزيل أحدث APK موقّع مباشرة](https://github.com/almhtrf111312/Tank/releases/download/latest-apk/tank-multiplayer.apk)** — يُحدّث بعد نجاح بناء `main` ونشره. ثبّت النسخة نفسها على جميع أجهزة اللعب الشبكي.
 
 ## التشغيل
 
-ثبّت نفس APK على أجهزة اللاعبين، ثم اتصلوا بنفس شبكة الواي فاي. المضيف يفتح «غرف اللعب»، ويختار العدد والدم وينشئ غرفة. البقية يدخلون الرقم المكوّن من أربع خانات ويضغطون «أنا جاهز». يبدأ المضيف عندما يكتمل العدد والجاهزية.
+ثبّت نفس APK على أجهزة اللاعبين، ثم اتصلوا بنفس شبكة الواي فاي. المضيف يفتح «غرف اللعب»، ويختار العدد والدم وينشئ غرفة. البقية يدخلون الرقم المكوّن من ست خانات ويضغطون «أنا جاهز». يبدأ المضيف عندما يكتمل العدد والجاهزية.
 
 اللعبة تستضيف خادم الغرفة داخل التطبيق. اكتشاف المضيف يستخدم Android NSD، ونقل الرسائل يستخدم HTTP داخل الشبكة المحلية. الرسومات والأصوات واللعبة مضمّنة في التطبيق، ولا يحتاج اللعب إلى إنترنت أو تنزيل مكتبات. أبقِ تطبيق المضيف مفتوحًا أثناء المعركة. إعداد عزل الأجهزة في بعض الراوترات وشبكات الضيوف قد يمنع اكتشاف الغرف والتواصل.
 
@@ -22,8 +24,7 @@
 
 عند الدفع إلى `main` يبدأ Workflow باسم **Build Tank Multiplayer APK**. يمكن تشغيله أيضًا من **Actions → Build Tank Multiplayer APK → Run workflow**.
 
-ينفّذ الاختبارات، ثم البناء وفحص Android Lint. بعد نجاحه، افتح النتيجة ونزّل Artifact باسم `tank-android`. يحتوي ملف APK وZIP للمصدر، وكلاهما يحمل رقم الإصدار.
-
+ينشر Workflow البناء ملف APK موقّعاً واحداً في Artifact باسم `tank-android` (تنزيل Artifact من Actions يكون داخل ZIP)، ويحدّث رابط الإصدار المباشر أعلاه من فرع `main` فقط. يظل آخر ملف منشور متاحاً إذا فشل البناء قبل النشر. يصدر GitHub تلقائياً أرشيفات كود المصدر على صفحة الإصدارات؛ هذه ليست مخرجات Workflow. اختبارات PR والبناء التجريبي وLint في Workflow منفصل اسمه **Pull request validation**.
 يزيد رقم البناء تلقائيًا مع رقم تشغيل GitHub Actions، ويُلحقه باسم الإصدار. لتغيير الإصدار الأساسي عدّل `baseVersion` في `app/build.gradle`. احتفظ بمفتاح التوقيع نفسه حتى تقبل الأجهزة التحديث فوق النسخة السابقة.
 
 ## التوقيع
@@ -35,7 +36,7 @@
 - TANK_KEY_ALIAS
 - TANK_KEY_PASSWORD
 
-عند غياب بيانات التوقيع، يبني Workflow نسخة unsigned للتحقق من التجميع وLint. التثبيت يتطلب توقيع APK بالمفتاح الخاص المحفوظ. تغيير المفتاح لاحقًا يؤثر على التحديث فوق الإصدارات المثبتة.
+عند غياب بيانات التوقيع يفشل بناء الإصدار ولا يُنشر APK. يفحص Workflow بصمة شهادة التوقيع قبل النشر. تغيير المفتاح يؤثر على تثبيت التحديث فوق الإصدارات السابقة.
 
 ## التحقق المنفّذ
 
@@ -133,3 +134,10 @@ Automated coverage: `TANK_GAME_TEST=battle-polish.cjs python3 tests/run-game.py`
 - The charging bar moves 20% slower (on hosts and guests). A two-second, non-interactive centre-screen indicator shows the new wind direction and strength at each turn. Repeated network state does not replay it; reduced-motion settings suppress its transition.
 
 Tests: `TANK_GAME_TEST=climb-ai.cjs python3 tests/run-game.py`, `TANK_GAME_TEST=climb-network.cjs python3 tests/run-game.py`, `TANK_GAME_TEST=wind-charge.cjs python3 tests/run-game.py`, plus existing server, network and browser regressions. The climbing model is an arcade grip, not a full rigid-body simulation; test actual touch, performance, terrain and Wi-Fi on Android devices.
+
+## 1.7.0 — المدينة والثلوج والأسلحة الجديدة
+
+- ساحتا المدينة المدمّرة والقمم الجليدية بتضاريس وخلفيات مختلفتين.
+- الستار الدخاني يحجب منطقة الاصطدام بصرياً حتى نهاية دور اللاعب التالي دون إحداث ضرر أو تغيير التضاريس؛ لا يمنع التصويب آلياً. القذيفة المرتدة ترتد مرة عن التضاريس وتنفجر عند الاصطدام التالي أو إصابة دبابة مباشرة.
+- تتم محاكاة التأثيرات ومدة الدخان على المضيف ومزامنتها مع الضيوف واستعادة حالتها عند إعادة الاتصال. يتطلب بروتوكول الشبكة 7 تحديث كل الأجهزة.
+- يلزم اختبار الأجهزة الفعلية للتأكد من اللمس والأداء والاتصال عبر Wi-Fi.
