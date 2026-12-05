@@ -25,7 +25,7 @@ a.selectWeapon('itano'); assert.notEqual(p.el('quickWeaponsBar').children[0],fir
 let stopped=0,started=0; a.sfx.stopChargeTone=()=>stopped++;a.sfx.startChargeTone=()=>started++;
 a.state.charging=true; p.el('btnMute').dispatch('click',{}); assert.equal(stopped,1);p.el('btnMute').dispatch('click',{});assert.equal(started,1);a.state.charging=false;
 // AI only spends the beam if its target lies within the real beam range.
-a.config.mode='pvai';a.startNewGame(994,0);a.state.activeIdx=1;
+a.config.mode='pvai';a.config.aiLevel='medium';a.startNewGame(994,0);a.state.activeIdx=1;
 const ai=a.state.tanks[1], target=a.state.tanks[0];ai.x=1560;target.x=40;ai.y=target.y=300;
 assert.equal(a.canBeamReach(ai,target),false);a.terrain().fill(0);
 for(const id of Object.keys(ai.ammo))if(id!=='shell'&&id!=='kame')ai.ammo[id]=0;

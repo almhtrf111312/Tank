@@ -124,3 +124,12 @@ Run `TANK_GAME_TEST=visual-effects.cjs python3 tests/run-game.py` for the effect
 - Quick weapon buttons are reused between unchanged HUD updates and have accessible labels; exhausted weapons are disabled. Muting stops an active charging tone.
 
 Automated coverage: `TANK_GAME_TEST=battle-polish.cjs python3 tests/run-game.py`, the existing LAN and gameplay regressions, and the Chromium layout test. Physical-device input, Wi-Fi and frame-rate testing are still required; no claim of measured mobile performance is made.
+
+## 1.6.3 — Climbing, difficulty and wind
+
+- Normal/easy is now labelled «سهل جداً», uses only the basic shell and has substantially less accurate aim. Medium uses a more limited arsenal and more accurate aim; hard can choose the full arsenal, with defense and teleport depending on the situation. Existing `normal` room settings remain compatible.
+- Driving towards a steep wall grips and climbs it; driving away descends along it. The hull rotates with the wall, and grips remain while stationary. Controlled climbing uses less fuel than horizontal driving. An unsupported gap or a blocked ceiling can still stop the tank rather than letting it fly through terrain.
+- A hit releases the wall grip, and existing knockback, falling and fall-damage rules apply. Thin terrain supports do not crumble during a peaceful aiming turn, but can crumble after damage or during a shot. Host authority and network protocol are unchanged.
+- The charging bar moves 20% slower (on hosts and guests). A two-second, non-interactive centre-screen indicator shows the new wind direction and strength at each turn. Repeated network state does not replay it; reduced-motion settings suppress its transition.
+
+Tests: `TANK_GAME_TEST=climb-ai.cjs python3 tests/run-game.py`, `TANK_GAME_TEST=climb-network.cjs python3 tests/run-game.py`, `TANK_GAME_TEST=wind-charge.cjs python3 tests/run-game.py`, plus existing server, network and browser regressions. The climbing model is an arcade grip, not a full rigid-body simulation; test actual touch, performance, terrain and Wi-Fi on Android devices.
