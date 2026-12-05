@@ -4,7 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: tank-apk-release
+  cancel-in-progress: false
 jobs:
   apk:
     runs-on: ubuntu-24.04
@@ -36,26 +39,37 @@ jobs:
           TANK_KEY_ALIAS: ${{ secrets.TANK_KEY_ALIAS }}
           TANK_KEY_PASSWORD: ${{ secrets.TANK_KEY_PASSWORD }}
         run: gradle --no-daemon :app:assembleRelease
-      - name: Package APK and source
+      - name: Verify and package APK
         run: |
-          VERSION=$(sed -n "s/.*baseVersion = '\([^']*\)'.*/\1/p" app/build.gradle)
-          VERSION="$VERSION.$GITHUB_RUN_NUMBER"
-          mkdir -p deliverables/apk deliverables/source
+          mkdir -p deliverables
           APK=app/build/outputs/apk/release/app-release.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/tank-signature.txt"
           grep -q 'certificate SHA-256 digest: 5fe6429665cafb6a9594cfd6d77d84c672ee2bc44ae9c5d2b3f5fd3ad65c075c' "$RUNNER_TEMP/tank-signature.txt"
-          cp "$APK" "deliverables/apk/tank-multiplayer-$VERSION.apk"
-          git archive --format=zip --output="deliverables/source/tank-source-$VERSION.zip" HEAD
+          cp "$APK" deliverables/tank-multiplayer.apk
       - uses: actions/upload-artifact@v4
         with:
           name: tank-android
-          path: deliverables/apk/*.apk
+          path: deliverables/tank-multiplayer.apk
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tank-source
-          path: deliverables/source/*.zip
-          if-no-files-found: error
+      - name: Publish latest signed APK
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Serialized runs and the recorded run number prevent an older rerun
+          # from replacing a newer successful build.
+          if gh release view latest-apk --json body > "$RUNNER_TEMP/release.json" 2>/dev/null; then
+            previous=$(jq -r '.body | capture("Build run: (?<n>[0-9]+)").n // "0"' "$RUNNER_TEMP/release.json")
+            if (( GITHUB_RUN_NUMBER <= previous )); then
+              echo "A newer or identical build is already published."
+              exit 0
+            fi
+            gh release upload latest-apk deliverables/tank-multiplayer.apk --clobber
+            gh release edit latest-apk --latest --title "Latest Tank APK" --notes "Build run: $GITHUB_RUN_NUMBER | Commit: $GITHUB_SHA"
+          else
+            gh release create latest-apk deliverables/tank-multiplayer.apk --target "$GITHUB_SHA" --latest --title "Latest Tank APK" --notes "Build run: $GITHUB_RUN_NUMBER | Commit: $GITHUB_SHA"
+          fi
       - name: Remove temporary signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/tank-release.jks"
