@@ -29,6 +29,11 @@ for(let i=0;i<180;i++)a.stepPhysics();a.state.keys.right=false;assert.ok(t.x-200
 flat();{const m=a.terrain(),w=a.WORLD_W;for(let y=200;y<650;y++)m.fill(1,y*w+500,y*w+900);}
 t=a.state.tanks[0];Object.assign(t,{x:490,y:600,vx:0,vy:0,surfaceGrip:true,surfaceAngle:-Math.PI/2,wallGrip:1,wasGrounded:true,fuel:100});a.state.keys.right=true;
 for(let i=0;i<180;i++)a.stepPhysics();a.state.keys.right=false;assert.ok(600-t.y>185&&600-t.y<205,'wall fuel uses same distance budget');assert.equal(t.fuel,0);
+// A steep naturally generated cave spawn can begin slightly overlapping rock;
+// tracks must work their way out instead of getting permanently stuck.
+a.config.theme='caves';a.startNewGame(44,0);t=a.state.tanks[0];const caveStart=t.x;a.state.keys.right=true;
+for(let i=0;i<150;i++)a.stepPhysics();a.state.keys.right=false;assert.ok(t.x-caveStart>100,'steep cave spawn is traversable');
+a.config.theme='aurora';
 // Opponent has a full two seconds of visible, gradual aiming, then the impact stays in focus.
 a.config.mode='pvai';a.config.aiLevel='normal';p.el('seatCount').value='2';a.startNewGame(442,0);a.beginTurn(1,0);t=a.state.tanks[1];
 assert.match(p.el('turnStatus').textContent,/الكمبيوتر/);assert.ok(p.el('toastBanner').textContent.includes(t.name));

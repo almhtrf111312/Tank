@@ -7454,21 +7454,24 @@ const sfx = new SoundFX();
         const speed=Math.min(Math.abs(dx),t.fuel*2),dir=Math.sign(dx);
         let angle=Number.isFinite(t.surfaceAngle)?t.surfaceAngle:(t.wallGrip?-t.wallGrip*Math.PI/2:Math.max(-1.4,Math.min(1.4,t.slope||0)));
         const wrap=v=>Math.atan2(Math.sin(v),Math.cos(v));
-        let best=null;
+        let best=null,baseline=0;
+        for(let k=0;k<12;k++){const a=k*Math.PI/6;if(isSolid(t.x+Math.cos(a)*9,t.y+Math.sin(a)*9))baseline++;}
         for(let i=-12;i<=12;i++){
           const travel=angle+i*Math.PI/24;
           const x=t.x+dir*speed*Math.cos(travel),y=t.y+dir*speed*Math.sin(travel);
           if(x<28||x>WORLD_W-28||y<12||y>WORLD_H-12)continue;
-          let blocked=false;
-          for(let k=0;k<12;k++){const a=k*Math.PI/6;if(isSolid(x+Math.cos(a)*9,y+Math.sin(a)*9)){blocked=true;break;}}
-          if(blocked)continue;
+          let blocked=0;
+          for(let k=0;k<12;k++){const a=k*Math.PI/6;if(isSolid(x+Math.cos(a)*9,y+Math.sin(a)*9))blocked++;}
+          // Spawn and landing may slightly overlap a steep surface; allow only
+          // moves that maintain or reduce that overlap, never deeper into rock.
+          if(blocked>baseline)continue;
           // Search nearby contact directions. Prefer a continuous track orientation.
           for(let j=-8;j<=8;j++){
             const surface=travel+j*Math.PI/36, down=surface+Math.PI/2;
             let distance=0;
             for(let r=10;r<=17;r+=1){if(isSolid(x+Math.cos(down)*r,y+Math.sin(down)*r)){distance=r;break;}}
             if(!distance)continue;
-            const score=Math.abs(i)*.18+Math.abs(j)*.055+Math.abs(distance-12)*.08;
+            const score=blocked*2+Math.abs(i)*.18+Math.abs(j)*.055+Math.abs(distance-12)*.08;
             if(!best||score<best.score)best={x,y,angle:surface,score};
           }
         }
