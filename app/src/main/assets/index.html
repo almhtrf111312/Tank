@@ -6887,10 +6887,12 @@ const sfx = new SoundFX();
           if (weapon.type === 'mirv' && age > 16 && vy > 0.6) break;
           const steps = Math.max(1, Math.ceil(Math.hypot(vx, vy) / 3.5));
           for (let i = 0; i < steps; i++) {
-            const probe={x,y,vx,vy};
-            const bounced=reflectArenaStep(probe,x+vx/steps,y+vy/steps);
-            ({x,y,vx,vy}=probe);
-            if(bounced)break;
+            const nx=x+vx/steps,ny=y+vy/steps;
+            if(nx<0||nx>=WORLD_W||ny<0||ny>=WORLD_H){
+              const probe={x,y,vx,vy};reflectArenaStep(probe,nx,ny);
+              ({x,y,vx,vy}=probe);break;
+            }
+            x=nx;y=ny;
             if (age > 5 && target?.hp > 0 && Math.hypot(target.x - x, target.y - 6 - y) < 22)
               return {x, y, hit:true};
             if ((age > 5 && Math.hypot(tank.x - x, tank.y - 6 - y) < 22) || isSolid(x, y))
