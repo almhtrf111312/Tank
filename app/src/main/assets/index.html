@@ -5732,7 +5732,7 @@ const sfx = new SoundFX();
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=11;
+      const PROTOCOL=12;
       const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35,ricochet:28,freeze:18,roller:28};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
@@ -6523,7 +6523,7 @@ const sfx = new SoundFX();
         const path=traceBeam(tank,angle,weapon);
         const dx=target.x-path.x,dy=target.y-6-path.y;
         const along=dx*path.dx+dy*path.dy;
-        return along>=0 && along<=path.distance && Math.abs(dx*path.dy-dy*path.dx)<weapon.hitRadius && !firstShieldCrossing(path.x,path.y,target.x,target.y-6);
+        return along>=0 && along<=path.distance && Math.abs(dx*path.dy-dy*path.dx)<weapon.hitRadius && !beamShieldCrossing({...path,ex:target.x,ey:target.y-6},weapon.width);
       }
 
       function fireBeam({tank, angle, weapon}) {
@@ -6531,8 +6531,8 @@ const sfx = new SoundFX();
         tank.recoil = 10;
         sfx.playDrill();
         // A beam entering a covered arc stops at it; outgoing beams remain free.
-        const shieldHit=firstShieldCrossing(path.x,path.y,path.ex,path.ey);
-        if(shieldHit){path.ex=shieldHit.x;path.ey=shieldHit.y;path.distance*=shieldHit.u;shieldImpact(shieldHit);}
+        const shieldHit=beamShieldCrossing(path,weapon.width);
+        if(shieldHit){path.distance*=shieldHit.u;path.ex=path.x+path.dx*path.distance;path.ey=path.y+path.dy*path.distance;shieldImpact(shieldHit);}
         // Energy beam damages tanks without excavating terrain.
         let firstHit = null;
         let nearest = Infinity;
@@ -6741,7 +6741,9 @@ const sfx = new SoundFX();
       // Reference model: 120px radius, 8px stroke and 90px-wide tank,
       // scaled by the same 0.56 as the in-game tank. Angles rotate with tracks.
       const SHIELD_RADIUS=120*.56, SHIELD_WIDTH=8*.56;
-      const SHIELD_ARCS=[[-121,-59],[-27,18],[162,207]];
+      // 100° top arc; 24° openings sit lower on each side. Shorter
+      // 34° side arcs keep the same lower endpoints and overall silhouette.
+      const SHIELD_ARCS=[[-140,-40],[-16,18],[162,196]];
       function shieldCenter(t){const a=t.slope||0;return {x:t.x+Math.sin(a)*5.5,y:t.y-Math.cos(a)*5.5};}
       function shieldCrossing(t,x1,y1,x2,y2){
         if(!t || t.hp<=0 || t.shield<=0)return null;
@@ -6759,6 +6761,22 @@ const sfx = new SoundFX();
       }
       function firstShieldCrossing(x1,y1,x2,y2){
         let best=null;for(const t of state.tanks){const hit=shieldCrossing(t,x1,y1,x2,y2);if(hit&&(!best||hit.u<best.u))best=hit;}return best;
+      }
+      // The bright core, not the wide transparent glow, collides. Sample its
+      // width so grazing an arc is blocked even when the centre is in a gap.
+      function beamShieldCrossing(path,width){
+        const half=width*.36/2,steps=Math.max(1,Math.ceil(half*2));let best=null;
+        for(const tank of state.tanks){
+          const c=shieldCenter(tank);
+          // A beam originating inside a dome may exit it without being stopped.
+          if(Math.hypot(path.x-c.x,path.y-c.y)<=SHIELD_RADIUS)continue;
+          for(let i=0;i<=steps;i++){
+            const offset=-half+(2*half*i/steps),ox=-path.dy*offset,oy=path.dx*offset;
+            const hit=shieldCrossing(tank,path.x+ox,path.y+oy,path.ex+ox,path.ey+oy);
+            if(hit&&(!best||hit.u<best.u))best=hit;
+          }
+        }
+        return best;
       }
       function shieldImpact(hit,remote=false){
         hit.tank.shieldFlash=18;hit.tank.shieldFlashSegment=hit.segment;
