@@ -55,4 +55,11 @@ jobs:
           node-version: '22'
       - run: npm ci --prefix tests --ignore-scripts
       - run: node tests/node_modules/playwright/cli.js install --with-deps chromium
-      - run: TANK_GAME_TEST=visual-layout.cjs python3 tests/run-game.py
+      - name: Test browser layout
+        run: |
+          if ! TANK_GAME_TEST=visual-layout.cjs python3 tests/run-game.py > "$RUNNER_TEMP/browser-test.log" 2>&1; then
+            cat "$RUNNER_TEMP/browser-test.log"
+            tail -n 18 "$RUNNER_TEMP/browser-test.log" | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/browser-test.log"
