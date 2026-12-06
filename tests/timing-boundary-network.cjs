@@ -18,6 +18,6 @@ const assert=require('node:assert/strict');const {page,frames}=require('./game.c
  const impacts=h.api.state.netImpacts.length;
  h.api.state.projectiles=[{weapon:h.api.getWeapon('shell'),x:-79,y:120,vx:-8,vy:0,ownerIdx:2,age:10,trail:[],color:'#fbbf24'}];
  frames([h],1);assert.equal(h.api.state.projectiles[0].escapedArena,true,'projectile passes through gap');assert.ok(h.api.state.projectiles[0].vx<0);assert.equal(h.api.state.netImpacts.length,impacts);
- frames([h],20);await drain();await g.api.recoverSession(g.api.session());assert.equal(g.api.state.projectiles.length,0,'gap escape survives resynchronization');
+ frames([h],20);assert.equal(h.api.state.projectiles.length,0);await drain();frames([h],8);await drain();await g.api.recoverSession(g.api.session());assert.equal(g.api.state.projectiles.length,0,'gap escape survives resynchronization');
  console.log('PASS LAN AI name and pacing plus authoritative boundary reflection and snapshot recovery');
 })().catch(e=>{console.error(e);process.exitCode=1});
