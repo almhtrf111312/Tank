@@ -29,6 +29,15 @@ for(let i=0;i<180;i++)a.stepPhysics();a.state.keys.right=false;assert.ok(t.x-200
 flat();{const m=a.terrain(),w=a.WORLD_W;for(let y=200;y<650;y++)m.fill(1,y*w+500,y*w+900);}
 t=a.state.tanks[0];Object.assign(t,{x:490,y:600,vx:0,vy:0,surfaceGrip:true,surfaceAngle:-Math.PI/2,wallGrip:1,wasGrounded:true,fuel:100});a.state.keys.right=true;
 for(let i=0;i<180;i++)a.stepPhysics();a.state.keys.right=false;assert.ok(600-t.y>185&&600-t.y<205,'wall fuel uses same distance budget');assert.equal(t.fuel,0);
+// The identical wall costs less only in the direction of descent.
+function wallFuel(direction){
+  flat();const m=a.terrain(),w=a.WORLD_W;for(let y=100;y<650;y++)m.fill(1,y*w+500,y*w+900);
+  const tank=a.state.tanks[0];Object.assign(tank,{x:490,y:400,vx:0,vy:0,surfaceGrip:true,surfaceAngle:-Math.PI/2,wallGrip:1,wasGrounded:true,fuel:100});
+  a.state.keys[direction]=true;for(let i=0;i<60;i++)a.stepPhysics();a.state.keys[direction]=false;return {spent:100-tank.fuel,y:tank.y};
+}
+const ascent=wallFuel('right'),descent=wallFuel('left');assert.ok(ascent.y<400&&descent.y>400);assert.ok(Math.abs(ascent.spent-51)<1);assert.ok(descent.spent>39&&descent.spent<42,'downhill saves about 20%');
+flat();{const m=a.terrain(),w=a.WORLD_W;for(let y=100;y<650;y++)m.fill(1,y*w+500,y*w+900);}
+t=a.state.tanks[0];Object.assign(t,{x:490,y:300,vx:0,vy:0,surfaceGrip:true,surfaceAngle:-Math.PI/2,wallGrip:1,wasGrounded:true,fuel:1});a.state.keys.left=true;for(let i=0;i<10;i++)a.stepPhysics();a.state.keys.left=false;assert.equal(t.fuel,0,'downhill fuel reaches zero without an infinite fractional remainder');
 // A steep naturally generated cave spawn can begin slightly overlapping rock;
 // tracks must work their way out instead of getting permanently stuck.
 a.config.theme='caves';a.startNewGame(44,0);t=a.state.tanks[0];const caveStart=t.x;a.state.keys.right=true;
@@ -43,17 +52,31 @@ for(let i=0;i<59;i++)a.stepPhysics();assert.equal(a.state.phase,'aim');a.stepPhy
 a.state.projectiles=[];a.state.portals=[];a.state.blackHoles=[];a.state.beams=[];a.state.cracklers=[];a.state.pendingBeam=null;
 a.onProjectileImpact({weapon:a.getWeapon('shell'),x:800,y:180,vx:0,ownerIdx:1,color:'#fbbf24'});a.state.hitStop=0;a.state.phase='firing';a.stepPhysics();assert.equal(a.state.phase,'settle');assert.ok(a.state.settleTimer>=119);assert.ok(a.state.impactFocus.timer>=120);
 for(let i=0;i<118;i++)a.stepPhysics();assert.equal(a.state.activeIdx,1,'AI impact holds for approximately two seconds');
-// All ballistic types reflect off the sides, top, and bottom; the normal component
-// loses ten percent, while the tangential velocity is preserved.
-for(const type of ['shell','itano','drill','ricochet','smoke_screen'])for(const side of ['left','right','top','bottom']){
+// Plates are outside the old arena edges; only their painted spans reflect.
+// Every ballistic type can pass through a gap without an impact or damage.
+for(const type of ['shell','itano','drill','ricochet','smoke_screen'])for(const side of ['left','right','top'])for(const hit of [true,false]){
   flat();a.terrain().fill(0);a.state.tanks.forEach((tank,i)=>{tank.x=500+i*300;tank.y=500;});
-  const shot={weapon:a.getWeapon(type),x:side==='left'?1:side==='right'?1599:200,y:side==='top'?1:side==='bottom'?899:200,vx:side==='left'?-8:side==='right'?8:3,vy:side==='top'?-8:side==='bottom'?8:3,ownerIdx:0,age:10,trail:[],bouncesLeft:1,homingDelay:999,color:'#fff'};
-  a.state.phase='firing';a.state.turnFired=true;a.state.projectiles=[shot];a.stepPhysics();
-  assert.equal(a.state.projectiles.length,1,`${type} ${side} stays alive`);assert.ok(shot.x>=0&&shot.x<1600&&shot.y>=0&&shot.y<900);
-  if(side==='left')assert.ok(shot.vx>0);if(side==='right')assert.ok(shot.vx<0);if(side==='top')assert.ok(shot.vy>0);if(side==='bottom')assert.ok(shot.vy<0);
-  assert.equal(shot.bouncesLeft,1,'arena bounce does not consume terrain ricochet');
-  if(side==='left'||side==='right')assert.ok(Math.abs(Math.abs(shot.vx)-7.2)<1e-8,'normal component loses exactly ten percent');
-  else assert.ok(Math.abs(shot.vx-3)<1e-8,'tangential component remains unchanged');
+  const shot={weapon:a.getWeapon(type),x:side==='left'?-79:side==='right'?1679:(hit?80:190),y:side==='top'?-239:(hit?200:120),vx:side==='left'?-8:side==='right'?8:0,vy:side==='top'?-8:0,ownerIdx:0,age:10,trail:[],bouncesLeft:1,homingDelay:999,color:'#fff'};
+  a.state.phase='firing';a.state.turnFired=true;a.state.projectiles=[shot];const hp=a.state.tanks.map(t=>t.hp),mask=a.mask();a.stepPhysics();
+  assert.equal(a.state.projectiles.length,1,`${type} ${side} remains visible immediately after crossing`);
+  assert.deepEqual(a.state.tanks.map(t=>t.hp),hp);assert.equal(a.mask(),mask);
+  if(hit){
+    if(side==='left')assert.ok(shot.vx>0);if(side==='right')assert.ok(shot.vx<0);if(side==='top')assert.ok(shot.vy>0);
+    assert.equal(shot.bouncesLeft,1,'arena bounce does not consume terrain ricochet');
+    if(side!=='top')assert.ok(Math.abs(Math.abs(shot.vx)-7.2)<1e-8,'normal component loses ten percent');
+    else assert.ok(Math.abs(shot.vx)<1e-8,'tangential component remains unchanged');
+  }else{
+    assert.equal(shot.escapedArena,true,'gap crossing continues outward');
+    if(side==='left')assert.ok(shot.x<-80&&shot.vx<0);if(side==='right')assert.ok(shot.x>1680&&shot.vx>0);if(side==='top')assert.ok(shot.y<-240&&shot.vy<0);
+    for(let i=0;i<61&&a.state.projectiles.length;i++)a.stepPhysics();
+    assert.equal(a.state.projectiles.length,0,'escaped shot is cleaned up');
+    assert.deepEqual(a.state.tanks.map(t=>t.hp),hp);assert.equal(a.mask(),mask);
+  }
+}
+// The former world edges are now well inside the rail planes.
+for(const side of ['left','right','top']){
+  flat();a.terrain().fill(0);const shot={weapon:a.getWeapon('shell'),x:side==='left'?1:side==='right'?1599:80,y:side==='top'?1:200,vx:side==='left'?-8:side==='right'?8:0,vy:side==='top'?-8:0,ownerIdx:0,age:10,trail:[],color:'#fff'};
+  a.state.phase='firing';a.state.turnFired=true;a.state.projectiles=[shot];a.stepPhysics();assert.equal(a.state.projectiles.length,1);assert.ok(side==='left'?shot.vx<0:side==='right'?shot.vx>0:shot.vy<0,'old border does not bounce');
 }
 a.render();
-console.log('PASS two-second AI pacing, full curved/inverted tracks, equal fuel budgets and universal ballistic boundary reflection');
+console.log('PASS AI pacing, curved tracks, consistent uphill fuel, and segmented rail-only rebounds');

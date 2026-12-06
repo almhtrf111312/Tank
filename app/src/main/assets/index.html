@@ -5724,7 +5724,7 @@ const sfx = new SoundFX();
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=8;
+      const PROTOCOL=9;
       const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35,ricochet:28};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
@@ -6861,13 +6861,41 @@ const sfx = new SoundFX();
         return state.wind * 0.045 * ({drill:0.45, blackhole:0.45, plasma:0.65}[type] ?? 1);
       }
 
-      // The segmented rails mark an indestructible arena boundary. The invisible
-      // gaps are also reflective so a projectile cannot escape between the plates.
-      function reflectArenaStep(p, x, y) {
-        let hit=false;
-        if(x<0 || x>=WORLD_W){p.vx=(x<0?1:-1)*Math.abs(p.vx)*.9;x=Math.max(.1,Math.min(WORLD_W-.1,x));hit=true;}
-        if(y<0 || y>=WORLD_H){p.vy=(y<0?1:-1)*Math.abs(p.vy)*.9;y=Math.max(.1,Math.min(WORLD_H-.1,y));hit=true;}
-        p.x=x;p.y=y;return hit;
+      // Solid segmented plates lie outside the terrain, leaving genuine gaps.
+      // The same geometry drives rendering, projectile simulation and AI tracing.
+      const ARENA_RAILS = (()=>{
+        const left=-80,right=WORLD_W+80,top=-240,plates=[];
+        for(let x=45;x<WORLD_W-50;x+=185)plates.push({axis:'y',at:top,start:x,end:Math.min(x+105,WORLD_W-45)});
+        for(let y=-180;y<WORLD_H-40;y+=165){
+          const end=Math.min(y+95,WORLD_H-40);
+          plates.push({axis:'x',at:left,start:y,end},{axis:'x',at:right,start:y,end});
+        }
+        return {left,right,top,plates};
+      })();
+      // Returns bounce/escape only when crossing the outer rail plane. A gap
+      // lets the shot leave without damage; there is no invisible reflective wall.
+      function arenaProjectileStep(p,x,y){
+        let crossing=null;
+        const check=(axis,at,from,to,otherFrom,otherTo)=>{
+          if((from-at)*(to-at)>0 || from===to)return;
+          const time=(at-from)/(to-from);
+          if(time<0||time>1 || (crossing&&time>=crossing.time))return;
+          const along=otherFrom+(otherTo-otherFrom)*time;
+          const plate=ARENA_RAILS.plates.find(r=>r.axis===axis&&r.at===at&&along>=r.start-5&&along<=r.end+5);
+          crossing={axis,at,time,along,plate};
+        };
+        if(x<ARENA_RAILS.left&&p.x>=ARENA_RAILS.left)check('x',ARENA_RAILS.left,p.x,x,p.y,y);
+        if(x>ARENA_RAILS.right&&p.x<=ARENA_RAILS.right)check('x',ARENA_RAILS.right,p.x,x,p.y,y);
+        if(y<ARENA_RAILS.top&&p.y>=ARENA_RAILS.top)check('y',ARENA_RAILS.top,p.y,y,p.x,x);
+        if(!crossing){p.x=x;p.y=y;return null;}
+        if(crossing.axis==='x'){
+          p.x=crossing.at+(crossing.at===ARENA_RAILS.left?.01:-.01);p.y=crossing.along;
+          if(crossing.plate)p.vx=-p.vx*.9;
+        }else{
+          p.x=crossing.along;p.y=crossing.at+.01;
+          if(crossing.plate)p.vy=-p.vy*.9;
+        }
+        return crossing.plate?'bounce':'escape';
       }
       function recordArenaBounce(p){
         spawnRicochetSparks(p.x,p.y);
@@ -6888,17 +6916,18 @@ const sfx = new SoundFX();
           const steps = Math.max(1, Math.ceil(Math.hypot(vx, vy) / 3.5));
           for (let i = 0; i < steps; i++) {
             const nx=x+vx/steps,ny=y+vy/steps;
-            if(nx<0||nx>=WORLD_W||ny<0||ny>=WORLD_H){
-              const probe={x,y,vx,vy};reflectArenaStep(probe,nx,ny);
-              ({x,y,vx,vy}=probe);break;
-            }
-            x=nx;y=ny;
+            if(nx<ARENA_RAILS.left||nx>ARENA_RAILS.right||ny<ARENA_RAILS.top){
+              const probe={x,y,vx,vy},result=arenaProjectileStep(probe,nx,ny);
+              ({x,y,vx,vy}=probe);
+              if(result==='escape')return {x,y,hit:false};
+              if(result==='bounce')break;
+            }else{x=nx;y=ny;}
             if (age > 5 && target?.hp > 0 && Math.hypot(target.x - x, target.y - 6 - y) < 22)
               return {x, y, hit:true};
             if ((age > 5 && Math.hypot(tank.x - x, tank.y - 6 - y) < 22) || isSolid(x, y))
               return {x, y, hit:false};
           }
-          if (x < -160 || x > WORLD_W + 160 || y > WORLD_H + 80) break;
+          if (x < ARENA_RAILS.left-80 || x > ARENA_RAILS.right+80 || y < ARENA_RAILS.top-80 || y > WORLD_H+80) break;
           if (drawDot && age % 3 === 0) drawDot(x, y, age);
         }
         return {x, y, hit:false};
@@ -7184,13 +7213,19 @@ const sfx = new SoundFX();
         for (let i = state.projectiles.length - 1; i >= 0; i--) {
           const p = state.projectiles[i];
           p.age++;
-          // Limit pathological homing loops while still keeping all shots in the arena.
-          if(p.age>900 && p.fuse===undefined){onProjectileImpact(p);state.projectiles.splice(i,1);continue;}
-          if((p.x<0||p.x>=WORLD_W||p.y<0||p.y>=WORLD_H) && reflectArenaStep(p,p.x,p.y))recordArenaBounce(p);
+          // Limit pathological homing loops without creating an off-map blast.
+          if(p.age>900 && p.fuse===undefined){state.projectiles.splice(i,1);continue;}
           p.trail.push({ x: p.x, y: p.y });
           if (p.trail.length > (economicQuality()?6:p.weapon.type === 'itano'?16:10)) p.trail.shift();
           if (window.V7Vfx && window.V7Vfx.spawnProjectileTrailVfx) window.V7Vfx.spawnProjectileTrailVfx(state, p, state.time, economicQuality());
 
+          // Once a shot escapes through a gap, show it travelling outward briefly;
+          // disable homing and collision so it cannot turn back or deal damage.
+          if(p.escapedArena){
+            p.x+=p.vx;p.y+=p.vy;p.escapeAge=(p.escapeAge||0)+1;
+            if(p.x<ARENA_RAILS.left-80||p.x>ARENA_RAILS.right+80||p.y<ARENA_RAILS.top-80||p.y>WORLD_H+80||p.escapeAge>=60)state.projectiles.splice(i,1);
+            continue;
+          }
           if (p.fuse !== undefined) {
             if (p.attachedTank) {
               p.x = p.attachedTank.x + p.offsetX;
@@ -7254,7 +7289,11 @@ const sfx = new SoundFX();
 
           for (let s = 0; s < steps; s++) {
             const nx = p.x + p.vx / steps, ny = p.y + p.vy / steps;
-            if(nx<0||nx>=WORLD_W||ny<0||ny>=WORLD_H){reflectArenaStep(p,nx,ny);recordArenaBounce(p);break;}
+            if(nx<ARENA_RAILS.left||nx>ARENA_RAILS.right||ny<ARENA_RAILS.top){
+              const crossing=arenaProjectileStep(p,nx,ny);
+              if(crossing==='escape'){p.x=nx;p.y=ny;p.escapedArena=true;break;}
+              if(crossing==='bounce'){recordArenaBounce(p);break;}
+            }
             // Direct tank hit
             if (p.age > 5) {
               let directTank = null;
@@ -7304,7 +7343,7 @@ const sfx = new SoundFX();
           }
 
           if (removed) { state.projectiles.splice(i, 1); continue; }
-          // Boundary reflection above keeps every ballistic projectile inside the arena.
+          if(p.x<ARENA_RAILS.left-80||p.x>ARENA_RAILS.right+80||p.y<ARENA_RAILS.top-80||p.y>WORLD_H+80)state.projectiles.splice(i,1);
         }
 
         // Update Firework Cracklers (مفرقعات تنفجر بوميض ملون!)
@@ -7451,7 +7490,7 @@ const sfx = new SoundFX();
         if(t.toppledFrames>0 || !dx || t.fuel<=0)return;
         const grounded=isSolid(t.x,t.y+13) && Math.abs(t.vy)<1.5;
         if(!t.surfaceGrip && !t.wallGrip && !grounded)return;
-        const speed=Math.min(Math.abs(dx),t.fuel*2),dir=Math.sign(dx);
+        const speed=Math.min(Math.abs(dx),t.fuel/.4),dir=Math.sign(dx);
         let angle=Number.isFinite(t.surfaceAngle)?t.surfaceAngle:(t.wallGrip?-t.wallGrip*Math.PI/2:Math.max(-1.4,Math.min(1.4,t.slope||0)));
         const wrap=v=>Math.atan2(Math.sin(v),Math.cos(v));
         let best=null,baseline=0;
@@ -7476,9 +7515,15 @@ const sfx = new SoundFX();
           }
         }
         if(!best)return;
-        t.x=best.x;t.y=best.y;t.surfaceGrip=true;t.surfaceAngle=wrap(best.angle);
+        // Downhill motion uses up to 20% less fuel; flat/uphill retains the
+        // existing distance-based cost, even on inverted/curved surfaces.
+        const descent=Math.max(0,best.y-t.y),cost=(speed-.2*descent)*.5;
+        const fraction=Math.min(1,t.fuel/cost);
+        t.x+=(best.x-t.x)*fraction;t.y+=(best.y-t.y)*fraction;
+        t.surfaceGrip=true;t.surfaceAngle=wrap(best.angle);
         t.wallGrip=Math.abs(Math.sin(t.surfaceAngle))>.45?(Math.sin(t.surfaceAngle)<0?1:-1):0;
-        t.vx=t.vy=0;t.fuel=Math.max(0,t.fuel-speed*.5);t.wheelPhase+=dx*.25;t.visualVx=dx;
+        t.vx=t.vy=0;t.fuel=Math.max(0,t.fuel-cost*fraction);
+        if(t.fuel<1e-8)t.fuel=0;t.wheelPhase+=dx*.25;t.visualVx=dx;
         document.getElementById('fuelFill').style.width=`${t.fuel}%`;
         if(state.time%5===0)state.particles.push({type:'smoke',x:t.x-dir*18,y:t.y+4,vx:-dx*.4,vy:-.6,r:5,life:16,maxLife:16,color:'rgba(203,213,225,.45)'});
       }
@@ -9466,15 +9511,15 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
 
       function drawArenaRails(){
         ctx.save();ctx.lineCap='round';
-        // Distinct anchored plates, not a continuous wall; their gaps retain an
-        // invisible safety boundary for projectile reflection.
         function plate(x1,y1,x2,y2){
           ctx.strokeStyle='#263647';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
           ctx.strokeStyle='#91bac8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
           ctx.fillStyle='#f6ca76';for(const [x,y] of [[x1,y1],[x2,y2]]){ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();}
         }
-        for(let x=45;x<WORLD_W-50;x+=185)plate(x,5,Math.min(x+105,WORLD_W-45),5);
-        for(let y=55;y<WORLD_H-40;y+=165){plate(5,y,5,Math.min(y+95,WORLD_H-40));plate(WORLD_W-5,y,WORLD_W-5,Math.min(y+95,WORLD_H-40));}
+        for(const rail of ARENA_RAILS.plates){
+          if(rail.axis==='y')plate(rail.start,rail.at,rail.end,rail.at);
+          else plate(rail.at,rail.start,rail.at,rail.end);
+        }
         ctx.restore();
       }
 

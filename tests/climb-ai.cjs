@@ -42,6 +42,6 @@ assert.ok(medium.size>=3,'medium uses varied weapons');for(const id of medium)as
 a.terrain().fill(0);t.x=300;t.y=400;const target=a.state.tanks[0];target.x=900;target.y=400;
 p.sandbox.Math=Object.create(Math);p.sandbox.Math.random=()=>.95;
 const misses=['normal','medium','hard'].map(level=>{const shot=a.chooseComputerShot(t,target,level);const hit=a.traceShot(t,a.getWeapon('shell'),shot.targetAngle,shot.power,target);return Math.hypot(hit.x-target.x,hit.y-target.y);});
-assert.ok(misses[0]>misses[1]&&misses[0]>misses[2]&&misses[1]<55&&misses[2]<55,`difficulty aim spread ${misses}`);
+assert.ok(misses[0]>misses[1]&&misses[1]>misses[2]&&misses[2]<55,`difficulty aim spread ${misses}`);
 // Movement and weapon tiers are authoritative and do not change protocol or damage.
 console.log('PASS vertical climbs, slopes, wall grip, controlled descent, hit-induced fall, and distinct AI arsenals');
