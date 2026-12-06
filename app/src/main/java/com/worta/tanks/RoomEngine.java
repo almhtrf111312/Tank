@@ -184,7 +184,7 @@ final class RoomEngine {
                         && room.players.values().stream().allMatch(p -> p.ready && p.approved && (!room.format.equals("teams") || p.team>=0)), "بانتظار اكتمال اللاعبين والجاهزية");
                 require(!room.format.equals("teams") || (room.players.values().stream().map(p->p.team).distinct().count()>=2),"يجب وجود لاعب في كل فريق");
                 String theme = Json.text(data, "theme");
-                require(Arrays.asList("aurora", "canyon", "cyber", "sky", "caves", "city", "winter").contains(theme), "ساحة غير صالحة");
+                require(Arrays.asList("aurora", "canyon", "cyber", "sky", "caves", "city", "winter", "island", "oasis").contains(theme), "ساحة غير صالحة");
                 room.seriesRound = room.seriesRound >= room.seriesLength ? 1 : room.seriesRound + 1;
                 room.started = true;room.deadline=room.durationMs==0?Long.MAX_VALUE:now+room.durationMs;
                 room.fired = room.done = false;
