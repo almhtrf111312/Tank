@@ -1,8 +1,8 @@
 package com.worta.tanks;
 final class Protocol {
-    static final int VERSION=10;
+    static final int VERSION=11;
     static void requireVersion(java.util.Map<String,Object> data){
         if(!(data.get("protocol") instanceof Number)||Json.number(data,"protocol")!=VERSION)
-            throw new IllegalArgumentException("إصدار اللعبة غير متوافق؛ حدّث جميع الأجهزة إلى نفس إصدار بروتوكول الشبكة (10)");
+            throw new IllegalArgumentException("إصدار اللعبة غير متوافق؛ حدّث جميع الأجهزة إلى نفس إصدار بروتوكول الشبكة (11)");
     }
 }
