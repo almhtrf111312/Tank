@@ -26,7 +26,7 @@ jobs:
           npm ci --prefix tests --ignore-scripts
           bash tests/run.sh
           python3 tests/run-game.py
-          for test in climb-ai.cjs climb-network.cjs wind-charge.cjs battle-polish.cjs visual-effects.cjs utility-network.cjs team-protection.cjs fall-turn-cue.cjs six-features.cjs shared-seats.cjs navigation-terrain.cjs new-arenas-weapons.cjs timing-tracks-boundaries.cjs bot-smoke.cjs timing-boundary-network.cjs island-oasis-weapons.cjs; do
+          for test in climb-ai.cjs climb-network.cjs wind-charge.cjs battle-polish.cjs visual-effects.cjs utility-network.cjs team-protection.cjs fall-turn-cue.cjs six-features.cjs shared-seats.cjs navigation-terrain.cjs new-arenas-weapons.cjs timing-tracks-boundaries.cjs bot-smoke.cjs timing-boundary-network.cjs island-oasis-weapons.cjs segmented-shield.cjs; do
             if ! TANK_GAME_TEST="$test" python3 tests/run-game.py > "$RUNNER_TEMP/tank-test.log" 2>&1; then
               cat "$RUNNER_TEMP/tank-test.log"
               echo "::error::Failed game test: $test"

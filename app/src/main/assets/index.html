@@ -3174,7 +3174,7 @@ body.swap-controls #quickWeaponsBar {
         { id: 'blackhole', name: 'الثقب الأسود', icon: '🌀', ammo: 1, dmg: 35, radius: 86, type: 'blackhole', color: '#8b5cf6', callout: '🌀 تفجير الثقب الأسود!', desc: 'يجذب دبابة الخصم والغبار ثم ينهار بانفجار هائل!' },
         { id: 'plasma', name: 'كرة البلازما المرتدة', icon: '🔮', ammo: 3, dmg: 35, radius: 44, type: 'plasma', color: '#22d3ee', desc: 'ترتد 3 مرات عن الجبال وتنفجر بكل ارتداد!' },
         { id: 'volcano', name: 'ثوران البركان', icon: '🌋', ammo: 2, dmg: 14, radius: 36, type: 'volcano', color: '#ea580c', callout: '🌋 ثوران البركان الملتهب!', desc: 'أربع كرات حمم؛ ضرر الهجمة محدود ومتوازن.' },
-        {id:'shield',name:'درع طاقة',icon:'🛡️',ammo:1,dmg:0,radius:0,type:'shield',color:'#22c55e',desc:'استخدام واحد. يقلل الضرر 40% حتى بداية دورك الثاني بعد التفعيل، ولا يزيد الدم.'},
+        {id:'shield',name:'درع طاقة',icon:'🛡️',ammo:1,dmg:0,radius:0,type:'shield',color:'#22c55e',desc:'قبة من ثلاث قطع تصد المقذوفات الخارجية؛ الثغرات والهجمات من الداخل تسبب ضرراً كاملاً. تنتهي عند بداية دورك الثاني.'},
         {id:'heal',name:'زيادة الدم',icon:'✚',ammo:1,dmg:0,radius:0,type:'heal',color:'#4ade80',desc:'استخدام واحد. يعيد 35 نقطة حتى الحد الأقصى، دون إضافة درع.'},
         { id: 'triple', name: 'رشقة ثلاثية', icon: '✦', ammo: 3, dmg: 12, radius: 32, type: 'shell', color: '#ffd491', desc: 'ثلاث قذائف خفيفة بزوايا متقاربة.' },
         { id: 'sticky', name: 'قذيفة لاصقة', icon: '◉', ammo: 2, dmg: 35, radius: 49, type: 'sticky', color: '#f9a8d4', desc: 'تلتصق عند الاصطدام ثم تنفجر بعد لحظة.' },
@@ -5732,7 +5732,7 @@ const sfx = new SoundFX();
       // ============================================================
       const net={active:false,connected:false,role:null,localTankIdx:0,lastSyncSend:0,matchStarted:false,spectating:false};
       const el=id=>document.getElementById(id);
-      const PROTOCOL=10;
+      const PROTOCOL=11;
       const SHOT_CAPS={shell:35,itano:36,mirv:40,drill:40,kame:32,meteor:35,blackhole:35,plasma:35,volcano:40,triple:36,sticky:35,pulse:30,mine:35,ricochet:28,freeze:18,roller:28};
       let session=null,lanBackup=null,lanResult=null,lanCuts=[];
       let terrainHistory=[],terrainRects=[],terrainDirty=false,remoteControl=null,lastHostState=0;
@@ -5819,7 +5819,7 @@ const sfx = new SoundFX();
           if(!full&&!final&&i===state.activeIdx&&(tank.ownerIdx??tank.idx)===net.localTankIdx&&state.phase==='aim'){delete rest.aimAngle;delete rest.weaponId;delete rest.selectedWeapon;delete rest.targetIdx;}
           Object.assign(tank,rest,{targetX:x,targetY:y});if(ammo)tank.ammo=decodeAmmo(ammo);if(full||final){tank.x=x;tank.y=y;}if(wasAlive&&tank.hp<=0)remoteDeath(tank);
         });
-        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.kind==='ricochetBounce'){if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);spawnRicochetSparks(effect.x,effect.y);continue;}if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
+        for(const effect of msg.impacts||[]){state.seenImpacts ||= new Set();if(state.seenImpacts.has(effect.id))continue;state.seenImpacts.add(effect.id);if(effect.kind==='shieldBlock'){const tank=state.tanks[effect.tankIdx];if(tank)shieldImpact({tank,x:effect.x,y:effect.y,segment:effect.segment},true);if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);continue;}if(effect.kind==='ricochetBounce'){if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);spawnRicochetSparks(effect.x,effect.y);continue;}if(effect.weaponId==='shell'||effect.kind==='itano')state.particles.push({type:'spriteExplosion',sprite:effect.kind==='itano'?'rocket':'shell',x:effect.x,y:effect.y,vx:0,vy:0,r:effect.radius||45,life:24,maxLife:24,color:effect.color});if(state.seenImpacts.size>128)state.seenImpacts.delete(state.seenImpacts.values().next().value);sfx.playExplosion(Math.max(.5,(effect.radius||45)/52));spawnImpactDust(effect.x,effect.y,effect.radius||45,effect.color||'#f97316');state.impactFocus={x:effect.x,y:effect.y,timer:76};if(!economicQuality()){state.shakeTime=18;state.shakeMag=Math.max(6,(effect.radius||45)*.2);state.flashAlpha=.28;state.flashColor='#fef08a';}state.particles.push({type:'flare',x:effect.x,y:effect.y,r:(effect.radius||45)*1.2,life:18,maxLife:18,color:'#ffffff',accent:effect.color},{type:'core',x:effect.x,y:effect.y,r:(effect.radius||45)*.8,maxR:(effect.radius||45)*1.2,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4;state.particles.push({type:k%3===0?'smoke':'fire',x:effect.x,y:effect.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:5+Math.random()*8,life:30,maxLife:30,color:k%3===0?'#334155':effect.color});}state.particles.push({type:'shockwave',x:effect.x,y:effect.y,r:5,maxR:(effect.radius||45)*1.6,life:24,maxLife:24,color:effect.color});for(let k=0;k<effectCount(12);k++){const angle=k*Math.PI/6;state.particles.push({type:effect.kind==='pulse'?'glitter':'spark',x:effect.x,y:effect.y,vx:Math.cos(angle)*5,vy:Math.sin(angle)*5,r:4,life:24,maxLife:24,color:effect.color});}}
         const previousProjectiles=new Map(state.projectiles.map(p=>[p.netId,p]));
         state.mines=msg.mines||[];state.projectiles=(msg.projectiles||[]).map(p=>({...p,x:previousProjectiles.get(p.netId)?.x??p.x,y:previousProjectiles.get(p.netId)?.y??p.y,targetX:p.x,targetY:p.y,weapon:{...getWeapon(p.weaponId),type:p.weaponType||getWeapon(p.weaponId).type},trail:previousProjectiles.get(p.netId)?.trail||[]}));state.beams=msg.beams||[];state.portals=msg.portals||[];state.smokeClouds=msg.smokeClouds||[];state.blackHoles=msg.blackHoles||[];state.pendingBeam=msg.pendingBeam&&state.tanks[msg.pendingBeam.tankIdx]?{...msg.pendingBeam,tank:state.tanks[msg.pendingBeam.tankIdx]}:null;state.cracklers=[];if(msg.tournament)tournament=msg.tournament;updateSpectator();updateHUD();
         if(!msg.done && state.phase==='aim' && (full || state.turnSeq!==oldTurnSeq)){showWindNotice(state.wind);const tank=state.tanks[state.activeIdx];if(tank)showToast(isLocalTurn()?`🎯 دورك الآن! (${tank.name})`:`⏳ دور ${tank.name}${tank.isAI?' · كمبيوتر':''}`,tank.color);}
@@ -6523,13 +6523,16 @@ const sfx = new SoundFX();
         const path=traceBeam(tank,angle,weapon);
         const dx=target.x-path.x,dy=target.y-6-path.y;
         const along=dx*path.dx+dy*path.dy;
-        return along>=0 && along<=path.distance && Math.abs(dx*path.dy-dy*path.dx)<weapon.hitRadius;
+        return along>=0 && along<=path.distance && Math.abs(dx*path.dy-dy*path.dx)<weapon.hitRadius && !firstShieldCrossing(path.x,path.y,target.x,target.y-6);
       }
 
       function fireBeam({tank, angle, weapon}) {
         const path = traceBeam(tank, angle, weapon);
         tank.recoil = 10;
         sfx.playDrill();
+        // A beam entering a covered arc stops at it; outgoing beams remain free.
+        const shieldHit=firstShieldCrossing(path.x,path.y,path.ex,path.ey);
+        if(shieldHit){path.ex=shieldHit.x;path.ey=shieldHit.y;path.distance*=shieldHit.u;shieldImpact(shieldHit);}
         // Energy beam damages tanks without excavating terrain.
         let firstHit = null;
         let nearest = Infinity;
@@ -6724,6 +6727,7 @@ const sfx = new SoundFX();
           const dx = t.x - cx, dy = (t.y - 8) - cy, dist = Math.hypot(dx, dy);
           if(friendlyTo(t,sourceIdx)){if(dist<blastRange+40)t.friendlyFallSafe=true;return;}
           if (dist < blastRange) {
+            if(shieldCrossing(t,cx,cy,t.x,t.y-8))return;
             const factor = Math.pow(1 - dist / blastRange, 0.8);
             const dmg = maxDmg>0?Math.max(1, Math.round(maxDmg * (t===directTarget?directBonus:factor))):0;
             applyTankDamage(t, dmg,null,sourceIdx);
@@ -6734,13 +6738,42 @@ const sfx = new SoundFX();
         });
       }
 
+      // Reference model: 120px radius, 8px stroke and 90px-wide tank,
+      // scaled by the same 0.56 as the in-game tank. Angles rotate with tracks.
+      const SHIELD_RADIUS=120*.56, SHIELD_WIDTH=8*.56;
+      const SHIELD_ARCS=[[-121,-59],[-27,18],[162,207]];
+      function shieldCenter(t){const a=t.slope||0;return {x:t.x+Math.sin(a)*5.5,y:t.y-Math.cos(a)*5.5};}
+      function shieldCrossing(t,x1,y1,x2,y2){
+        if(!t || t.hp<=0 || t.shield<=0)return null;
+        const c=shieldCenter(t),sx=x1-c.x,sy=y1-c.y,dx=x2-x1,dy=y2-y1,r=SHIELD_RADIUS;
+        // Outbound shots and shots already inside must never be stopped.
+        if(sx*sx+sy*sy<=r*r+1e-6)return null;
+        const a=dx*dx+dy*dy,b=2*(sx*dx+sy*dy),q=sx*sx+sy*sy-r*r,disc=b*b-4*a*q;
+        if(a<1e-9||disc<0)return null;
+        const u=(-b-Math.sqrt(disc))/(2*a);if(u<0||u>1)return null;
+        const x=x1+u*dx,y=y1+u*dy;
+        let deg=(Math.atan2(y-c.y,x-c.x)-(t.slope||0))*180/Math.PI;
+        deg=((deg+180)%360+360)%360-180;
+        const segment=SHIELD_ARCS.findIndex(([start,end])=>{let v=deg;if(v<start)v+=360;return v>=start&&v<=end;});
+        return segment>=0?{x,y,u,tank:t,segment}:null;
+      }
+      function firstShieldCrossing(x1,y1,x2,y2){
+        let best=null;for(const t of state.tanks){const hit=shieldCrossing(t,x1,y1,x2,y2);if(hit&&(!best||hit.u<best.u))best=hit;}return best;
+      }
+      function shieldImpact(hit,remote=false){
+        hit.tank.shieldFlash=18;hit.tank.shieldFlashSegment=hit.segment;
+        sfx.playAimTick();state.particles.push({type:'shockwave',x:hit.x,y:hit.y,r:2,maxR:23,life:15,maxLife:15,color:'#67e8f9'});
+        for(let i=0;i<effectCount(12);i++){const a=i*Math.PI/6,v=1.5+Math.random()*3;state.particles.push({type:'spark',x:hit.x,y:hit.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:2,life:16,maxLife:16,color:i%2?'#fff':'#22d3ee'});}
+        if(!remote && config.mode==='p2p' && net.role==='host'){
+          state.netImpacts ||= [];state.netImpacts.push({id:++state.impactSerial,x:hit.x,y:hit.y,kind:'shieldBlock',tankIdx:hit.tank.idx,segment:hit.segment,time:state.time});state.netImpacts=state.netImpacts.slice(-16);
+        }
+      }
       function friendlyTo(tank,sourceIdx=state.activeIdx){const source=state.tanks[sourceIdx];return config.format==='teams'&&source&&tank.idx!==source.idx&&tank.team===source.team;}
       function applyTankDamage(tank, rawDmg, customLabel = null, sourceIdx=state.activeIdx) {
         if(!customLabel&&friendlyTo(tank,sourceIdx))return;
         if(customLabel&&tank.friendlyFallSafe&&(/سقوط|انقلاب/.test(customLabel)))return;
         if (tank.hp <= 0 || rawDmg<=0) return;
         let dmg = rawDmg;
-        if (tank.shield > 0) dmg = Math.max(2, Math.round(rawDmg * 0.6));
         if(config.mode==='p2p' && net.role==='guest')return;
         if(state.turnFired && !customLabel){
           const weapon=state.tanks[state.activeIdx]?.selectedWeapon||'shell';
@@ -6755,8 +6788,8 @@ const sfx = new SoundFX();
         if(config.mode==='p2p' && net.role==='host')sendNet({type:'HEALTH_EVENT',turnSeq:state.turnSeq,idx:tank.idx,hp:tank.hp,shield:tank.shield,delta:dmg,x:tank.x,y:tank.y,label:customLabel?customLabel+' -'+dmg:'-'+dmg});
         state.floatingTexts.push({
           x: tank.x, y: tank.y - 38,
-          text: customLabel ? `${customLabel} -${dmg}` : (tank.shield > 0 ? `🛡️ -${dmg}` : `-${dmg}`),
-          color: tank.shield > 0 ? '#7dd3fc' : '#fb7185', life: 68
+          text: customLabel ? `${customLabel} -${dmg}` : `-${dmg}`,
+          color: '#fb7185', life: 68
         });
         const shooter = state.tanks[sourceIdx];
         if (shooter && shooter.idx !== tank.idx) { shooter.totalDmg = (shooter.totalDmg || 0) + dmg; if (sfx && sfx.playHitMarker) sfx.playHitMarker(dmg >= 26); }
@@ -6928,6 +6961,7 @@ const sfx = new SoundFX();
           const steps = Math.max(1, Math.ceil(Math.hypot(vx, vy) / 3.5));
           for (let i = 0; i < steps; i++) {
             const nx=x+vx/steps,ny=y+vy/steps;
+            const shield=firstShieldCrossing(x,y,nx,ny);if(shield)return {x:shield.x,y:shield.y,hit:false};
             if(nx<ARENA_RAILS.left||nx>ARENA_RAILS.right||ny<ARENA_RAILS.top){
               const probe={x,y,vx,vy},result=arenaProjectileStep(probe,nx,ny);
               ({x,y,vx,vy}=probe);
@@ -7090,7 +7124,7 @@ const sfx = new SoundFX();
           state.tanks.forEach(t => {
             if (t.hp <= 0 || friendlyTo(t,bh.ownerIdx)) return;
             const dx = bh.x - t.x, dy = bh.y - t.y, d = Math.hypot(dx, dy);
-            if (d < 260 && d > 12) { t.vx += (dx / d) * 0.55; t.vy += (dy / d) * 0.55 - 0.15; }
+            if (d < 260 && d > 12 && !shieldCrossing(t,bh.x,bh.y,t.x,t.y-8)) { t.vx += (dx / d) * 0.55; t.vy += (dy / d) * 0.55 - 0.15; }
           });
           for (let k = 0; k < 3; k++) {
             const a = Math.random() * Math.PI * 2, d = 55 + Math.random() * 85;
@@ -7251,6 +7285,7 @@ const sfx = new SoundFX();
                 if(crossing==='escape'){p.x=nx;p.y=ny;p.escapedArena=true;break;}
                 if(crossing==='bounce'){recordArenaBounce(p);break;}
               }
+              const block=firstShieldCrossing(p.x,p.y,nx,ny);if(block){shieldImpact(block);detonated=true;break;}
               const hit=state.tanks.find(t=>t.hp>0&&t.idx!==p.ownerIdx&&!friendlyTo(t,p.ownerIdx)&&Math.hypot(t.x-nx,t.y-6-ny)<22);
               if(hit){p.x=nx;p.y=ny;explode(nx,ny,p.weapon.radius,p.weapon.dmg,p.color,false,false,hit,1,p.ownerIdx);detonated=true;break;}
               if(isSolid(nx,ny)){
@@ -7336,6 +7371,8 @@ const sfx = new SoundFX();
               if(crossing==='escape'){p.x=nx;p.y=ny;p.escapedArena=true;break;}
               if(crossing==='bounce'){recordArenaBounce(p);break;}
             }
+            const block=firstShieldCrossing(p.x,p.y,nx,ny);
+            if(block){shieldImpact(block);removed=true;break;}
             // Direct tank hit
             if (p.age > 5) {
               let directTank = null;
@@ -7465,7 +7502,7 @@ const sfx = new SoundFX();
         if(w.type==='freeze'){
           for(const tank of state.tanks){
             if(tank.hp<=0||tank.idx===p.ownerIdx||friendlyTo(tank,p.ownerIdx))continue;
-            if(Math.hypot(tank.x-p.x,tank.y-8-p.y)<w.radius*1.65){tank.freezePending=true;state.floatingTexts.push({x:tank.x,y:tank.y-48,text:'❄ تجميد الوقود',color:'#a5f3fc',life:90});}
+            if(Math.hypot(tank.x-p.x,tank.y-8-p.y)<w.radius*1.65&&!shieldCrossing(tank,p.x,p.y,tank.x,tank.y-8)){tank.freezePending=true;state.floatingTexts.push({x:tank.x,y:tank.y-48,text:'❄ تجميد الوقود',color:'#a5f3fc',life:90});}
           }
           explode(p.x,p.y,w.radius,w.dmg,w.color,false,false,target,1,p.ownerIdx);
           updateHUD();return;
@@ -7496,7 +7533,7 @@ const sfx = new SoundFX();
           state.particles.push({type:'shockwave', x:p.x, y:p.y, r:6, maxR:w.radius, life:23, maxLife:23, color:w.color});
           for (const tank of state.tanks) {
             const dx = tank.x - p.x, distance = Math.hypot(dx, tank.y - 6 - p.y);
-            if (tank.hp <= 0 || distance >= w.radius || friendlyTo(tank,p.ownerIdx)) continue;
+            if (tank.hp <= 0 || distance >= w.radius || friendlyTo(tank,p.ownerIdx) || shieldCrossing(tank,p.x,p.y,tank.x,tank.y-6)) continue;
             const factor = Math.pow(1 - Math.max(0,distance-24) / w.radius,.65);
             const damage = Math.round(w.dmg * factor);
             if (damage > 0) applyTankDamage(tank, damage,null,p.ownerIdx);
@@ -9454,33 +9491,21 @@ function drawTankComicEmote(ctx, x, y, type, timer, tk) {
         if (typeof drawLowHpDamageEffects === "function") drawLowHpDamageEffects(ctx, t, state.time);
         ctx.restore();
 
-        // Upgraded Hexagonal Energy Shield Dome matched to tank color
-        if (t.shield > 0) {
-          ctx.save();
-          ctx.translate(t.x-Math.sin(t.slope||0)*13, t.y+Math.cos(t.slope||0)*13);
-          ctx.rotate(t.slope || 0);
-          ctx.scale(0.56, 0.56);
-          const cx0 = 2, cy0 = -1, rx = 92, ry = 104;
-          const pulse = 0.9 + Math.sin(state.time * 0.08) * 0.1;
-          ctx.beginPath(); ctx.ellipse(cx0, cy0, rx, ry, 0, Math.PI, 0, false); ctx.quadraticCurveTo(cx0, cy0 + 8, cx0 - rx, cy0); ctx.closePath();
-          const dg = ctx.createRadialGradient(cx0, cy0 - 48, 10, cx0, cy0 - 30, rx + 12);
-          dg.addColorStop(0, `rgba(${st.shieldRgb},0.05)`); dg.addColorStop(0.62, `rgba(${st.shieldRgb},0.22)`); dg.addColorStop(1, 'rgba(255,255,255,0.58)');
-          ctx.fillStyle = dg; ctx.globalAlpha = pulse; ctx.fill();
-          if (!economicQuality()) {
-            ctx.save(); ctx.clip();
-            ctx.strokeStyle = 'rgba(255,245,245,0.24)'; ctx.lineWidth = 1.3;
-            const hexR = 16, dx = hexR * 1.5, dy = hexR * Math.sqrt(3), drift = (state.time * 0.22) % dy;
-            for (let r = -6; r <= 2; r++) for (let c = -5; c <= 5; c++) {
-              const hx = cx0 + c * dx, hy = cy0 + r * dy + (c % 2 === 0 ? 0 : dy / 2) - drift;
-              ctx.beginPath();
-              for (let k = 0; k < 6; k++) { const a = (k * Math.PI) / 3; if (k === 0) ctx.moveTo(hx + Math.cos(a) * hexR, hy + Math.sin(a) * hexR); else ctx.lineTo(hx + Math.cos(a) * hexR, hy + Math.sin(a) * hexR); }
-              ctx.closePath(); ctx.stroke();
-            }
-            ctx.restore();
+        // Three luminous energy segments with the same geometry used by collision.
+        if(t.shield>0){
+          const center=shieldCenter(t);
+          ctx.save();ctx.translate(center.x,center.y);ctx.rotate(t.slope||0);ctx.lineCap='butt';
+          for(let i=0;i<SHIELD_ARCS.length;i++){
+            const [a,b]=SHIELD_ARCS[i],flash=i===t.shieldFlashSegment?Math.max(0,(t.shieldFlash||0)/18):0;
+            const start=a*Math.PI/180,end=b*Math.PI/180,r=SHIELD_RADIUS;
+            ctx.beginPath();ctx.arc(0,0,r,start,end);ctx.lineWidth=SHIELD_WIDTH+5;ctx.strokeStyle='rgba(6,182,212,.23)';ctx.shadowColor='#06b6d4';ctx.shadowBlur=economicQuality()?4:12;ctx.stroke();
+            ctx.beginPath();ctx.arc(0,0,r,start,end);ctx.lineWidth=SHIELD_WIDTH;ctx.strokeStyle=flash>.3?'#ffffff':'#06b6d4';ctx.stroke();
+            ctx.shadowBlur=0;ctx.beginPath();ctx.arc(0,0,r,start,end);ctx.lineWidth=Math.max(1,SHIELD_WIDTH*.28);ctx.strokeStyle='#eaffff';ctx.stroke();
+            ctx.setLineDash([5.6,10]);ctx.lineDashOffset=-state.time*.35;ctx.beginPath();ctx.arc(0,0,r-SHIELD_WIDTH*.55,start,end);ctx.lineWidth=1.6;ctx.strokeStyle='rgba(255,255,255,.65)';ctx.stroke();ctx.setLineDash([]);
+            for(const angle of [start,end]){ctx.beginPath();ctx.moveTo(Math.cos(angle)*(r-SHIELD_WIDTH*.78),Math.sin(angle)*(r-SHIELD_WIDTH*.78));ctx.lineTo(Math.cos(angle)*(r+SHIELD_WIDTH*.78),Math.sin(angle)*(r+SHIELD_WIDTH*.78));ctx.lineWidth=1.3;ctx.strokeStyle='#ffffff';ctx.stroke();}
           }
-          ctx.shadowColor = `rgb(${st.shieldRgb})`; ctx.shadowBlur = 12;
-          ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2.4; ctx.stroke();
           ctx.restore();
+          if(t.shieldFlash>0)t.shieldFlash--;
         }
 
         // Custom Hand-Drawn Comic Vector Emote Bubble Above Tank (NO WhatsApp Emojis!)
